@@ -1,7 +1,10 @@
-<title>DriverOS AI Pitch FA</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DriverOS AI Pitch</title>
+<link href="../assets/fonts/fonts-9c12b819.css" rel="stylesheet">
 <style>
 /* VOICE occasion: an experimental stage show for a hackathon jury, projected, six minutes
    IDEA the fleet as a living particle swarm that re-forms into each part of the story: galaxy, dashboard grid, ring around the phone, bar chart, AI brain, road tunnel
@@ -301,81 +304,51 @@ main{position:relative;z-index:1}
 @media(max-width:899px){.cons{grid-template-columns:1fr}.cview{height:auto;padding:12px}.cv{position:relative;inset:auto;opacity:1;pointer-events:auto;margin-bottom:26px}.fig2{min-height:320px}.qgrid,.pgrid{grid-template-columns:1fr}.ckpi{grid-template-columns:repeat(3,minmax(0,1fr))}.csteps li{opacity:1}.ann{position:relative;inset:auto;max-width:none;margin-bottom:8px}.fig2 .host{top:auto;height:300px;position:relative}}
 
 @media(min-width:900px) and (max-height:860px){.cview{height:calc(100vh - 215px)}.ckpi b{font-size:18px}.ckpi>div{padding:6px 9px}#deck .weeks{height:30px;margin-top:14px}#deck .facts{gap:4px;margin:6px 0}#deck .facts b{font-size:14px}#deck .facts div{padding:4px 8px}.pc .cd b{font-size:24px}#deck .ring{width:50px;height:50px}#deck .ring b{font-size:13px}.row{margin-bottom:4px}.cvh{margin-bottom:4px}#deck .recm{padding:6px 10px}.qr{padding:3px 6px}.qr.more{display:none}.csteps li{padding:9px 12px}.csteps li span{font-size:13px}}
-
-/* ---------- Persian / RTL overrides ---------- */
-body{font-family:Vazirmatn,Inter,system-ui,sans-serif;font-size:18px}
-h1,h2,h3,.sh .no,.kpi b,.pc .id,.facts b,.ring b,.flt b,.ahd .app,.ahd .st b,.oc .ttl,.bignum,.hp .big,.stg li,.counter,.step .n,.step h3,.road4 b,.mag,.mq div,.brand,.sticker text{font-family:Unbounded,Vazirmatn,sans-serif}
-.mono,.est,.tag,.dr,.recm .ok,.oc .for,.pg span,.gl,.vs span,.step .got,.snd,.secname,.cur span,.onl,.live,.who button b{font-family:Vazirmatn,"JetBrains Mono",monospace;letter-spacing:0}
-h2,h3,.ch,.bignum,.hp .big,.stg li,.counter,.ask,.oc .ttl,.kpi b,.facts b,.step h3,.road4 b,.mag,.mq div{letter-spacing:0!important}
-.mega{letter-spacing:-.05em!important;text-align:right}
-.mega .row2{justify-content:flex-end}
-h2{line-height:1.25}h3{line-height:1.35}
-.herosub h2{line-height:1.35;font-weight:800}
-.sh h2{font-size:clamp(28px,3.8vw,64px)}
-.imp1 h3,.hp h3{line-height:1.35}
-.pane h3{line-height:1.3}
-.ask{line-height:1.2;font-size:clamp(44px,7.6vw,140px)}
-.oc .ttl{line-height:1.45;font-size:18px}
-.sticker{right:auto;left:2%}
-.stg li.on{transform:translateX(-14px)}
-.step.now{transform:translateX(10px)}
-.who button.on{padding-left:2px;padding-right:12px}
-.pane li{padding-left:0;padding-right:28px}.pane li::before{left:auto;right:0}
-.mq{direction:ltr}.mq div{direction:rtl;unicode-bidi:plaintext}
-.hwrap,.htrack{direction:ltr}.hp{direction:rtl}
-.hp .ghost{right:auto;left:-2%}
-.ringtxt{right:auto;left:-6%}
-.dr span:first-child{font-family:"JetBrains Mono",monospace}
-.panel h3{font-family:Vazirmatn,sans-serif;font-weight:700}
-.cue,.endrow{direction:rtl}
-.secname{right:auto;left:max(4vw,16px)}
-.mq div{animation-name:mqr}
-@keyframes mqr{to{transform:translateX(-50%)}}
 </style>
 
 <canvas id="gl"></canvas>
 <div class="grain"></div>
-<div class="cur" id="cur"><span id="curt">کلیک</span></div>
-<header class="hud" dir="rtl">
- <div class="brand" dir="ltr">DriverOS <b>AI</b></div>
+<div class="cur" id="cur"><span id="curt">CLICK</span></div>
+<header class="hud">
+ <div class="brand">DriverOS <b>AI</b></div>
  <div class="prog"><i id="prog"></i></div>
- <button class="snd" id="snd" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span id="sndt">صدا خاموش</span></button>
+ <button class="snd" id="snd" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span id="sndt">Sound off</span></button>
 </header>
-<div class="secname" id="secname">۰۰ / شروع</div>
+<div class="secname" id="secname">00 / Intro</div>
 
-<main dir="rtl">
+<main>
 <!-- HERO -->
-<section class="scene" id="hero" data-form="0" data-name="۰۰ / شروع">
+<section class="scene" id="hero" data-form="0" data-name="00 / Intro">
  <div class="inner">
   <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c1" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c1">SNAPP DRIVER · HACKATHON 2026 · TEAM FARIBA · </textPath></text><circle cx="100" cy="100" r="34" fill="#19e07a"/><text x="100" y="106" text-anchor="middle" style="fill:#04140b;font:900 17px Unbounded">AI</text></svg>
-  <div class="mono g scr">// چرن یعنی ۱۴ روز بدون سفر</div>
-  <h1 class="mega" dir="ltr" aria-label="DriverOS AI"><div class="split">Driver</div><div class="row2"><span class="split os">OS</span><span class="ai-badge">AI</span></div></h1>
+  <div class="mono g scr">// churn = 14 days without a trip</div>
+  <h1 class="mega" aria-label="DriverOS AI"><div class="split">Driver</div><div class="row2"><span class="split os">OS</span><span class="ai-badge">AI</span></div></h1>
   <div class="herosub">
-   <h2 class="split-w">راننده‌ای که در حال رفتن است را نگه می‌داریم؛ با هزینه‌ای که همیشه سودآور است.</h2>
-   <div><p class="fade-up">هوش مصنوعی هر راننده‌ای را که به سمت ریزش می‌رود پیدا می‌کند، یک پیشنهاد دقیق برای مشکل واقعی‌اش می‌فرستد و مطمئن می‌شود هزینه‌اش از سود ماهانه‌ای که آن راننده برای اسنپ می‌آورد کمتر است.</p>
-   <div class="cue"><i></i><span class="mono">اسکرول کنید یا ↓ را بزنید</span></div></div>
+   <h2 class="split-w">Keep the drivers who are leaving. At a price that always pays.</h2>
+   <div><p class="fade-up">AI spots every driver drifting toward churn, sends the one offer that fixes their real problem, and checks it costs less than the profit that driver brings Snapp each month.</p>
+   <div class="cue"><i></i><span class="mono">Scroll or press ↓</span></div></div>
   </div>
  </div>
 </section>
 
-<div class="mq"><div>هر راننده را نگه دار ✦ هیچ آفری ضررده نیست ✦ ۱٬۰۰۰ راننده امتیازدهی شد ✦ خط چرن ۱۴ روزه ✦ هر راننده را نگه دار ✦ هیچ آفری ضررده نیست ✦ ۱٬۰۰۰ راننده امتیازدهی شد ✦ خط چرن ۱۴ روزه ✦ </div></div>
+<div class="mq"><div>KEEP EVERY DRIVER ✦ NEVER LOSE ON AN OFFER ✦ 1,000 DRIVERS SCORED ✦ 14-DAY CHURN LINE ✦ KEEP EVERY DRIVER ✦ NEVER LOSE ON AN OFFER ✦ 1,000 DRIVERS SCORED ✦ 14-DAY CHURN LINE ✦ </div></div>
 
 <!-- 1 CONSOLE -->
-<section class="scene" id="console" data-form="1" data-name="۰۱ / کنسول">
+<section class="scene" id="console" data-form="1" data-name="01 / The console">
  <div class="inner cons">
   <div class="cside">
-   <div class="sh" style="margin-bottom:0"><div class="no">۱</div><div><div class="mono k scr">// کنسول زنده اپریشن · داده واقعی</div></div></div>
-   <h2 class="split-w">ببین چه کسی دارد می‌رود. قبل از اینکه برود.</h2>
+   <div class="sh" style="margin-bottom:0"><div class="no">01</div><div><div class="mono k scr">// live ops console · real data</div></div></div>
+   <h2 class="split-w">See who is leaving. Before they leave.</h2>
    <ol class="csteps" id="csteps">
-    <li data-i="0" class="on"><b>خط ۱۴ روزه</b><span>هر ۱٬۰۰۰ راننده بر اساس روزهای گذشته از آخرین سفر. ۵۹ نفر ۱ تا ۴ روز با ریزش فاصله دارند.</span></li>
-    <li data-i="1"><b>پول در برابر ریسک</b><span>چه کسی بیشترین سود را برای اسنپ دارد، چه کسی در خطر است، و پول اینسنتیو واقعاً کجا رفت.</span></li>
-    <li data-i="2"><b>اقدام روی یک راننده</b><span>صف اقدام، پروفایل ساخته‌شده از رکوردهای واقعی، و آفری با سقف کمیسیون همان راننده.</span></li>
+    <li data-i="0" class="on"><b>The 14-day line</b><span>All 1,000 drivers by days since their last trip. 59 are 1 to 4 days from churning.</span></li>
+    <li data-i="1"><b>Money vs risk</b><span>Who earns Snapp the most, who is at risk, and where incentive money actually went.</span></li>
+    <li data-i="2"><b>Act on one driver</b><span>The queue, a profile built from real records, and an offer capped at the driver's commission.</span></li>
    </ol>
-   <a class="btnl hov" href="https://claude.ai/artifact/6UnGan3XqmqucH3QafCizW">باز کردن داشبورد زنده ←</a>
+   <a class="btnl hov" href="../dashboard.html">Open the live dashboard →</a>
   </div>
   <div class="stage"><div class="browser" id="browser">
-   <div class="bbar" dir="ltr"><i></i><i></i><i></i><span class="url">driver.snapp / driveros / console</span><span class="live">زنده</span></div>
-   <div class="ckpi"><div><span>راننده</span><b class=""><span data-to="1000">۱٬۰۰۰</span></b></div><div><span>ریزش‌کرده</span><b class="r"><span data-to="147">۱۴۷</span></b></div><div><span>نزدیک خط</span><b class="y"><span data-to="59">۵۹</span></b></div><div><span>کمیسیون ۳۰ روز</span><b class=""><span data-to="1337">۱٬۳۳۷</span> <small style=font-size:.5em>میلیون ت</small></b></div><div><span>اینسنتیو ۳۰ روز</span><b class=""><span data-to="606">۶۰۶</span> <small style=font-size:.5em>میلیون ت</small></b></div><div><span>آفر ضررده</span><b class="r"><span data-to="185">۱۸۵</span></b></div></div>
+   <div class="bbar" dir="ltr"><i></i><i></i><i></i><span class="url">driver.snapp / driveros / console</span><span class="live">LIVE</span></div>
+   <div class="ckpi"><div><span>Drivers</span><b class=""><span data-to="1000">1,000</span></b></div><div><span>Churned</span><b class="r"><span data-to="147">147</span></b></div><div><span>Near the line</span><b class="y"><span data-to="59">59</span></b></div><div><span>Commission, 30d</span><b class=""><span data-to="1337">1,337</span> <small style=font-size:.5em>M T</small></b></div><div><span>Incentives, 30d</span><b class=""><span data-to="606">606</span> <small style=font-size:.5em>M T</small></b></div><div><span>Loss-making offers</span><b class="r"><span data-to="185">185</span></b></div></div>
    <div class="cview">
     <div class="cv on" data-i="0"><div class="cvh"><h3 id="h0"></h3><div class="lg" id="lg0"></div></div><div class="fig2"><div class="host" id="hist"></div></div></div>
     <div class="cv" data-i="1"><div class="cvh"><h3 id="h1"></h3><div class="lg" id="lg1"></div></div><div class="fig2"><div class="ann" id="ann"></div><div class="host" id="scat"></div></div></div>
@@ -386,78 +359,78 @@ h2{line-height:1.25}h3{line-height:1.35}
 </section>
 
 <!-- 2 OFFER -->
-<section class="scene" id="offer" data-form="2" data-name="۰۲ / داخل اپ راننده">
+<section class="scene" id="offer" data-form="2" data-name="02 / In the driver app">
  <div class="inner">
   <div class="otitle">
-   <div class="sh" style="margin-bottom:0"><div class="no">۲</div></div>
-   <div class="mono g scr" style="margin-top:14px">// یک راننده، یک آفر</div>
-   <h2 class="split-w" style="margin-top:10px">کمپین نه. یک پیشنهاد شخصی.</h2>
+   <div class="sh" style="margin-bottom:0"><div class="no">02</div></div>
+   <div class="mono g scr" style="margin-top:14px">// one driver, one offer</div>
+   <h2 class="split-w" style="margin-top:10px">Not a campaign. A personal deal.</h2>
    <div class="who" id="who"></div>
   </div>
-  <div class="phone" id="phone"><div class="screen" dir="rtl">
+  <div class="phone" id="phone"><div class="screen">
    <div class="isl"></div>
-   <div class="sb" dir="ltr"><span>9:41</span><span>5G ▮▮▮</span></div>
-   <div class="push" id="push"><div class="ic">S</div><div><b>اسنپ درایور</b><br><span id="ptxt"></span></div></div>
-   <div class="ahd"><div class="r1"><span class="app">اسنپ درایور</span><span class="onl">● آنلاین</span></div><div class="hi">سلام <span id="pname"></span></div><div class="st"><div>این هفته<b id="pearn"></b></div><div>سفرها<b id="ptrips"></b></div></div></div>
+   <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
+   <div class="push" id="push"><div class="ic">S</div><div><b>Snapp Driver</b><br><span id="ptxt"></span></div></div>
+   <div class="ahd"><div class="r1"><span class="app">Snapp Driver</span><span class="onl">● ONLINE</span></div><div class="hi">Hi <span id="pname"></span></div><div class="st"><div>This week<b id="pearn"></b></div><div>Trips<b id="ptrips"></b></div></div></div>
    <div class="oc" id="oc">
-    <div class="for">مخصوص تو · ۷ روز اعتبار</div>
+    <div class="for">FOR YOU · VALID 7 DAYS</div>
     <div class="ttl" id="ottl"></div>
     <div class="why" id="owhy"></div>
     <div class="pg"><div class="tr"><i id="obar"></i></div><span id="oprog"></span></div>
-    <div class="cta hov" id="cta" role="button" tabindex="0">فعال‌سازی آفر</div>
-    <div class="ex"><span id="oval"></span><span>شرایط</span></div>
+    <div class="cta hov" id="cta" role="button" tabindex="0">Activate offer</div>
+    <div class="ex"><span id="oval"></span><span>Terms</span></div>
    </div>
-   <div class="mini"><div><span>ساعت اوج منطقه شما</span><b>۷ تا ۱۰ صبح</b></div><div><span>تقاضای نزدیک شما</span><b style="color:#0b8f4c">بالا</b></div></div>
-   <div class="tabs"><span class="on">خانه</span><span>سفرها</span><span>درآمد</span><span>آفرها</span><span>پروفایل</span></div>
+   <div class="mini"><div><span>Peak hours in your zone</span><b>7 to 10 AM</b></div><div><span>Demand near you</span><b style="color:#0b8f4c">High</b></div></div>
+   <div class="tabs"><span class="on">Home</span><span>Trips</span><span>Income</span><span>Offers</span><span>Profile</span></div>
   </div></div>
   <div class="side">
-   <div class="note fly-l"><div class="mono">چرا این راننده</div><p id="awhy"></p></div>
-   <div class="note fly-l"><div class="mono">چرا این آفر</div><p id="afit"></p></div>
-   <div class="note fly-l"><div class="mono">گارد بیزینسی · پنهان از راننده</div><div class="gauge"><i id="gbar"></i></div><div class="gl"><span>هزینه <b class="g" id="gcost"></b></span><span>سود ماهانه <b id="gcon"></b></span></div><p id="gpct"></p></div>
+   <div class="note fly-r"><div class="mono">WHY THIS DRIVER</div><p id="awhy"></p></div>
+   <div class="note fly-r"><div class="mono">WHY THIS OFFER</div><p id="afit"></p></div>
+   <div class="note fly-r"><div class="mono">BUSINESS GUARD · HIDDEN FROM DRIVER</div><div class="gauge"><i id="gbar"></i></div><div class="gl"><span>COST <b class="g" id="gcost"></b></span><span>MONTHLY PROFIT <b id="gcon"></b></span></div><p id="gpct"></p></div>
   </div>
  </div>
 </section>
 
-<div class="mq alt"><div>سود بیشتر ✦ چرن کمتر ✦ اپریشن سبک‌تر ✦ صفر آفر زیان‌ده ✦ سود بیشتر ✦ چرن کمتر ✦ اپریشن سبک‌تر ✦ صفر آفر زیان‌ده ✦ </div></div>
+<div class="mq alt"><div>MORE PROFIT ✦ LESS CHURN ✦ LIGHTER OPS ✦ ZERO LOSING OFFERS ✦ MORE PROFIT ✦ LESS CHURN ✦ LIGHTER OPS ✦ ZERO LOSING OFFERS ✦ </div></div>
 
 <!-- 3 IMPACT -->
-<section class="scene" id="impact" data-form="3" data-name="۰۳ / دستاورد بیزینسی">
+<section class="scene" id="impact" data-form="3" data-name="03 / Business impact">
  <div class="inner imp1">
   <div>
-   <div class="sh" style="margin-bottom:10px"><div class="no">۳</div><div><div class="mono k scr">// برد اصلی</div></div></div>
+   <div class="sh" style="margin-bottom:10px"><div class="no">03</div><div><div class="mono k scr">// the headline win</div></div></div>
    <div class="swap" id="swap">
-    <div class="b1"><div class="bignum r"><span data-to="185">۱۸۵</span></div><h3>بونوس از ۲۹۱ بونوس پرداختی، بیشتر از کمیسیون ۳۰ روزه همان راننده برای اسنپ هزینه داشت.</h3><p>۶۰۶ میلیون تومان پرداخت در برابر ۴۲۵ میلیون تومان درآمد. داده واقعی، ۱٬۰۰۰ راننده.</p></div>
-    <div class="b2"><div class="bignum g">صفر</div><h3>آفر زیان‌ده با DriverOS. هزینه هر آفر با سود ماهانه خود همان راننده چک می‌شود.</h3><p>سوخت، قطعه، کارفیکس، معافیت کمیسیون یا بونوس: اگر بیشتر از سودی که راننده می‌آورد هزینه داشته باشد، هرگز ارسال نمی‌شود.</p></div>
+    <div class="b1"><div class="bignum r"><span data-to="185">185</span></div><h3>of 291 bonuses paid cost more than that driver's 30-day commission to Snapp.</h3><p>606M Toman paid out against 425M Toman earned. Real data, 1,000 drivers.</p></div>
+    <div class="b2"><div class="bignum g">0</div><h3>losing offers with DriverOS. Every cost is checked against that driver's own monthly profit.</h3><p>Fuel, parts, Carfix, commission waiver or bonus: if it costs more than the driver brings in, it never ships.</p></div>
    </div>
   </div>
-  <div><div class="dots" id="dots" dir="ltr" aria-label="۲۹۱ اینسنتیو پرداختی که ۱۸۵ تای آن زیان‌ده بود"></div><div class="mono m" style="margin-top:12px"><span class="r">●</span> بیشتر از سود راننده پرداخت شد &nbsp; <span class="g">●</span> به‌صرفه بود &nbsp; <span class="r">○</span> مسدود با گارد</div></div>
+  <div><div class="dots" id="dots" aria-label="291 paid incentives, 185 of them loss-making"></div><div class="mono m" style="margin-top:12px"><span class="r">●</span> paid more than the driver earned Snapp &nbsp; <span class="g">●</span> paid off &nbsp; <span class="r">○</span> blocked by the guard</div></div>
  </div>
 </section>
-<section class="scene" id="wins" data-form="3" data-name="۰۳ / دستاورد بیزینسی" style="padding-top:clamp(60px,8vh,90px)">
+<section class="scene" id="wins" data-form="3" data-name="03 / Business impact" style="padding-top:clamp(60px,8vh,90px)">
  <div class="inner">
-  <div class="hlead"><h2 class="split-w" style="font-size:clamp(30px,4vw,68px)">اسنپ چه به دست می‌آورد</h2><span class="est">نمونه ۱٬۰۰۰ × ۳٬۰۰۰ = ۳ میلیون راننده فعال</span></div>
+  <div class="hlead"><h2 class="split-w" style="font-size:clamp(30px,4vw,68px)">What Snapp gets</h2><span class="est">Sample of 1,000 × 3,000 = 3M active drivers</span></div>
   <div class="hwrap"><div class="htrack" id="htrack">
-   <div class="hp hg"><div><span class="est">داده واقعی × ۳٬۰۰۰</span><div class="big" style="margin-top:20px">صفر ضرر</div></div><div><h3>سقف هر آفر = کمیسیون ماهانه خود همان راننده</h3><p>در داده، ۱۸۵ آفر ۳۱۵ میلیون تومان بیشتر از کمیسیون ۳۰ روزه همان رانندگان هزینه داشتند. با سقف گذاشتن، در مقیاس ۳ میلیون راننده حدود ۹۴۶ میلیارد تومان در ماه هزینه اضافه حذف می‌شود.</p></div></div>
-   <div class="hp"><div><span class="est">داده واقعی × ۳٬۰۰۰</span><div class="big y" style="margin-top:20px">۷۴٪</div></div><div><h3>بودجه اینسنتیو به رانندگان کم‌ریسک رفت</h3><p>۴۵۰ از ۶۰۶ میلیون تومان نمونه به رانندگانی رسید که در خطر ریزش نبودند و فقط ۱٫۵٪ به رانندگان پرریسک. در مقیاس ۳ میلیون، حدود ۱٬۳۵۰ میلیارد تومان در ماه می‌تواند به سمت رانندگانی برود که واقعاً دارند می‌روند.</p></div><div class="ghost">٪</div></div>
-   <div class="hp"><div><span class="est">پیش‌بینی · یک فرض</span><div class="big g" style="margin-top:20px">+۱۶٬۸۰۰</div></div><div><h3>راننده بیشتر حفظ‌شده در ماه، حدود ۲۳ میلیارد تومان کمیسیون</h3><p>۵۰۱ هزار راننده در معرض ریسک (۱۶۷ در نمونه × ۳٬۰۰۰). رانندگان پرریسکی که اینسنتیو را کامل کردند ۱۴ واحد درصد کمتر ریزش داشتند (۳۵٫۸٪ در برابر ۴۹٫۸٪). فرض: آفر متناسب با pain point نرخ تکمیل را از ۲۶٪ به ۵۰٪ می‌رساند.</p></div><div class="ghost">↑</div></div>
-   <div class="hp"><div><span class="est">داده واقعی × ۳٬۰۰۰ · کاهش، فرض است</span><div class="big" style="margin-top:20px;color:#8fd3ff">۱۰۰٬۰۰۰</div></div><div><h3>تیکت اینسنتیو و پرداخت در ماه</h3><p>۴۰۱ از ۹۰۷ تیکت پشتیبانی در ۱۲ ماه (۴۴٪) سؤال اینسنتیو یا مشکل پرداخت است؛ ۴۲٪ حل‌نشده یا ارجاعی می‌مانند و حل هر کدام ۶٫۵ روز طول می‌کشد. آفر شفاف و از پیش قیمت‌گذاری‌شده همین‌ها را هدف می‌گیرد. با فرض ۵۰٪ کاهش: حدود ۵۰ هزار تیکت کمتر در ماه.</p></div></div>
+   <div class="hp hg"><div><span class="est">Real data × 3,000</span><div class="big" style="margin-top:20px">0 LOSS</div></div><div><h3>Every offer capped at the driver's own monthly commission</h3><p>In the data, 185 offers cost 315M T more than those drivers earned Snapp in the same 30 days. Capping removes that excess: about 946B Toman a month at 3M drivers.</p></div></div>
+   <div class="hp"><div><span class="est">Real data × 3,000</span><div class="big y" style="margin-top:20px">74%</div></div><div><h3>of the incentive budget went to low-risk drivers</h3><p>450M of 606M T in the sample went to drivers who were not at risk. Only 1.5% reached high-risk drivers. At 3M drivers that is about 1,350B T a month to redirect to drivers who are actually leaving.</p></div><div class="ghost">%</div></div>
+   <div class="hp"><div><span class="est">Projection · one assumption</span><div class="big g" style="margin-top:20px">+16.8k</div></div><div><h3>drivers kept per month, ≈ 23B T commission</h3><p>501k at-risk drivers (167 in the sample × 3,000). At-risk drivers who completed an incentive churned 14 points less (35.8% vs 49.8%). Assumption: offers fitted to the pain point lift completion from 26% to 50%.</p></div><div class="ghost">↑</div></div>
+   <div class="hp"><div><span class="est">Real data × 3,000 · cut is an assumption</span><div class="big" style="margin-top:20px;color:#8fd3ff">100k</div></div><div><h3>incentive and payout tickets a month</h3><p>401 of 907 support tickets in 12 months (44%) are incentive questions or payout issues; 42% end unresolved or escalated, 6.5 days to resolve. Clear, pre-costed offers target these. At a 50% cut: about 50k fewer tickets a month.</p></div></div>
   </div></div>
  </div>
 </section>
-<section class="scene" id="method" data-form="3" data-name="۰۳ / منبع اعداد" style="padding-top:clamp(60px,8vh,90px)">
+<section class="scene" id="method" data-form="3" data-name="03 / Sources" style="padding-top:clamp(60px,8vh,90px)">
  <div class="inner">
-  <div class="hlead"><div><div class="mono g scr">// منبع و روش</div><h2 class="split-w" style="font-size:clamp(28px,3.4vw,56px);margin-top:10px">هر عدد از کجا آمده</h2></div></div>
-  <p class="m" style="margin-bottom:14px;max-width:110ch">واقعی = مستقیم از اکسل شما شمرده شده. مقیاس‌شده = عدد واقعی × ۳٬۰۰۰. فرض = هدفی که پایلوت باید ثابتش کند. یک ماه = همان بازه ۳۰ روزه داده.</p>
-  <div class="tabw"><table class="mtab"><thead><tr><th>عدد</th><th>منبع در اکسل</th><th>روش محاسبه</th><th>نوع</th></tr></thead><tbody><tr><td>نمونه ← ۳ میلیون راننده</td><td dir="ltr" style="text-align:start">دستور شما</td><td>۱٬۰۰۰ راننده نمونه × ۳٬۰۰۰</td><td><span class="ty sc">پایه</span></td></tr><tr><td>۱۴۷ ریزش‌کرده، ۵۹ نزدیک خط</td><td dir="ltr" style="text-align:start">Drivers_Extended · Churn_Status</td><td>شمارش رانندگان</td><td><span class="ty re">واقعی</span></td></tr><tr><td>۴۸٪ دلایل ریزش</td><td dir="ltr" style="text-align:start">Churn_Reasons · Reason</td><td>۹۸ از ۲۰۶ مورد «اینسنتیو بی‌اثر»</td><td><span class="ty re">واقعی</span></td></tr><tr><td>۴٬۰۱۰ میلیارد ت کمیسیون در ماه</td><td dir="ltr" style="text-align:start">Commission_30d_Toman</td><td>۱٬۳۳۶٫۷ میلیون ت × ۳٬۰۰۰</td><td><span class="ty sc">مقیاس‌شده</span></td></tr><tr><td>۱٬۸۱۹ میلیارد ت اینسنتیو در ماه (۴۵٪)</td><td dir="ltr" style="text-align:start">Cost_To_Snapp_Toman</td><td>۶۰۶٫۳ میلیون ت × ۳٬۰۰۰</td><td><span class="ty sc">مقیاس‌شده</span></td></tr><tr><td>۱۸۵ از ۲۹۱ آفر ضررده</td><td dir="ltr" style="text-align:start">Cost_To_Snapp در برابر Commission_30d</td><td>شمارش جاهایی که هزینه > کمیسیون</td><td><span class="ty re">واقعی</span></td></tr><tr><td>۹۴۶ میلیارد ت در ماه صرفه‌جویی</td><td dir="ltr" style="text-align:start">همان دو ستون</td><td>Σ(هزینه − کمیسیون) روی ۱۸۵ مورد = ۳۱۵٫۲ میلیون × ۳٬۰۰۰</td><td><span class="ty sc">مقیاس‌شده</span></td></tr><tr><td>۷۴٪ به رانندگان کم‌ریسک</td><td dir="ltr" style="text-align:start">Cost_To_Snapp × Churn_Risk_Level</td><td>۴۵۰٫۱ از ۶۰۶٫۳ میلیون ت</td><td><span class="ty re">واقعی</span></td></tr><tr><td>۱۴ واحد درصد ریزش کمتر</td><td dir="ltr" style="text-align:start">Incentive_Completed × Churn_Status</td><td>ریسک متوسط/بالا: ۳۵٫۸٪ ریزش با تکمیل، ۴۹٫۸٪ بدون تکمیل (همبستگی)</td><td><span class="ty re">واقعی</span></td></tr><tr><td>تکمیل ۲۶٪ ← ۵۰٪</td><td dir="ltr" style="text-align:start">Incentive_Completed؛ Skip_Reason</td><td>امروز ۸۱ از ۳۱۰ راننده پرریسک تکمیل می‌کنند؛ دلیل اول رد کردن «هدف خیلی بالا». ۵۰٪ هدف پایلوت است</td><td><span class="ty as">فرض</span></td></tr><tr><td>+۱۶٬۸۰۰ راننده، +۲۳ میلیارد ت در ماه</td><td dir="ltr" style="text-align:start">محاسبه‌شده</td><td>۵۰۱ هزار × (۵۰٪ − ۲۶٪) × ۱۴ واحد؛ × ۱٫۳۷ میلیون ت میانگین کمیسیون</td><td><span class="ty as">پیش‌بینی</span></td></tr><tr><td>۱۰۰ هزار تیکت اینسنتیو در ماه</td><td dir="ltr" style="text-align:start">Support_Tickets · Contact_Reason</td><td>۴۰۱ تیکت در ۱۲ ماه ÷ ۱۲ × ۳٬۰۰۰</td><td><span class="ty sc">مقیاس‌شده</span></td></tr><tr><td>۵۰٪ کاهش این تیکت‌ها</td><td dir="ltr" style="text-align:start">ندارد</td><td>هدف پایلوت، باید اندازه‌گیری شود</td><td><span class="ty as">فرض</span></td></tr></tbody></table></div>
+  <div class="hlead"><div><div class="mono g scr">// sources and method</div><h2 class="split-w" style="font-size:clamp(28px,3.4vw,56px);margin-top:10px">Where every number comes from</h2></div></div>
+  <p class="m" style="margin-bottom:14px;max-width:110ch">Real = counted in your Excel. Scaled = real figure × 3,000. Assumption = a target the pilot must prove. One month = the 30-day window in the data.</p>
+  <div class="tabw"><table class="mtab"><thead><tr><th>Number</th><th>Source in the Excel</th><th>How it is calculated</th><th>Type</th></tr></thead><tbody><tr><td>Sample → 3M drivers</td><td dir="ltr" style="text-align:start">Your instruction</td><td>1,000 sample drivers × 3,000</td><td><span class="ty sc">Basis</span></td></tr><tr><td>147 churned, 59 near the line</td><td dir="ltr" style="text-align:start">Drivers_Extended · Churn_Status</td><td>Count of drivers</td><td><span class="ty re">Real</span></td></tr><tr><td>48% of churn reasons</td><td dir="ltr" style="text-align:start">Churn_Reasons · Reason</td><td>98 of 206 say "ineffective incentives"</td><td><span class="ty re">Real</span></td></tr><tr><td>4,010B T commission a month</td><td dir="ltr" style="text-align:start">Commission_30d_Toman</td><td>1,336.7M T × 3,000</td><td><span class="ty sc">Scaled</span></td></tr><tr><td>1,819B T incentives a month (45%)</td><td dir="ltr" style="text-align:start">Cost_To_Snapp_Toman</td><td>606.3M T × 3,000</td><td><span class="ty sc">Scaled</span></td></tr><tr><td>185 of 291 offers lost money</td><td dir="ltr" style="text-align:start">Cost_To_Snapp vs Commission_30d</td><td>Count where cost > commission</td><td><span class="ty re">Real</span></td></tr><tr><td>946B T a month avoided</td><td dir="ltr" style="text-align:start">Same two columns</td><td>Σ(cost − commission) on the 185 = 315.2M × 3,000</td><td><span class="ty sc">Scaled</span></td></tr><tr><td>74% to low-risk drivers</td><td dir="ltr" style="text-align:start">Cost_To_Snapp × Churn_Risk_Level</td><td>450.1M of 606.3M T</td><td><span class="ty re">Real</span></td></tr><tr><td>14 points less churn</td><td dir="ltr" style="text-align:start">Incentive_Completed × Churn_Status</td><td>Medium/high risk: 35.8% churned if completed, 49.8% if not (correlation)</td><td><span class="ty re">Real</span></td></tr><tr><td>Completion 26% → 50%</td><td dir="ltr" style="text-align:start">Incentive_Completed; Skip_Reason</td><td>Today 81 of 310 at-risk complete; top skip reason is "target too high". 50% is the pilot target</td><td><span class="ty as">Assumption</span></td></tr><tr><td>+16.8k drivers, +23B T a month</td><td dir="ltr" style="text-align:start">Derived</td><td>501k × (50% − 26%) × 14 pts; × 1.37M T average commission</td><td><span class="ty as">Projection</span></td></tr><tr><td>100k incentive tickets a month</td><td dir="ltr" style="text-align:start">Support_Tickets · Contact_Reason</td><td>401 tickets in 12 months ÷ 12 × 3,000</td><td><span class="ty sc">Scaled</span></td></tr><tr><td>−50% of those tickets</td><td dir="ltr" style="text-align:start">None</td><td>Pilot target, to be measured</td><td><span class="ty as">Assumption</span></td></tr></tbody></table></div>
  </div>
 </section>
 
 
 <!-- 4 AI -->
-<section class="scene" id="ai" data-form="4" data-name="۰۴ / سهم AI">
+<section class="scene" id="ai" data-form="4" data-name="04 / AI's role">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:0"><div class="no">۴</div><div><div class="mono k scr">// جایی که AI کار می‌کند</div><h2 class="split-w" style="font-size:clamp(28px,3.6vw,60px)">AI می‌سازد. اداره می‌کند. یاد می‌گیرد.</h2></div></div>
+   <div class="sh" style="margin-bottom:0"><div class="no">04</div><div><div class="mono k scr">// where AI does the work</div><h2 class="split-w" style="font-size:clamp(28px,3.6vw,60px)">AI builds it. Runs it. Learns.</h2></div></div>
    <ol class="stg" id="stg"></ol>
   </div>
   <div class="aibox">
@@ -468,45 +441,44 @@ h2{line-height:1.25}h3{line-height:1.35}
 </section>
 
 <!-- 5 FLOW -->
-<section class="scene" id="flow" data-form="5" data-name="۰۵ / از ۰ تا ۱۰۰">
+<section class="scene" id="flow" data-form="5" data-name="05 / From 0 to 100">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:6px"><div class="no">۵</div><div><div class="mono k scr">// کل مسیر</div><h2 style="font-size:clamp(26px,3vw,50px)">از ۰ تا ۱۰۰</h2></div></div>
-   <div class="counter"><span id="cnt">۰</span><sup>٪</sup></div>
-   <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
+   <div class="sh" style="margin-bottom:6px"><div class="no">05</div><div><div class="mono k scr">// the whole flow</div><h2 style="font-size:clamp(26px,3vw,50px)">From 0 to 100</h2></div></div>
+   <div class="counter"><span id="cnt">0</span><sup>%</sup></div>
+   <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
   </div>
   <div class="steps" id="steps"></div>
  </div>
 </section>
 
-<div class="mq"><div>یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ </div></div>
+<div class="mq"><div>ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ </div></div>
 
 <!-- ASK -->
-<section class="scene" id="ask" data-form="6" data-name="۰۶ / درخواست ما">
+<section class="scene" id="ask" data-form="6" data-name="06 / The ask">
  <div class="inner">
-  <div class="mono g scr">// درخواست ما</div>
-  <h2 class="ask"><div class="split-w">پایلوتش کنید.</div><div class="split-w o">ضرر نمی‌کنید.</div></h2>
-  <p class="fade-up" style="font-size:clamp(18px,1.6vw,24px);max-width:60ch;margin-top:20px;color:var(--mute)">یک شهر، یک ماه، یک گروه کنترل. اگر رانندگان حفظ‌شده × سود از هزینه آفرها بیشتر شد، گسترش می‌دهیم. گارد یعنی خود پایلوت هم نمی‌تواند ضرر کند.</p>
+  <div class="mono g scr">// the ask</div>
+  <h2 class="ask"><div class="split">Pilot it.</div><div class="split o">Can't lose.</div></h2>
+  <p class="fade-up" style="font-size:clamp(18px,1.6vw,24px);max-width:60ch;margin-top:20px;color:var(--mute)">One city, one month, one control group. If drivers kept × profit beats offer cost, we scale. The guard means the pilot itself cannot lose money.</p>
   <div class="road4">
-   <div class="fly-u"><b>هفته ۱ تا ۲</b><p>اعتبارسنجی هزینه آفرها و اثر نگهداشت با اپریشن. اتصال لایو تیکت‌ها و داده مسیر راننده.</p></div>
-   <div class="fly-u"><b>ماه ۱</b><p>پایلوت در یک شهر با گروه کنترل. اپریشن هر آفر را تأیید می‌کند.</p></div>
-   <div class="fly-u"><b>ماه ۲ تا ۳</b><p>تأیید خودکار آفرهایی که از گارد رد می‌شوند. استثناها با ایجنت‌ها.</p></div>
-   <div class="fly-u"><b>ماه ۴ به بعد</b><p>اجرا در کل ناوگان و اضافه شدن ونچرهای شریک بیشتر به کاتالوگ.</p></div>
+   <div class="fly-u"><b>Weeks 1–2</b><p>Validate offer costs and retention effects with ops. Connect live tickets and journey data.</p></div>
+   <div class="fly-u"><b>Month 1</b><p>Pilot in one city with a control group. Ops approves every offer.</p></div>
+   <div class="fly-u"><b>Months 2–3</b><p>Auto-approve offers that pass the guard. Agents keep exceptions.</p></div>
+   <div class="fly-u"><b>Month 4+</b><p>Fleet-wide rollout. More partner ventures in the catalog.</p></div>
   </div>
-  <div class="endrow"><a class="mag hov" id="mag" href="https://claude.ai/artifact/6UnGan3XqmqucH3QafCizW">باز کردن کنسول لایو ←</a><span class="mono m">فریبا · علی · آرشیا · ریحانه</span></div>
-  <p class="fine">همه اعداد بیزینسی از DriverOS_Full_Dataset.xlsx آمده‌اند (۱٬۰۰۰ راننده، یک بازه ۳۰ روزه) و × ۳٬۰۰۰ به ۳ میلیون راننده فعال رسیده‌اند. دو عدد فرض‌اند و علامت خورده‌اند: رسیدن نرخ تکمیل از ۲۶٪ به ۵۰٪، و ۵۰٪ کاهش تیکت‌های اینسنتیو. فاصله ۱۴ واحدی ریزش، همبستگی در داده است و گروه کنترل پایلوت آن را می‌سنجد. ردیف‌های کنسول از نمونه اول ۵۰ راننده‌ای است؛ اسم، منطقه و pain point در پروفایل‌ها و گوشی دمو هستند.</p>
+  <div class="endrow"><a class="mag hov" id="mag" href="../dashboard.html">Open the live console →</a><span class="mono m">Fariba · Ali · Arshia · Reyhaneh</span></div>
+  <p class="fine">Every business figure comes from DriverOS_Full_Dataset.xlsx (1,000 drivers, one 30-day window), scaled × 3,000 to 3M active drivers. Two figures are assumptions and are labelled: completion rising from 26% to 50%, and a 50% cut in incentive tickets. The 14-point churn gap is a correlation in the data, which the pilot's control group will test. Console rows come from the first 50-driver sample; names, zones and pain points in the profiles and phone are demo values.</p>
  </div>
 </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/three.min.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const fmt=n=>Math.round(n).toLocaleString('fa-IR');
-const fa=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(/\./g,'٫');
+const fmt=n=>Math.round(n).toLocaleString('en-US');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HAS_G=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
 let G=null;
@@ -519,14 +491,14 @@ function whoosh(){if(!SND.on)return;const c=ac();if(!c)return;const len=Math.flo
 const blip=()=>tone(880,.08,'triangle',.05,1.5);
 const chime=()=>{tone(660,.25,'sine',.08);setTimeout(()=>tone(990,.35,'sine',.07),90);setTimeout(()=>tone(1320,.45,'sine',.05),180)};
 const thud=()=>tone(90,.35,'sine',.25,.5);
-$('#snd').onclick=()=>{SND.on=!SND.on;const c=ac();if(c&&c.state==='suspended')c.resume();$('#snd').classList.toggle('on',SND.on);$('#snd').setAttribute('aria-pressed',SND.on);$('#sndt').textContent=SND.on?'صدا روشن':'صدا خاموش';if(SND.on)chime()};
+$('#snd').onclick=()=>{SND.on=!SND.on;const c=ac();if(c&&c.state==='suspended')c.resume();$('#snd').classList.toggle('on',SND.on);$('#snd').setAttribute('aria-pressed',SND.on);$('#sndt').textContent=SND.on?'Sound on':'Sound off';if(SND.on)chime()};
 
 /* ================= CURSOR ================= */
 {const c=$('#cur');let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
  const loop=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop();
  let lastH=null;
- document.addEventListener('pointerover',e=>{const h=e.target.closest('a,button,.hov,.stg li,.dr');c.classList.toggle('big',!!h);if(h&&h!==lastH){$('#curt').textContent=h.tagName==='A'?'باز کن':'کلیک';blip()}lastH=h});
+ document.addEventListener('pointerover',e=>{const h=e.target.closest('a,button,.hov,.stg li,.dr');c.classList.toggle('big',!!h);if(h&&h!==lastH){$('#curt').textContent=h.tagName==='A'?'OPEN':'CLICK';blip()}lastH=h});
 }
 
 /* ================= SPLIT TEXT ================= */
@@ -665,7 +637,7 @@ function renderPhone(anim){const p=P[cur],l=L(cur);
  $('#gpct').innerHTML=FA?`<b class="g">✓ ${dg(Math.round(p.cost/p.comm*100))}٪ کمیسیون ماهانه.</b> ارسال می‌شود.`:`<b class="g">✓ ${Math.round(p.cost/p.comm*100)}% of monthly commission.</b> Ships.`;
  if(anim&&HAS_G&&!RM){gsap.killTweensOf('#push');gsap.fromTo('#push',{y:'-160%'},{y:'0%',duration:.6,ease:'back.out(1.6)',delay:.2});gsap.to('#push',{y:'-160%',duration:.5,delay:2.8,ease:'power2.in'});gsap.fromTo('#oc',{scale:.85,rotation:-4,opacity:0},{scale:1,rotation:0,opacity:1,duration:.7,ease:'elastic.out(1,.6)'})}
 }
-$('#cta').onclick=()=>{const c=$('#cta');c.textContent=FA?'فعال شد ✓ هفته خوبی داشته باشی':'Activated ✓ Good luck this week';c.classList.add('done');chime();if(HAS_G&&!RM)gsap.fromTo('#phone',{rotation:3},{rotation:0,duration:.8,ease:'elastic.out(1,.3)'})};
+$('#cta').onclick=()=>{const c=$('#cta');c.textContent=FA?'فعال شد ✓ هفته خوبی داشته باشی':'Activated ✓ Good luck this week';c.classList.add('done');chime();if(HAS_G&&!RM)gsap.fromTo('#phone',{rotation:-3},{rotation:0,duration:.8,ease:'elastic.out(1,.3)'})};
 $('#cta').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#cta').click()}};
 function pick(id,auto){cur=id;drawQueue();renderDeck(true);renderWho();renderPhone(true);if(!auto)blip()}
 
@@ -681,31 +653,31 @@ function guardOn(on){if(on===guard)return;guard=on;$('#swap').classList.toggle('
 
 /* ================= AI ================= */
 const AI=[
- {k:'ساخت',h:'AI کنسول و سرویس را ساخت',l:['مدل داده، امتیاز چرن و گارد بیزینسی در چند ساعت با AI نوشته شد','داشبورد، پروفایل لایو و کارت‌های آفر با تیم ساخته و بارها اصلاح شد','همین کد، سرویس پشت اپ راننده می‌شود'],a:['چند هفته کار یک تیم توسعه','چند روز هکتون، ۴ نفر']},
- {k:'نگهداری',h:'AI سیستم و داده‌اش را نگه می‌دارد',l:['داده خراب یا متناقض را قبل از رسیدن به امتیاز پیدا می‌کند','وقتی قیمت یک ونچر عوض شود کاتالوگ را به‌روز می‌کند','هر تغییر را به زبان ساده برای اپریشن توضیح می‌دهد'],a:['QA و گزارش دستی','چک خودکار در هر اجرا']},
- {k:'RFM چابک',h:'سگمنت‌ها هر روز، برای هر راننده، از نو',l:['Recency: روزهای گذشته از آخرین سفر کامل','Frequency: سفرها در برابر هفته معمول خود راننده','Monetary: سود ماهانه برای اسنپ؛ سقف هزینه هر آفر'],a:['سگمنت فصلی','روزانه، برای هر راننده']},
- {k:'آفر لایو',h:'یک آفر لایو برای هر راننده',l:['pain point را با ونچری که حلش می‌کند جفت می‌کند','هزینه هر گزینه را با سود ماهانه همان راننده می‌سنجد','بهترین آفر مجاز را به اپ یا به ایجنت می‌فرستد'],a:['یک کمپین برای همه','یک آفر برای هر راننده']},
- {k:'داده لایو',h:'از هر نتیجه یاد می‌گیرد',l:['فعال‌سازی، تکمیل و ماندگاری ۱۴ روزه را دنبال می‌کند','نتایج را به امتیاز و اثر هر آفر برمی‌گرداند','پروفایل‌ها و داشبورد را با جریان سفرها لایو نگه می‌دارد'],a:['گزارش بعد از کمپین','حلقه بازخورد لایو']}
+ {k:'Build',h:'AI built the console and the service',l:['Data model, churn score and business guard written with AI in hours','Dashboard, live profile and offer cards generated and iterated with the team','The same code becomes the service behind the driver app'],a:['Weeks for a dev squad','Hackathon days, 4 people']},
+ {k:'Maintain',h:'AI maintains the system and its data',l:['Flags broken or contradictory data before it reaches a score','Updates the catalog when a venture changes its price','Explains every change in plain language for ops'],a:['Manual QA and reports','Automatic checks, every run']},
+ {k:'Agile RFM',h:'Segments re-cut every day, per driver',l:['Recency: days since the last completed trip','Frequency: trips against the driver\'s own normal week','Monetary: monthly profit to Snapp, the ceiling for any offer'],a:['Quarterly segments','Daily, per driver']},
+ {k:'Live offers',h:'A live offer for every driver',l:['Matches the pain point to the venture that fixes it','Prices every option against that driver\'s monthly profit','Sends the best passing offer to the app, or to an agent'],a:['One campaign for all','One offer per driver']},
+ {k:'Live data',h:'Learns from every outcome',l:['Tracks activation, completion and 14-day retention','Feeds results back into the score and each offer\'s lift','Keeps profiles and dashboards live as trips stream in'],a:['Post-campaign report','Live feedback loop']}
 ];
 $('#stg').innerHTML=AI.map((x,i)=>`<li data-i="${i}">${x.k}</li>`).join('');
-$('#panes').innerHTML=AI.map((x,i)=>`<div class="pane" data-i="${i}"><div class="mono">مرحله ${fa(i+1)} از ۵ · ${x.k}</div><h3>${x.h}</h3><ul>${x.l.map(t=>`<li>${t}</li>`).join('')}</ul><div class="vs"><div><span>قبل</span>${x.a[0]}</div><div class="w2"><span>با DriverOS AI</span><b>${x.a[1]}</b></div></div></div>`).join('');
+$('#panes').innerHTML=AI.map((x,i)=>`<div class="pane" data-i="${i}"><div class="mono">STAGE ${i+1} / 5 · ${x.k.toUpperCase()}</div><h3>${x.h}</h3><ul>${x.l.map(t=>`<li>${t}</li>`).join('')}</ul><div class="vs"><div><span>BEFORE</span>${x.a[0]}</div><div class="w2"><span>WITH DRIVEROS AI</span><b>${x.a[1]}</b></div></div></div>`).join('');
 let aiCur=-1;
-function setAI(i,quiet){if(i===aiCur)return;aiCur=i;$$('#stg li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));$$('.pane').forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('on',on);if(on&&!quiet&&HAS_G&&!RM){gsap.fromTo(p.querySelector('h3'),{x:i%2?-120:120,opacity:0,skewX:i%2?12:-12},{x:0,opacity:1,skewX:0,duration:.7,ease:'expo.out'});gsap.fromTo(p.querySelectorAll('li,.vs>div'),{y:40,opacity:0},{y:0,opacity:1,stagger:.06,duration:.5,delay:.1,ease:'power3.out'});scramble(p.querySelector('.mono'))}});if(!quiet){blip();if(G)G.pulse()}}
+function setAI(i,quiet){if(i===aiCur)return;aiCur=i;$$('#stg li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));$$('.pane').forEach(p=>{const on=+p.dataset.i===i;p.classList.toggle('on',on);if(on&&!quiet&&HAS_G&&!RM){gsap.fromTo(p.querySelector('h3'),{x:i%2?120:-120,opacity:0,skewX:i%2?-12:12},{x:0,opacity:1,skewX:0,duration:.7,ease:'expo.out'});gsap.fromTo(p.querySelectorAll('li,.vs>div'),{y:40,opacity:0},{y:0,opacity:1,stagger:.06,duration:.5,delay:.1,ease:'power3.out'});scramble(p.querySelector('.mono'))}});if(!quiet){blip();if(G)G.pulse()}}
 $$('#stg li').forEach(l=>l.onclick=()=>setAI(+l.dataset.i));
 
 /* ================= FLOW ================= */
 const FLOW=[
- {p:0,h:'ورود داده',t:'سفر، درآمد، تیکت، اینسنتیو و رویدادهای مسیر راننده وارد می‌شوند.',g:'یک رکورد لایو برای هر راننده'},
- {p:20,h:'شناسایی ریسک',t:'افت سفر + روزهای بیکاری = امتیاز چرن. بیکاری ۷+ روزه علامت می‌خورد.',g:'یک هفته هشدار زودهنگام'},
- {p:40,h:'سگمنت‌بندی',t:'RFM چابک، سبک کار و pain point هر راننده را در یک سگمنت می‌گذارد.',g:'اپریشن می‌بیند چرا، نه فقط چه کسی'},
- {p:60,h:'ساخت آفر',t:'AI آفر ونچر را انتخاب و با سود ماهانه راننده قیمت‌گذاری می‌کند.',g:'هیچ آفری ضرر نمی‌دهد'},
- {p:80,h:'ارسال',t:'تأیید با یک کلیک یا ارسال خودکار. پوش و کارت داخل اپ.',g:'ساعت کار کمتر برای هر کیس'},
- {p:100,h:'حفظ و یادگیری',t:'تکمیل آفر و ماندگاری ۱۴ روزه به مدل برمی‌گردد.',g:'چرن کمتر، سود بیشتر'}
+ {p:0,h:'Data in',t:'Trips, earnings, tickets, incentives and journey events stream in.',g:'One live record per driver'},
+ {p:20,h:'Risk detected',t:'Trip drop + idle days give a churn score. 7+ idle days are flagged.',g:'A week of early warning'},
+ {p:40,h:'Segmented',t:'Agile RFM, journey style and pain point put each driver in a segment.',g:'Ops sees why, not just who'},
+ {p:60,h:'Offer built',t:'AI picks the venture offer and costs it against monthly profit.',g:'No offer can lose money'},
+ {p:80,h:'Delivered',t:'One-click approval or auto-send. Push and in-app card.',g:'Fewer agent hours per case'},
+ {p:100,h:'Kept & learned',t:'Completion and 14-day retention flow back into the model.',g:'Lower churn, more profit'}
 ];
-$('#steps').innerHTML=FLOW.map((f,i)=>`<div class="step" data-i="${i}"><div class="n">${fa(f.p)}</div><div><h3>${f.h}</h3><p>${f.t}</p><div class="got">← ${f.g}</div></div></div>`).join('');
+$('#steps').innerHTML=FLOW.map((f,i)=>`<div class="step" data-i="${i}"><div class="n">${f.p}</div><div><h3>${f.h}</h3><p>${f.t}</p><div class="got">→ ${f.g}</div></div></div>`).join('');
 const roadp=$('#roadp'),RL=roadp.getTotalLength();roadp.style.strokeDasharray=RL;roadp.style.strokeDashoffset=RL;
 let lastAct=-1;
-function setFlow(v){$('#cnt').textContent=fa(Math.round(v));roadp.style.strokeDashoffset=RL*(1-v/100);const act=FLOW.reduce((a,f,i)=>v>=f.p?i:a,0);$$('.step').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('on',i<=act);s.classList.toggle('now',i===act)});if(act!==lastAct){lastAct=act;tone(300+act*120,.15,'square',.03)}}
+function setFlow(v){$('#cnt').textContent=Math.round(v);roadp.style.strokeDashoffset=RL*(1-v/100);const act=FLOW.reduce((a,f,i)=>v>=f.p?i:a,0);$$('.step').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('on',i<=act);s.classList.toggle('now',i===act)});if(act!==lastAct){lastAct=act;tone(300+act*120,.15,'square',.03)}}
 
 /* ================= WEBGL SWARM ================= */
 if(typeof THREE!=='undefined'){try{G=(()=>{
@@ -803,3 +775,5 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes
 if(HAS_G){guard=null;guardOn(false)}fillConsole();figHist();figScat();drawQueue();renderDeck(false);renderWho();renderPhone(false);cstep=0;setAI(0,true);if(HAS_G)setFlow(0);if(!RM)startRot();
 }
 </script>
+
+</html>

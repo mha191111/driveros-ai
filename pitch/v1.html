@@ -1,7 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DriverOS AI Pitch</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="../assets/fonts/fonts-314a192e.css" rel="stylesheet">
 <style>
 /* VOICE work, pitched on a stage: first hackathon session, jury and team
    IDEA a retention control room: the same console ops will use, then the driver's phone, then the money
@@ -247,7 +250,7 @@ input[type=range]{width:100%;accent-color:var(--mint);height:28px}
   <div class="split">
    <div><div class="kicker">1 · The ops console</div><h2>One screen shows who is leaving, why, and what to offer</h2></div>
    <div><p class="lede" style="margin-top:0">Running on the real 1,000-driver dataset. Pick a driver in the chart, or let the profile rotate live, the way it will refresh with streaming trip data.</p>
-   <div class="ctl" style="margin-top:14px"><a class="btnlink" href="https://claude.ai/artifact/6UnGan3XqmqucH3QafCizW">Open the live dashboard</a><button class="chip" id="auto">Pause rotation</button></div></div>
+   <div class="ctl" style="margin-top:14px"><a class="btnlink" href="../dashboard.html">Open the live dashboard</a><button class="chip" id="auto">Pause rotation</button></div></div>
   </div>
   <div class="browser rise">
    <div class="bar"><i></i><i></i><i></i><span class="url">driveros.ai / console / overview</span><span class="live">Live</span></div>
@@ -379,7 +382,7 @@ input[type=range]{width:100%;accent-color:var(--mint);height:28px}
     <li><b>Month 2 to 3:</b> auto-approve offers that pass the guard, agents keep exceptions.</li>
     <li><b>Month 4+:</b> roll out fleet-wide and add partner ventures to the catalog.</li>
    </ol></div>
-   <div class="card" style="background:linear-gradient(160deg,#134a3c,#0f2a3a);border-color:#3fd19c66"><h3>The ask</h3><p style="color:var(--mute);margin-top:8px">One city, one month, one control group. If kept drivers × profit beats offer cost, we scale. The guard means the pilot itself cannot lose money.</p><a class="btnlink" style="margin-top:16px" href="https://claude.ai/artifact/6UnGan3XqmqucH3QafCizW">See the working console</a></div>
+   <div class="card" style="background:linear-gradient(160deg,#134a3c,#0f2a3a);border-color:#3fd19c66"><h3>The ask</h3><p style="color:var(--mute);margin-top:8px">One city, one month, one control group. If kept drivers × profit beats offer cost, we scale. The guard means the pilot itself cannot lose money.</p><a class="btnlink" style="margin-top:16px" href="../dashboard.html">See the working console</a></div>
   </div>
   <p class="foot">Real data: 1,000-driver dataset (147 churned, 59 near the 14-day line, 300 in the queue; 185 of 291 paid incentives above 30-day commission). Driver rows shown in the console come from the earlier 50-driver sample. Demo values: pain points, zones and tenure in the profiles. Fleet-wide figures, save rates, offer costs and ops hours are estimates for discussion, not results. Money in Toman; k = thousand, M = million, B = billion.</p>
  </div>
@@ -566,3 +569,5 @@ drawGuard();impact();renderLoop();pick('D019');if(!RM)startAuto();else stopAuto(
 if(RM){$('#fill').style.width='100%';$('#car').style.left='100%';$('#car').textContent='100';document.querySelectorAll('.track .st').forEach(s=>s.classList.add('on'))}
 }
 </script>
+
+</html>

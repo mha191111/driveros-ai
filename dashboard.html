@@ -1,7 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DriverOS AI Console</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts-d54d4b4a.css" rel="stylesheet">
 <style>
 /* VOICE work: an ops console for a hackathon jury and the team
    IDEA a CRM admin console (sidebar, queue, profile drawer) like the tools ops already use
@@ -96,6 +99,7 @@ select,input{background:var(--card);border:1px solid var(--line);border-radius:8
 </div>
 <div id="drawer"></div>
 
+<script src="data.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -309,25 +313,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#d
 (async()=>{
   const el=document.getElementById('load');
   try{
-    const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let got=0;
-    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;el.textContent=`Loading drivers… ${Math.round(got/1024)} KB`}
-    const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
-    D=JSON.parse(txt);D.forEach(prep);byId=Object.fromEntries(D.map(d=>[String(d.id),d]));
+    D=window.DRIVEROS_DATA;if(!D)throw new Error("data.js missing");D.forEach(prep);byId=Object.fromEntries(D.map(d=>[String(d.id),d]));
     QUEUE=D.filter(d=>d.st==='Active'&&(d.risk!=='Low'||d.cs==='Approaching-14d'||d.cs==='Churned'));const PR=d=>d.cs==='Approaching-14d'?0:d.risk==='High'&&d.cs!=='Churned'?1:d.cs==='Churned'?2:3;QUEUE.sort((a,b)=>(PR(a)-PR(b))||(b.score*b.contrib-a.score*a.contrib));
     render();
   }catch(e){el.textContent='Could not load the driver data. Reload the page to try again.'}
 })();
 
-(async()=>{
-  try{
-    if(!window.claude||!claude.use)return;
-    const u=await claude.use('user');if(u)try{me=await u.id()}catch(e){}
-    db=await claude.use('db');if(!db)return;
-    db.collection('decisions').onSnapshot(snap=>{
-      const next={};snap.docs.forEach(doc=>{const x=doc.data();if(x&&x.driver!=null)next[x.driver]=x});
-      decisions=next;mode='shared';saveLocal();render();
-    },()=>{});
-  }catch(e){}
-})();
+
 }
 </script>
+
+</html>
