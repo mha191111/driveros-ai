@@ -300,6 +300,8 @@ main{position:relative;z-index:1}
 #deck .recm b{font-size:15px}
 @media(max-width:899px){.cons{grid-template-columns:1fr}.cview{height:auto;padding:12px}.cv{position:relative;inset:auto;opacity:1;pointer-events:auto;margin-bottom:26px}.fig2{min-height:320px}.qgrid,.pgrid{grid-template-columns:1fr}.ckpi{grid-template-columns:repeat(3,minmax(0,1fr))}.csteps li{opacity:1}.ann{position:relative;inset:auto;max-width:none;margin-bottom:8px}.fig2 .host{top:auto;height:300px;position:relative}}
 
+@media(min-width:900px) and (max-height:860px){.cview{height:calc(100vh - 215px)}.ckpi b{font-size:18px}.ckpi>div{padding:6px 9px}#deck .weeks{height:30px;margin-top:14px}#deck .facts{gap:4px;margin:6px 0}#deck .facts b{font-size:14px}#deck .facts div{padding:4px 8px}.pc .cd b{font-size:24px}#deck .ring{width:50px;height:50px}#deck .ring b{font-size:13px}.row{margin-bottom:4px}.cvh{margin-bottom:4px}#deck .recm{padding:6px 10px}.qr{padding:3px 6px}.qr.more{display:none}.csteps li{padding:9px 12px}.csteps li span{font-size:13px}}
+
 /* ---------- Persian / RTL overrides ---------- */
 body{font-family:Vazirmatn,Inter,system-ui,sans-serif;font-size:18px}
 h1,h2,h3,.sh .no,.kpi b,.pc .id,.facts b,.ring b,.flt b,.ahd .app,.ahd .st b,.oc .ttl,.bignum,.hp .big,.stg li,.counter,.step .n,.step h3,.road4 b,.mag,.mq div,.brand,.sticker text{font-family:Unbounded,Vazirmatn,sans-serif}
@@ -647,7 +649,7 @@ let rot=null;
 function startRot(){clearInterval(rot);rot=setInterval(()=>pick(IDS[(IDS.indexOf(cur)+1)%IDS.length],true),5000)}
 function stopRot(){clearInterval(rot)}
 let cstep=-1;
-function setStep(i){if(i===cstep)return;cstep=i;$$('#csteps li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));$$('.cv').forEach(v=>{const on=+v.dataset.i===i;v.classList.toggle('on',on);if(on&&HAS_G&&!RM)gsap.fromTo(v,{opacity:0,y:30,scale:.98},{opacity:1,y:0,scale:1,duration:.6,ease:'power3.out'})});blip();if(G)G.pulse()}
+function setStep(i){if(i===cstep)return;cstep=i;$$('#csteps li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));$$('.cv').forEach(v=>{const on=+v.dataset.i===i;v.classList.toggle('on',on);if(HAS_G){gsap.killTweensOf(v);gsap.set(v,{clearProps:'opacity,transform'});if(on&&!RM)gsap.fromTo(v,{opacity:0,y:30,scale:.98},{opacity:1,y:0,scale:1,duration:.6,ease:'power3.out',clearProps:'opacity,transform'})}});blip();if(G)G.pulse()}
 $$('#csteps li').forEach(l=>l.onclick=()=>setStep(+l.dataset.i));
 
 /* ================= PHONE ================= */
