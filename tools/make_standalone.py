@@ -70,15 +70,17 @@ def standalone(html, lang, direction, depth):
     html = html.replace(DASH_URL, f'{up}dashboard.html')
     head = (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n')
+    if html.lstrip().lower().startswith('<!doctype'):
+        return html  # page already has its own document skeleton
     return head + html.lstrip() + '\n</html>\n'
 
 
 def patch_dashboard(html):
-    start = html.index("const r=await fetch('data.json')")
-    end = html.index('D=JSON.parse(txt);') + len('D=JSON.parse(txt);')
-    html = html[:start] + 'D=window.DRIVEROS_DATA;if(!D)throw new Error("data.js missing");' + html[end:]
+    html, n = re.subn(r"const r=await fetch\('data\.json'\).*?D=JSON\.parse\((?:txt|new TextDecoder\(\)\.decode\(await new Blob\(parts\)\.arrayBuffer\(\)\))\);",
+                      lambda m: 'D=window.DRIVEROS_DATA;if(!D)throw new Error("data.js missing");', html, count=1, flags=re.S)
+    assert n == 1, 'dashboard data loader not found'
     # drop the claude.ai shared-database block: decisions stay in this browser
-    s = html.index('(async()=>{\n  try{\n    if(!window.claude')
+    s = re.search(r'\(async\(\)=>\{\s*try\{\s*if\(!window\.claude', html).start()
     e = html.index('})();', s) + len('})();')
     html = html[:s] + html[e:]
     html = html.replace('<script>', '<script src="data.js"></script>\n<script>', 1)
