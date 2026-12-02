@@ -4,9 +4,13 @@ Snapp hackathon project (Dec 2026): an AI co-pilot that predicts which drivers a
 
 Everything here is plain HTML, CSS and JavaScript. No server, no build step, no account needed.
 
-> ⚠️ This repo contains real driver sample data (`data.js`, `data/DriverOS_Full_Dataset.xlsx`). Keep it **private**.
+**Live site:** https://mha191111.github.io/driveros-ai/
+
+> ⚠️ This repo is public and contains real driver sample data (`data.js`, `data/DriverOS_Full_Dataset.xlsx`).
 
 ## How to open
+
+Click the live site link above, or open it offline:
 
 1. Download the repo (green **Code** button → **Download ZIP**) and unzip it.
 2. Double-click **`index.html`**. It links to every page.
