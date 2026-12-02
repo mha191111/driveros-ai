@@ -401,7 +401,7 @@ h2{line-height:1.25}h3{line-height:1.35}
    <div class="isl"></div>
    <div class="sb" dir="ltr"><span>9:41</span><span>5G ▮▮▮</span></div>
    <div class="push" id="push"><div class="ic">S</div><div><b>اسنپ درایور</b><br><span id="ptxt"></span></div></div>
-   <div class="ahd"><div class="r1"><span class="app">اسنپ درایور</span><span class="onl">● آنلاین</span></div><div class="hi">سلام <span id="pname"></span></div><div class="st"><div>این هفته<b id="pearn"></b></div><div>سفرها<b id="ptrips"></b></div></div></div>
+   <div class="ahd"><div class="r1"><span class="app">اسنپ درایور</span><span class="onl">● آنلاین</span></div><div class="hi">سلام <span id="pname"></span></div><div class="st"><div>درآمد ۳۰ روز<b id="pearn"></b></div><div>سفر ۳۰ روز<b id="ptrips"></b></div></div></div>
    <div class="oc" id="oc">
     <div class="for">مخصوص تو · ۷ روز اعتبار</div>
     <div class="ttl" id="ottl"></div>
@@ -410,7 +410,7 @@ h2{line-height:1.25}h3{line-height:1.35}
     <div class="cta hov" id="cta" role="button" tabindex="0">فعال‌سازی آفر</div>
     <div class="ex"><span id="oval"></span><span>شرایط</span></div>
    </div>
-   <div class="mini"><div><span>ساعت اوج منطقه شما</span><b>۷ تا ۱۰ صبح</b></div><div><span>تقاضای نزدیک شما</span><b style="color:#0b8f4c">بالا</b></div></div>
+   <div class="mini"><div><span>زمان دلخواه شما</span><b id="ptime"></b></div><div><span>قابل دسترس بودن هدف</span><b id="pfeas" style="color:#0b8f4c"></b></div></div>
    <div class="tabs"><span class="on">خانه</span><span>سفرها</span><span>درآمد</span><span>آفرها</span><span>پروفایل</span></div>
   </div></div>
   <div class="side">
@@ -497,7 +497,7 @@ h2{line-height:1.25}h3{line-height:1.35}
    <div class="fly-u"><b>ماه ۴ به بعد</b><p>اجرا در کل ناوگان و اضافه شدن ونچرهای شریک بیشتر به کاتالوگ.</p></div>
   </div>
   <div class="endrow"><a class="mag hov" id="mag" href="../dashboard.html">باز کردن کنسول لایو ←</a><span class="mono m">فریبا · علی · آرشیا · ریحانه</span></div>
-  <p class="fine">همه اعداد بیزینسی از DriverOS_Full_Dataset.xlsx آمده‌اند (۱٬۰۰۰ راننده، یک بازه ۳۰ روزه) و × ۳٬۰۰۰ به ۳ میلیون راننده فعال رسیده‌اند. دو عدد فرض‌اند و علامت خورده‌اند: رسیدن نرخ تکمیل از ۲۶٪ به ۵۰٪، و ۵۰٪ کاهش تیکت‌های اینسنتیو. فاصله ۱۴ واحدی ریزش، همبستگی در داده است و گروه کنترل پایلوت آن را می‌سنجد. ردیف‌های کنسول از نمونه اول ۵۰ راننده‌ای است؛ اسم، منطقه و pain point در پروفایل‌ها و گوشی دمو هستند.</p>
+  <p class="fine">همه اعداد بیزینسی از DriverOS_Full_Dataset.xlsx آمده‌اند (۱٬۰۰۰ راننده، یک بازه ۳۰ روزه) و × ۳٬۰۰۰ به ۳ میلیون راننده فعال رسیده‌اند. دو عدد فرض‌اند و علامت خورده‌اند: رسیدن نرخ تکمیل از ۲۶٪ به ۵۰٪، و ۵۰٪ کاهش تیکت‌های اینسنتیو. فاصله ۱۴ واحدی ریزش، همبستگی در داده است و گروه کنترل پایلوت آن را می‌سنجد. کنسول و گوشی رانندگان واقعی فایل اکسل را نشان می‌دهند (شناسه، شهر، سفرها، پول، pain point، تیکت‌ها و ترجیحات). فقط آفر پیشنهادی و هزینه‌اش از ماست و به‌عنوان پیشنهاد علامت خورده است.</p>
  </div>
 </section>
 </main>
@@ -659,8 +659,8 @@ $$('#csteps li').forEach(l=>l.onclick=()=>setStep(+l.dataset.i));
 function renderWho(){$('#who').innerHTML=IDS.map(id=>`<button class="${id===cur?'on':''}" data-id="${id}">${L(id).name} · ${TX.city[P[id].city]} <b>${TX.pain[P[id].pain[0][0]]}</b></button>`).join('');$$('#who button').forEach(b=>b.onclick=()=>{stopRot();pick(+b.dataset.id)})}
 function renderPhone(anim){const p=P[cur],l=L(cur);
  $('#pname').textContent=l.name;$('#pearn').textContent=kT(p.gross);$('#ptrips').textContent=dg(p.r30);$('#ptxt').textContent=(FA?'یک آفر مخصوص تو: ':'An offer picked for you: ')+l.type;
- $('#ottl').textContent=l.offer;$('#owhy').textContent=l.why;$('#oval').textContent=(FA?'ارزش حدود ':'Worth about ')+kT(p.cost);
- const done=Math.round(p.goal*.35);$('#oprog').textContent=FA?`${dg(done)} از ${dg(p.goal)} سفر`:`${done}/${p.goal} TRIPS`;$('#obar').style.width=done/p.goal*100+'%';
+ $('#ottl').textContent=l.offer;$('#owhy').textContent=l.why;$('#oval').textContent=(FA?'هزینه پیشنهادی (فرض) ':'Proposed cost (assumption) ')+kT(p.cost);
+ const done=0;$('#oprog').textContent=FA?`${dg(done)} از ${dg(p.goal)} سفر`:`${done}/${p.goal} TRIPS`;$('#obar').style.width='2%';const TIMES={morning:['Morning','صبح'],evening:['Evening','عصر'],night:['Night','شب'],weekend:['Weekend','آخر هفته']};if($('#ptime'))$('#ptime').textContent=(TIMES[p.time]||['-','-'])[FA?1:0];if($('#pfeas'))$('#pfeas').textContent=FA?`${dg(p.feas)} از ${dg(5)}`:`${p.feas}/5`;
  const c=$('#cta');c.textContent=FA?'فعال‌سازی آفر':'Activate offer';c.classList.remove('done');
  $('#awhy').innerHTML=FA?`<b dir="ltr">${cur}</b>، ${TX.city[p.city]}. آخرین سفر ${dg(p.last)} روز پیش؛ ${dg(p.to14)} روز تا خط چرن. امتیاز ریسک ${dg(p.score)}. (داده واقعی)`:`<b>${cur}</b>, ${TX.city[p.city]}. Last trip ${p.last} days ago, ${p.to14} days to the churn line. Risk score ${p.score}. (Real data)`;
  $('#afit').innerHTML=FA?`pain point <b>${TX.pain[p.pain[0][0]]}</b> از ${TX.src[p.pain[0][1]]}؛ ترجیح راننده: ${TX.pref[p.pref]}. ${l.type}${l.venture?`، با مشارکت ${l.venture}`:''}.`:`Pain point <b>${TX.pain[p.pain[0][0]]}</b> from a ${TX.src[p.pain[0][1]]}; prefers ${TX.pref[p.pref].toLowerCase()}. ${l.type}${l.venture?`, co-funded with ${l.venture}`:''}.`;

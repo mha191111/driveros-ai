@@ -163,7 +163,7 @@ select{background:var(--card2);border:1px solid var(--line);border-radius:10px;p
 .dw{background:var(--bg);width:min(1000px,100%);height:100%;overflow-y:auto;padding:20px clamp(16px,2.4vw,28px) 40px;border-left:1px solid var(--line)}
 .x{background:var(--card2);border:1px solid var(--line);border-radius:12px;width:42px;height:42px;cursor:pointer;font-size:20px;flex:none}
 .empty{color:var(--mute);padding:14px 0;font-size:13px;margin:0}
-.note{font-size:11.5px;color:var(--mute);margin-top:24px;max-width:110ch;line-height:1.6}
+.note-c{margin-top:24px}.note p{margin:0 0 8px}.note{font-size:11.5px;color:var(--mute);margin-top:24px;max-width:110ch;line-height:1.6}
 .log{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;font-size:12.5px}
 .log li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .load{padding:80px 0;color:var(--mute);font-family:'JetBrains Mono',monospace}
@@ -327,7 +327,7 @@ function spendByRisk(){
   const R=['Low','Medium','High'].map(r=>{const p=D.filter(d=>d.risk===r&&d.cost>0);return [r,sum(p,d=>d.cost),p.length]});
   const tot=sum(R,x=>x[1]);
   return `<div class="track" style="height:30px;border-radius:9px">${R.map(([r,v])=>`<i style="width:${v/tot*100}%;background:${RC[r]}" title="${r}: ${T(v)} T"></i>`).join('')}</div>
-   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${R.map(([r,v,n])=>`<div><div class="cap">${r} risk</div><div class="mono" style="font-size:22px;font-weight:700;color:${RC[r]}">${pct(v,tot)}%</div><div class="cap">${ST(v)} T · ${S(n)} paid</div></div>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${R.map(([r,v,n])=>`<div><div class="cap">${r} risk</div><div class="mono" style="font-size:22px;font-weight:700;color:${RC[r]}">${v/tot<.1?(v/tot*100).toFixed(1):pct(v,tot)}%</div><div class="cap">${ST(v)} T · ${S(n)} paid</div></div>`).join('')}</div>
    <p class="cap" style="margin-top:10px">Most of the money went to drivers who were not leaving.</p>`;
 }
 function funnel(){
@@ -440,7 +440,7 @@ function profile(id,where){
     <div><b style="color:${d.last>=14?'var(--r)':d.last>=10?'var(--y)':'var(--ink)'}">${d.last}d</b><span>since last trip</span></div>
     <div><b>${d.to14>0?d.to14+'d':'passed'}</b><span>to the 14-day line</span></div>
     <div><b>${d.rp30}→${d.r30}</b><span>rides, prev → last 30d</span></div>
-    <div><b>${T(d.contrib)}</b><span>commission to Snapp/mo</span></div>
+    <div><b>${T(d.contrib)}</b><span>monthly commission (guard ceiling)</span></div>
     <div><b>${T(d.net)}</b><span>driver's net, 30d</span></div>
     <div><b>${fmt(d.eph)}</b><span>Toman per online hour</span></div></div></div>
   ${inQ&&d.st==='Active'?`<div class="card decide"><div><div class="ch"><h2>Pick the offer</h2><p>safe first, then fit, then net value</p></div>
@@ -451,7 +451,7 @@ function profile(id,where){
     ${gbar('Offer cost',o.cost,gmax,o.g1?'var(--g)':'var(--r)')}
     ${gbar('Expected value',o.value,gmax,o.g2?'var(--g)':'var(--r)')}
     ${verdict}
-    <p class="cap">Expected value = risk ${d.score}% × lift ${Math.round(o.lift*100)}% × monthly commission. Lift and offer costs are planning assumptions.</p>
+    <p class="cap">Ceiling = monthly commission from the Excel file: the higher of last 30 days' commission (${T(d.comm)} T) and previous 30 days' rides × average fare × commission rate. Expected value = risk ${d.score}% × lift ${Math.round(o.lift*100)}% × that commission. <b>Offer costs and lift are our assumptions</b>, not data.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${dec?`<div class="verdict ${dec.status==='approved'?'t-g':'t-r'}" style="flex:1">${dec.status==='approved'?'Approved':'Declined'}: ${esc(dec.offer)} · <a class="idl" onclick="dos.undo(${d.id})">undo</a></div>`
      :`<button class="btn ap" onclick="dos.decide(${d.id},'approved')" ${o.ok?'':'disabled'}>Approve<span class="kbd">A</span></button><button class="btn de" onclick="dos.decide(${d.id},'declined')">Decline<span class="kbd">D</span></button>`}</div>
     ${where==='panel'?'<p class="cap">Keyboard: J and K move through the queue.</p>':''}</div></div></div>`:''}
@@ -459,7 +459,7 @@ function profile(id,where){
     <div class="wk">${d.wk.map((v,i)=>`<div title="${lab(d.wst[i])}"><b class="mono" style="font-weight:500">${v}</b><i style="height:${v/mx*86}px;background:${stc[d.wst[i]]||'var(--grey)'}"></i><span>w${i+1}</span></div>`).join('')}</div>
     <div class="lg"><span><i style="background:var(--g)"></i>Normal</span><span><i style="background:var(--y)"></i>Early disengagement</span><span><i style="background:var(--r)"></i>Turning point or churned</span></div>
     <h3 style="margin:20px 0 0">Driver's money, last 30 days</h3>${waterfall(d)}</div>
-   <div class="card"><div class="ch"><h2>What the driver sees</h2><p>Snapp Driver app preview</p></div>${phone(d,o)}
+   <div class="card"><div class="ch"><h2>What the driver sees</h2><p>preview of our proposed offer</p></div>${phone(d,o)}
     ${d.quote?`<p class="cap" style="margin:14px 0 6px">Driver's own words (case study)</p><div class="quote">${esc(d.quote)}</div>`:''}</div></div>
   <div class="g3" style="margin:0">
    <div class="card"><h2>Pain points and churn reasons</h2>${d.pain.length||d.why.length?`<ul class="tl">${d.pain.map(p=>`<li style="--c:${p[1]==='high'?'var(--r)':p[1]==='medium'?'var(--y)':'var(--grey)'}"><div>${lab(p[0])} <small>${esc(p[1])} · ${lab(p[2]).toLowerCase()} · ${esc(String(p[3]).slice(0,10))}</small></div></li>`).join('')}${d.why.map(w=>`<li style="--c:var(--r)"><div><b>${lab(w[0])}</b> <small>churn reason · ${lab(w[1]).toLowerCase()}</small></div></li>`).join('')}</ul>`:'<p class="empty">None recorded.</p>'}</div>
@@ -520,7 +520,10 @@ function render(){
   const drv=h.startsWith('driver-')?h.slice(7):null;
   if(!drv&&VIEWS[h])view=h;
   const qs=$('#qs'),st=qs?qs.scrollTop:0,ws=scrollY;
-  $('#view').innerHTML=VIEWS[view]()+`<p class="note">Source: DriverOS_Full_Dataset.xlsx, 1,000 drivers across 9 sheets (drivers, pain points, churn reasons, tickets, incentive feedback, reactivations, case studies, 8-week journeys, data quality). Weekly journeys have no driver ID and are matched by row order. Money in Toman, last 30 days unless stated. Offer costs and retention lift are planning assumptions. The Snapp 3M view multiplies the sample by 3,000.</p>`;
+  $('#view').innerHTML=VIEWS[view]()+`<div class="card note-c"><h2 style="margin-bottom:8px">Sources and method</h2><div class="note" style="margin:0">
+<p><b>From the Excel file (DriverOS_Full_Dataset.xlsx, 1,000 drivers, one 30-day window):</b> churn status, days since last trip, days to the 14-day line, risk score and level, rides, fares, gross income, commission, bonus, fuel, maintenance, net income, incentive cost to Snapp, funnel stage and skip reason (Drivers_Extended); pain points (Pain_Point_Log); churn reasons (Churn_Reasons); tickets and outcomes, 12 months (Support_Tickets); preferred reward, timing and target feasibility (Incentive_Feedback); 8-week rides (Journey_Timeline, matched by row order because it has no driver ID); reactivations and quotes (Reactivation_Events, Driver_Case_Studies).</p>
+<p><b>Calculated from those columns:</b> "offers that lost money" = Cost_To_Snapp &gt; Commission_30d; monthly commission for the guard = the higher of Commission_30d and Rides_Previous_30 × Avg_Fare × Commission_Rate; spend by risk = Cost_To_Snapp summed by Churn_Risk_Level.</p>
+<p><b>Our assumptions, not data:</b> the seven offers and their costs, the retention lift (10% to 34%) behind expected value, and the Snapp 3M view (sample × 3,000).</p></div></div>`;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
   const open=QUEUE.filter(d=>!decisions[d.id]).length;$('#qn').textContent=open||'';
   $('#sync').textContent=mode==='shared'?'Live · decisions shared':'Live · 1,000 drivers';

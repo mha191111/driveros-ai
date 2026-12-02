@@ -371,7 +371,7 @@ main{position:relative;z-index:1}
    <div class="isl"></div>
    <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
    <div class="push" id="push"><div class="ic">S</div><div><b>Snapp Driver</b><br><span id="ptxt"></span></div></div>
-   <div class="ahd"><div class="r1"><span class="app">Snapp Driver</span><span class="onl">● ONLINE</span></div><div class="hi">Hi <span id="pname"></span></div><div class="st"><div>This week<b id="pearn"></b></div><div>Trips<b id="ptrips"></b></div></div></div>
+   <div class="ahd"><div class="r1"><span class="app">Snapp Driver</span><span class="onl">● ONLINE</span></div><div class="hi">Hi <span id="pname"></span></div><div class="st"><div>Income, 30 days<b id="pearn"></b></div><div>Trips, 30 days<b id="ptrips"></b></div></div></div>
    <div class="oc" id="oc">
     <div class="for">FOR YOU · VALID 7 DAYS</div>
     <div class="ttl" id="ottl"></div>
@@ -380,7 +380,7 @@ main{position:relative;z-index:1}
     <div class="cta hov" id="cta" role="button" tabindex="0">Activate offer</div>
     <div class="ex"><span id="oval"></span><span>Terms</span></div>
    </div>
-   <div class="mini"><div><span>Peak hours in your zone</span><b>7 to 10 AM</b></div><div><span>Demand near you</span><b style="color:#0b8f4c">High</b></div></div>
+   <div class="mini"><div><span>Your preferred time</span><b id="ptime"></b></div><div><span>Your target feasibility</span><b id="pfeas" style="color:#0b8f4c"></b></div></div>
    <div class="tabs"><span class="on">Home</span><span>Trips</span><span>Income</span><span>Offers</span><span>Profile</span></div>
   </div></div>
   <div class="side">
@@ -467,7 +467,7 @@ main{position:relative;z-index:1}
    <div class="fly-u"><b>Month 4+</b><p>Fleet-wide rollout. More partner ventures in the catalog.</p></div>
   </div>
   <div class="endrow"><a class="mag hov" id="mag" href="../dashboard.html">Open the live console →</a><span class="mono m">Fariba · Ali · Arshia · Reyhaneh</span></div>
-  <p class="fine">Every business figure comes from DriverOS_Full_Dataset.xlsx (1,000 drivers, one 30-day window), scaled × 3,000 to 3M active drivers. Two figures are assumptions and are labelled: completion rising from 26% to 50%, and a 50% cut in incentive tickets. The 14-point churn gap is a correlation in the data, which the pilot's control group will test. Console rows come from the first 50-driver sample; names, zones and pain points in the profiles and phone are demo values.</p>
+  <p class="fine">Every business figure comes from DriverOS_Full_Dataset.xlsx (1,000 drivers, one 30-day window), scaled × 3,000 to 3M active drivers. Two figures are assumptions and are labelled: completion rising from 26% to 50%, and a 50% cut in incentive tickets. The 14-point churn gap is a correlation in the data, which the pilot's control group will test. The console and the phone show real drivers from the Excel file (IDs, cities, rides, money, pain points, tickets, preferences). Only the proposed offer and its cost are ours, and they are marked as proposals.</p>
  </div>
 </section>
 </main>
@@ -628,8 +628,8 @@ $$('#csteps li').forEach(l=>l.onclick=()=>setStep(+l.dataset.i));
 function renderWho(){$('#who').innerHTML=IDS.map(id=>`<button class="${id===cur?'on':''}" data-id="${id}">${L(id).name} · ${TX.city[P[id].city]} <b>${TX.pain[P[id].pain[0][0]]}</b></button>`).join('');$$('#who button').forEach(b=>b.onclick=()=>{stopRot();pick(+b.dataset.id)})}
 function renderPhone(anim){const p=P[cur],l=L(cur);
  $('#pname').textContent=l.name;$('#pearn').textContent=kT(p.gross);$('#ptrips').textContent=dg(p.r30);$('#ptxt').textContent=(FA?'یک آفر مخصوص تو: ':'An offer picked for you: ')+l.type;
- $('#ottl').textContent=l.offer;$('#owhy').textContent=l.why;$('#oval').textContent=(FA?'ارزش حدود ':'Worth about ')+kT(p.cost);
- const done=Math.round(p.goal*.35);$('#oprog').textContent=FA?`${dg(done)} از ${dg(p.goal)} سفر`:`${done}/${p.goal} TRIPS`;$('#obar').style.width=done/p.goal*100+'%';
+ $('#ottl').textContent=l.offer;$('#owhy').textContent=l.why;$('#oval').textContent=(FA?'هزینه پیشنهادی (فرض) ':'Proposed cost (assumption) ')+kT(p.cost);
+ const done=0;$('#oprog').textContent=FA?`${dg(done)} از ${dg(p.goal)} سفر`:`${done}/${p.goal} TRIPS`;$('#obar').style.width='2%';const TIMES={morning:['Morning','صبح'],evening:['Evening','عصر'],night:['Night','شب'],weekend:['Weekend','آخر هفته']};if($('#ptime'))$('#ptime').textContent=(TIMES[p.time]||['-','-'])[FA?1:0];if($('#pfeas'))$('#pfeas').textContent=FA?`${dg(p.feas)} از ${dg(5)}`:`${p.feas}/5`;
  const c=$('#cta');c.textContent=FA?'فعال‌سازی آفر':'Activate offer';c.classList.remove('done');
  $('#awhy').innerHTML=FA?`<b dir="ltr">${cur}</b>، ${TX.city[p.city]}. آخرین سفر ${dg(p.last)} روز پیش؛ ${dg(p.to14)} روز تا خط چرن. امتیاز ریسک ${dg(p.score)}. (داده واقعی)`:`<b>${cur}</b>, ${TX.city[p.city]}. Last trip ${p.last} days ago, ${p.to14} days to the churn line. Risk score ${p.score}. (Real data)`;
  $('#afit').innerHTML=FA?`pain point <b>${TX.pain[p.pain[0][0]]}</b> از ${TX.src[p.pain[0][1]]}؛ ترجیح راننده: ${TX.pref[p.pref]}. ${l.type}${l.venture?`، با مشارکت ${l.venture}`:''}.`:`Pain point <b>${TX.pain[p.pain[0][0]]}</b> from a ${TX.src[p.pain[0][1]]}; prefers ${TX.pref[p.pref].toLowerCase()}. ${l.type}${l.venture?`, co-funded with ${l.venture}`:''}.`;
