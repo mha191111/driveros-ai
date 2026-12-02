@@ -1,0 +1,333 @@
+<title>DriverOS AI Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an ops console for a hackathon jury and the team
+   IDEA a CRM admin console (sidebar, queue, profile drawer) like the tools ops already use
+   PICTURE days since last trip for every active driver, with the 14-day churn line
+   COLOUR light grey ground, navy sidebar, green for kept/approved, orange for risk, red for churn and guard fails
+   TYPE Outfit + Inter
+   LAYOUT sidebar + main on laptop; top tab bar and stacked cards on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0d1520);--card:light-dark(#fff,#152131);--ink:light-dark(#10223a,#e6edf5);--mute:light-dark(#5b6b80,#93a3b8);--line:light-dark(#e2e7ee,#24344a);--side:#10223a;--sideink:#c9d5e3;--ok:light-dark(#0f9d6e,#3fd19c);--risk:light-dark(#e8660c,#ff9a4d);--bad:light-dark(#d12f45,#ff6b7e);--soft:light-dark(#eef2f7,#1b2a3d);--okbg:light-dark(#e3f6ee,#123528);--riskbg:light-dark(#fff0e4,#3a2414);--badbg:light-dark(#fde8eb,#3d1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.12}
+h1{font-size:clamp(26px,3.2vw,36px)}h2{font-size:19px}h3{font-size:16px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--sideink);padding:22px 14px;position:sticky;top:0;height:100vh}
+.logo{font:700 20px Outfit,sans-serif;color:#fff;padding:0 10px 20px}.logo b{color:#3fd19c}
+.nav a{flex:none;display:flex;justify-content:space-between;align-items:center;color:var(--sideink);text-decoration:none;padding:10px 12px;border-radius:8px;margin-bottom:4px;font-weight:500}
+.nav a:hover{background:#1c3352}.nav a.on{background:#3fd19c;color:#10223a}
+.nav .n{font-size:12px;background:#ffffff22;border-radius:10px;padding:1px 8px;margin-left:8px}.nav a.on .n{background:#10223a22}
+.side .foot{position:absolute;bottom:18px;left:24px;right:14px;font-size:12px;opacity:.7}
+main{padding-block:26px 60px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.sub{color:var(--mute);margin:6px 0 0;max-width:78ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+.kpi .v{font:600 30px Outfit,sans-serif;white-space:nowrap}.kpi .l{color:var(--mute);font-size:13px}.kpi .d{font-size:13px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.stackc{display:grid;gap:14px;align-content:start}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.ch p{margin:0;color:var(--mute);font-size:13px}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.High,.Churned{background:var(--badbg);color:var(--bad)}.Medium,.Approaching-14d{background:var(--riskbg);color:var(--risk)}.Low,.Active,.Reactivated{background:var(--okbg);color:var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;color:var(--mute);font-size:12px;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+a.id{color:var(--ok);font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}a.id:hover{text-decoration:underline}
+.goal{display:grid;gap:12px}.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.hb{display:grid;gap:8px;margin-top:10px}.hb .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+select,button,input{font:inherit;font-size:15px;color:var(--ink)}
+select,input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.matrix{display:grid;gap:4px;min-width:460px}.matrix div{border-radius:6px;padding:8px;font-size:13px}
+.mh{color:var(--mute);font-weight:600}.mc{cursor:pointer;text-align:center;font:600 18px Outfit,sans-serif}.mc:hover{outline:2px solid var(--ok)}
+.q{display:grid;gap:12px}
+.qi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:16px;align-items:start}
+.why{color:var(--mute);font-size:13px;margin-top:6px}
+.opt select{width:100%}
+.guard{font-size:13px;display:grid;gap:3px;margin-top:8px}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.btn.ap{background:var(--ok);color:#fff}.btn.de{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.st{font-size:13px;font-weight:600;margin-top:6px}
+.drawer{position:fixed;inset:0;background:#0008;display:flex;justify-content:flex-end;z-index:9}
+.dw{background:var(--bg);width:min(820px,100%);height:100%;overflow-y:auto;padding:22px max(16px,3vw) 40px}
+.x{float:right;background:var(--card);border:1px solid var(--line);border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.facts b{display:block;font:600 20px Outfit,sans-serif;white-space:nowrap}.facts span{font-size:12px;color:var(--mute)}
+.phone{background:var(--side);color:#fff;border-radius:22px;padding:16px;max-width:320px}.phone .t{font:600 17px Outfit,sans-serif;margin:6px 0}.phone p{margin:0 0 10px;font-size:14px;opacity:.85}.phone .cta{background:#3fd19c;color:#10223a;border-radius:10px;text-align:center;padding:9px;font-weight:700}
+.sec{margin-top:14px}
+.note{font-size:12px;color:var(--mute);margin-top:22px;max-width:100ch}
+.log li{margin-bottom:6px;font-size:14px}
+.empty{color:var(--mute);padding:14px 0}
+.sync{font-size:12px;color:var(--mute)}
+.big{font:600 clamp(28px,4vw,44px) Outfit,sans-serif;color:var(--bad);white-space:nowrap}
+.quote{direction:rtl;text-align:right;font-size:16px;background:var(--soft);border-radius:10px;padding:12px}
+.more{display:block;margin:14px auto 0}
+.load{padding:60px 0;color:var(--mute)}
+@media(max-width:1000px){.grid3{grid-template-columns:1fr}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;padding:10px 12px;z-index:5;top:0}.logo{display:none}.nav{display:flex;gap:4px;overflow-x:auto}.nav a{white-space:nowrap;margin:0}.side .foot{display:none}.grid2,.qi{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<div class="app">
+<aside class="side">
+  <div class="logo">DriverOS <b>AI</b></div>
+  <nav class="nav" id="nav">
+    <a href="#overview" data-v="overview">Overview</a>
+    <a href="#segments" data-v="segments">Driver segments</a>
+    <a href="#queue" data-v="queue">Action queue <span class="n" id="qn"></span></a>
+    <a href="#catalog" data-v="catalog">Incentive catalog</a>
+  </nav>
+  <div class="foot">Snapp hackathon MVP<br>Internal demo, no offers are sent</div>
+</aside>
+<main id="main"><p class="load" id="load">Loading 1,000 drivers from DriverOS_Full_Dataset…</p></main>
+</div>
+<div id="drawer"></div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=n=>{n=+n||0;const a=Math.abs(n);return a>=1e9?(n/1e9).toFixed(2)+'B':a>=1e6?(n/1e6).toFixed(a>=1e7?0:1)+'M':a>=1e3?Math.round(n/1e3)+'k':String(Math.round(n))};
+const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
+const lab=s=>esc(String(s??'').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+// Incentive catalog. Costs in Toman are planning assumptions; tags are the needs each one answers
+const OFFERS=[
+ {id:'comm_zone',name:'Commission exemption: zone + peak hours',tags:['low_fare','earnings','earnings_drop','per_trip_bonus'],desc:'0% commission for 3 days on peak-hour trips (7 to 10 AM, 5 to 8 PM) in the driver\'s city zone',cost:d=>d.fare*Math.min(12,d.wk7*0.35)*d.rate,card:d=>`No commission on peak-hour trips in ${d.city} for 3 days`},
+ {id:'comm_vol',name:'Commission exemption: after a trip target',tags:['low_fare','earnings','per_trip_bonus'],desc:'Commission waived on every trip after a weekly target set from the driver\'s normal week',cost:d=>d.fare*Math.max(0,d.wk7*0.4)*d.rate,card:d=>`Complete ${d.tgt} trips this week, then keep 100% of every next fare`},
+ {id:'bonus',name:'Extra bonus on a reachable target',tags:['incentive_mismatch','ineffective_incentives','scheduling','cash','weekly_target'],desc:'Cash bonus for a target the driver can actually reach (60% of a normal week), in their preferred hours',cost:d=>Math.min(300000,40000+d.wk7*4000),card:d=>`Finish ${d.tgt} trips in 7 days, get ${T(Math.min(300000,40000+d.wk7*4000))} Toman bonus`},
+ {id:'fuel',name:'Fuel quota top-up',tags:['fuel','fuel_cost','fuel_discount'],desc:'Extra fuel quota credit after a reachable trip target, paid with the next settlement',cost:()=>260000,card:d=>`Complete ${d.tgt} trips, get a fuel quota top-up`},
+ {id:'parts',name:'Spare-parts discount (partner)',tags:['vehicle_wear','vehicle_issue'],desc:'20% off at partner parts shops, co-funded 50/50 with the partner',cost:()=>150000,card:()=>'20% off spare parts at partner shops this month'},
+ {id:'carfix',name:'Carfix service discount',tags:['vehicle_wear','vehicle_issue'],desc:'Discounted service visit at Carfix; Snapp pays only the subsidy share',cost:()=>120000,card:()=>'Discounted Carfix service, book this week'},
+ {id:'call',name:'Timely call: broken car or open ticket',tags:['support_issue','platform_issue','vehicle_issue','payout_issue','app_bug','account_block'],desc:'Ops agent calls within 24h to book a repair or close the open ticket',cost:()=>35000,card:()=>'An agent will call you today to help you get back on the road'}
+];
+const SEGS=['Full-time','Part-time','Irregular','Low-activity','New'];
+const INACT=['Active (0-2d)','Cooling (3-6d)','Near churn (7-13d)','Churned (14d+)'];
+const SEV={high:3,medium:2,low:1};
+
+let D=[],byId={},QUEUE=[];
+function prep(d){
+  d.inact=d.last<=2?INACT[0]:d.last<=6?INACT[1]:d.last<=13?INACT[2]:INACT[3];
+  d.wk7=Math.max(d.r30,d.rp30)/4.3;
+  d.tgt=Math.max(3,Math.round(d.wk7*0.6));
+  d.contrib=Math.max(d.comm,d.rp30*d.fare*d.rate); // monthly commission at the driver's normal pace
+  const pains=[...d.pain].sort((a,b)=>(SEV[b[1]]-SEV[a[1]])||String(b[3]).localeCompare(String(a[3])));
+  d.need=pains[0]?pains[0][0]:d.why[0]?d.why[0][0]:null;
+  d.needSrc=pains[0]?pains[0][2]:d.why[0]?d.why[0][1]:null;
+  const openT=d.tix.filter(t=>t[2]!=='resolved').map(t=>t[0]);
+  d.needs=new Set([...d.pain.map(p=>p[0]),...d.why.map(w=>w[0]),...openT,d.pref].filter(Boolean));
+  d.lost=d.why.some(w=>w[0]==='another_job'||w[0]==='moved_city');
+  d.overpaid=d.cost>0&&d.cost>d.comm;
+  d.offers=OFFERS.map(f=>evalOffer(d,f)).filter(o=>o.cost>0).sort((a,b)=>(b.fit-a.fit)||(b.net-a.net));
+  d.best=d.offers.find(o=>o.ok)||d.offers[0];
+}
+function evalOffer(d,f){
+  const cost=Math.round(f.cost(d)/1000)*1000;
+  const fit=f.tags.filter(t=>d.needs.has(t)).length;
+  const lift=(0.10+0.12*Math.min(fit,2))*(d.lost?0.3:1);
+  const value=Math.round(d.score/100*lift*d.contrib);
+  const g1=cost<=d.contrib,g2=value>=cost;
+  return {f,cost,fit,lift,value,net:value-cost,g1,g2,ok:g1&&g2};
+}
+
+// ---- decisions: shared db when available, local otherwise ----
+let decisions={},db=null,me=null,mode='local';
+try{decisions=JSON.parse(localStorage.getItem('dos-dec2')||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('dos-dec2',JSON.stringify(decisions))}catch(e){}};
+async function decide(id,status){
+  const d=byId[id],sel=document.getElementById('o-'+id),o=d.offers.find(x=>x.f.id===(sel?sel.value:d.best.f.id));
+  const rec={driver:id,offer:o.f.name,offerId:o.f.id,cost:o.cost,value:o.value,guard:o.ok,status,at:Date.now(),by:me||'local'};
+  decisions[id]=rec;saveLocal();render();
+  if(db){try{await db.collection('decisions').doc(String(id)).set(rec)}catch(e){}}
+}
+async function undo(id){delete decisions[id];saveLocal();render();if(db){try{await db.collection('decisions').doc(String(id)).delete()}catch(e){}}}
+
+const tag=r=>`<span class="tag ${esc(r)}">${esc(r)}</span>`;
+const idl=id=>`<a class="id" href="#driver-${esc(id)}">${esc(id)}</a>`;
+const hbars=(items,col)=>{const mx=Math.max(...items.map(x=>x[1]),1);return `<div class="hb">${items.map(([k,n,extra])=>`<div><div class="row"><span>${lab(k)}</span><b>${fmt(n)}${extra||''}</b></div><div class="bar"><i style="width:${n/mx*100}%;background:${col||'var(--risk)'}"></i></div></div>`).join('')}</div>`};
+const count=(arr,f)=>{const m={};arr.forEach(x=>{const k=f(x);if(k!=null)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+let view='overview',seg={seg:'All',inact:'All',need:'All',city:'All',q:''},fil='Open',qShow=25,sShow=50;
+
+function overview(){
+  const act=D.filter(d=>d.st==='Active');
+  const churned=D.filter(d=>d.cs==='Churned').length,appr=D.filter(d=>d.cs==='Approaching-14d').length;
+  const paid=D.filter(d=>d.cost>0),over=paid.filter(d=>d.overpaid);
+  const spend=paid.reduce((s,d)=>s+d.cost,0),commPaid=paid.reduce((s,d)=>s+d.comm,0);
+  const atStake=QUEUE.reduce((s,d)=>s+d.contrib,0);
+  const dec=Object.values(decisions).filter(x=>byId[x.driver]),ap=dec.filter(x=>x.status==='approved');
+  const apCost=ap.reduce((s,x)=>s+x.cost,0),apVal=ap.reduce((s,x)=>s+x.value,0);
+  const log=[...dec].sort((a,b)=>b.at-a.at).slice(0,10);
+  const fun=['NotViewed','Viewed','Accepted','Paid'].map(k=>[k,D.filter(d=>d.fun===k).length]);
+  const skips=count(D.filter(d=>d.skip),d=>d.skip);
+  const reasons=count(D.flatMap(d=>d.why.map(w=>[w[0],w[1]])),w=>w[0]).map(([k,n])=>[k,n,` <span class="sync">${D.flatMap(d=>d.why).filter(w=>w[0]===k&&w[1]==='self_reported').length} self-reported</span>`]);
+  const dq=count(D,d=>d.dq);
+  return `<div class="top"><div><h1>${churned} of 1,000 drivers have churned and ${appr} more are close to the 14-day line</h1><p class="sub">Churn means 14 days without a completed trip. ${QUEUE.length} active drivers need a decision. Today's incentives often cost Snapp more than the driver brings in, so every new offer here is checked against the driver's monthly commission.</p></div></div>
+  <div class="kpis">
+   <div class="card kpi"><div class="l">Churned (14d+ idle)</div><div class="v" style="color:var(--bad)">${churned}</div><div class="d">${D.filter(d=>d.st==='Blocked').length} of them blocked accounts</div></div>
+   <div class="card kpi"><div class="l">Approaching 14 days</div><div class="v" style="color:var(--risk)">${appr}</div><div class="d">${D.filter(d=>d.cs==='Reactivated').length} reactivated recently</div></div>
+   <div class="card kpi"><div class="l">High / medium risk</div><div class="v">${D.filter(d=>d.risk==='High').length} / ${D.filter(d=>d.risk==='Medium').length}</div><div class="d">model score 0 to 100</div></div>
+   <div class="card kpi"><div class="l">Monthly commission at stake</div><div class="v">${T(atStake)} T</div><div class="d">${QUEUE.length} drivers in the queue</div></div>
+   <div class="card kpi"><div class="l">Approved in this console</div><div class="v" style="color:var(--ok)">${T(apCost)} T</div><div class="d">${ap.length?`${ap.length} offers, ${(apVal/Math.max(apCost,1)).toFixed(1)}x expected return`:'No approvals yet'}</div></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><div class="ch"><h2>Days since last trip, all 1,000 drivers</h2><p>Bars right of the line are churned. Click a bar to see those drivers.</p></div><div class="fig" id="hist"></div></div>
+   <div class="stackc">
+    <div class="card"><h2>Current incentives overpay</h2><div class="big" style="margin-top:8px">${over.length} of ${paid.length}</div><p class="sub" style="margin-top:4px">paid incentives cost Snapp more than that driver's 30-day commission. Total paid ${T(spend)} Toman against ${T(commPaid)} Toman of commission from the same drivers.</p></div>
+    <div class="card goal"><h2>Goal status</h2>
+     ${goal('Approaching-14d drivers decided',dec.filter(x=>byId[x.driver].cs==='Approaching-14d').length,appr)}
+     ${goal('Queue decided (approve or decline)',dec.length,QUEUE.length)}
+     ${goal('Approved offers within the business guard',ap.filter(x=>x.guard).length,Math.max(ap.length,1),ap.length?'':'none yet')}
+     <div class="sync">${mode==='shared'?'Decisions are shared with everyone who opens this link.':'Decisions are saved in this browser only.'}</div>
+    </div>
+   </div>
+  </div>
+  <div class="grid3">
+   <div class="card"><h2>Incentive funnel</h2>${hbars(fun,'var(--ok)')}<h3 style="margin-top:16px">Why drivers skipped</h3>${hbars(skips)}</div>
+   <div class="card"><h2>Churn reasons</h2><p class="sync">${D.filter(d=>d.why.length).length} drivers with a recorded reason</p>${hbars(reasons,'var(--bad)')}</div>
+   <div class="card"><h2>Decision log</h2>${log.length?`<ul class="log" style="padding-left:18px;margin:10px 0 0">${log.map(x=>`<li>${idl(x.driver)} <b class="${x.status==='approved'?'pass':'fail'}">${esc(x.status)}</b> ${esc(x.offer)}, ${T(x.cost)} T <span class="sync">${new Date(+x.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${x.by&&x.by===me?', you':''}</span></li>`).join('')}</ul>`:'<p class="empty">No decisions yet. Approve or decline offers in the <a class="id" href="#queue">Action queue</a>.</p>'}
+    <h3 style="margin-top:16px">Data quality</h3>${hbars(dq,'var(--mute)')}<p class="sync">${D.filter(d=>d.miss).length} rows have missing fields (mostly distance and acceptance).</p></div>
+  </div>`;
+}
+const goal=(l,a,b,extra)=>`<div><div class="row" style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${l}</span><b>${extra||`${a} / ${b}`}</b></div><div class="bar"><i style="width:${Math.min(100,a/b*100)}%"></i></div></div>`;
+
+let histRO=null;
+function drawHist(){
+  if(histRO)histRO.disconnect();
+  const s=document.getElementById('hist');if(!s)return;
+  const B=[...Array(31)].map((_,i)=>D.filter(d=>i<30?d.last===i:d.last>=30).length);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<100||H<100)return;const L=36,R=10,Tp=24,Bt=26,bw=(W-L-R)/31,mx=Math.max(...B);
+   const y=v=>Tp+(H-Tp-Bt)*(1-v/mx);let g='';
+   for(let v=0;v<=mx;v+=100)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+   B.forEach((n,i)=>{const c=i>=14?'var(--bad)':i>=7?'var(--risk)':'var(--ok)',x=L+i*bw;
+    g+=`<rect x="${x+1}" y="${y(n)}" width="${Math.max(1,bw-2)}" height="${H-Bt-y(n)}" fill="${c}" rx="2" style="cursor:pointer" onclick="dos.days(${i})"><title>${i<30?i:'30+'} days: ${n} drivers</title></rect>`;
+    if(i%(W<520?5:2)===0||i===30)g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${i<30?i:'30+'}</text>`});
+   const lx=L+14*bw;g+=`<line x1="${lx}" x2="${lx}" y1="${Tp-8}" y2="${H-Bt}" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="${lx+6}" y="${Tp}" style="fill:var(--bad)">14-day churn line</text>`;
+   s.innerHTML=`<svg>${g}</svg>`};
+  histRO=new ResizeObserver(draw);histRO.observe(s);
+}
+
+function segList(){return D.filter(d=>(seg.seg==='All'||d.seg===seg.seg)&&(seg.inact==='All'||d.inact===seg.inact)&&(seg.need==='All'||d.need===seg.need)&&(seg.city==='All'||d.city===seg.city)&&(!seg.q||String(d.id).includes(seg.q.trim())))}
+function segments(){
+  const list=segList(),needs=count(D,d=>d.need),cities=count(D,d=>d.city).map(x=>x[0]);
+  const opt=(k,arr,name)=>`<select id="f-${k}" aria-label="${name}" onchange="dos.seg('${k}',this.value)"><option value="All">${name}: all</option>${arr.map(v=>`<option value="${esc(v)}" ${seg[k]===v?'selected':''}>${lab(v)}</option>`).join('')}</select>`;
+  const mx=Math.max(...SEGS.flatMap(s=>INACT.map(i=>D.filter(d=>d.seg===s&&d.inact===i).length)));
+  const mat=`<div class="matrix" style="grid-template-columns:minmax(90px,1.1fr) repeat(4,minmax(0,1fr))"><div></div>${INACT.map(i=>`<div class="mh">${i}</div>`).join('')}${SEGS.map(st=>`<div class="mh">${st}</div>`+INACT.map(i=>{const n=D.filter(d=>d.seg===st&&d.inact===i).length;return `<div class="mc" style="background:color-mix(in srgb,${INACT.indexOf(i)>=2?'var(--bad)':'var(--ok)'} ${Math.round(n/mx*70)}%,var(--soft))" onclick="dos.cell('${st}','${i}')">${n}</div>`}).join('')).join('')}</div>`;
+  return `<div class="top"><div><h1>Driver segments</h1><p class="sub">Journey style is the recalculated segment rule from the dataset (${D.filter(d=>d.seg==='Churned/Blocked').length} blocked accounts sit outside it). Main need is the most severe, most recent pain the driver reported, or the recorded churn reason. The needed incentive is the best offer that passes the business guard.</p></div></div>
+  <div class="grid2"><div class="card"><div class="ch"><h2>Journey style by inactivity</h2><p>Click a cell to filter</p></div><div class="scroll">${mat}</div></div>
+  <div class="card"><h2>Main need</h2>${hbars(needs.map(([k,n])=>[k==='null'?'Unknown':k,n]))}</div></div>
+  <div class="card"><div class="filters"><input id="f-q" placeholder="Search driver ID" value="${esc(seg.q)}" oninput="dos.search(this.value)" style="width:170px">${opt('seg',[...SEGS,'Churned/Blocked'],'Style')}${opt('inact',INACT,'Inactivity')}${opt('need',needs.map(x=>x[0]).filter(x=>x!=='null'),'Need')}${opt('city',cities,'City')}<button class="chip" onclick="dos.seg('reset')">Reset</button><span class="sync">${fmt(list.length)} drivers</span></div>
+  <div class="scroll"><table><thead><tr><th>Driver</th><th>City</th><th>Risk</th><th>Status</th><th>Journey style</th><th class="n">Last trip</th><th class="n">Rides 30d</th><th>Main need</th><th>Needed incentive</th></tr></thead><tbody id="segbody">${segRows(list)}</tbody></table></div>
+  ${list.length>sShow?`<button class="chip more" onclick="dos.smore()">Show more (${fmt(list.length-sShow)} left)</button>`:''}</div>`;
+}
+const segRows=list=>list.slice(0,sShow).map(d=>`<tr><td>${idl(d.id)}</td><td>${esc(d.city)}</td><td>${tag(d.risk)}</td><td>${tag(d.cs)}</td><td>${esc(d.seg)}</td><td class="n">${d.last}d</td><td class="n">${d.r30} / ${d.rp30}</td><td>${d.need?lab(d.need):'<span class="sync">Unknown</span>'}</td><td>${d.st==='Blocked'?'<span class="sync">Blocked account</span>':d.risk==='Low'&&d.cs==='Active'?'<span class="sync">None needed</span>':esc(d.best.f.name)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No drivers match these filters.</td></tr>';
+
+function queue(){
+  const list=QUEUE.filter(d=>fil==='All'||(fil==='Open'?!decisions[d.id]:decisions[d.id]&&decisions[d.id].status===fil.toLowerCase()));
+  return `<div class="top"><div><h1>Action queue</h1><p class="sub">${QUEUE.length} active drivers who are churned, approaching 14 days, or medium/high risk, ordered by urgency (approaching 14 days, then high risk, then churned win-backs, then medium risk) and then by commission at risk. Expected value = risk score × retention lift × one month of commission at the driver's normal pace. Lift is 10%, rising to 34% when the offer answers the driver's reported pain, churn reason, open ticket or preferred reward. The guard blocks any offer that costs more than the driver's monthly commission or more than its expected value.</p></div></div>
+  <div class="filters">${['Open','Approved','Declined','All'].map(f=>`<button class="chip ${fil===f?'on':''}" onclick="dos.fil('${f}')">${f}</button>`).join('')}<span class="sync">${list.length} drivers</span></div>
+  <div class="q">${list.slice(0,qShow).map(qItem).join('')||'<div class="card empty">Nothing here.</div>'}</div>
+  ${list.length>qShow?`<button class="chip more" onclick="dos.qmore()">Show more (${list.length-qShow} left)</button>`:''}`;
+}
+function qItem(d){
+  const dec=decisions[d.id],sel=dec?dec.offerId:d.best.f.id,o=d.offers.find(x=>x.f.id===sel)||d.best;
+  return `<div class="card qi"><div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${idl(d.id)} ${tag(d.cs)} ${tag(d.risk)} <span class="sync">score ${d.score}</span></div>
+   <div class="why">${esc(d.seg)} in ${esc(d.city)}, last trip ${d.last} days ago, rides ${d.rp30} → ${d.r30} per 30 days. Need: <b>${d.need?lab(d.need):'unknown'}</b>${d.needSrc?` (${lab(d.needSrc)})`:''}.${d.pref?` Prefers ${lab(d.pref).toLowerCase()}.`:''}${d.lost?' <b class="fail">Left for another job or city.</b>':''}</div></div>
+   <div class="opt"><select id="o-${d.id}" aria-label="Offer for ${d.id}" onchange="dos.pick(${d.id})" ${dec?'disabled':''}>${d.offers.map(x=>`<option value="${x.f.id}" ${x.f.id===o.f.id?'selected':''}>${x.ok?'✓':'✕'} ${esc(x.f.name)}${x.fit?' (fits need)':''}</option>`).join('')}</select>
+   <div class="guard" id="g-${d.id}">${guard(d,o)}</div></div>
+   <div><div class="btns"><button class="btn ap" onclick="dos.decide(${d.id},'approved')" ${dec||!o.ok?'disabled':''}>Approve</button><button class="btn de" onclick="dos.decide(${d.id},'declined')" ${dec?'disabled':''}>Decline</button></div>
+   ${dec?`<div class="st ${dec.status==='approved'?'pass':'fail'}">${dec.status==='approved'?'Approved':'Declined'} · <a class="id" onclick="dos.undo(${d.id})">undo</a></div>`:!o.ok?'<div class="st fail">Blocked by business guard</div>':''}</div></div>`;
+}
+const guard=(d,o)=>`<span>Cost <b>${T(o.cost)} T</b> · expected value <b>${T(o.value)} T</b></span>
+ <span class="${o.g1?'pass':'fail'}">${o.g1?'✓':'✕'} Cost ≤ monthly commission (${T(d.contrib)} T)</span>
+ <span class="${o.g2?'pass':'fail'}">${o.g2?'✓':'✕'} Expected value ≥ cost</span>`;
+
+function catalog(){
+  return `<div class="top"><div><h1>Incentive catalog</h1><p class="sub">Each option answers a specific driver need instead of a demand gap. Costs are planning estimates in Toman to confirm with operations and partners. Today's campaigns paid a median of ${T(median(D.filter(d=>d.cost>0).map(d=>d.cost)))} Toman per paid driver.</p></div></div>
+  <div class="card scroll"><table><thead><tr><th>Incentive</th><th>Answers</th><th>Mechanic</th><th class="n">Avg cost</th><th class="n">Best fit in queue</th></tr></thead><tbody>
+  ${OFFERS.map(f=>{const c=QUEUE.map(d=>evalOffer(d,f).cost),n=QUEUE.filter(d=>d.best.f===f).length;return `<tr><td><b>${f.name}</b></td><td>${f.tags.map(lab).join(', ')}</td><td>${f.desc}</td><td class="n">${T(c.reduce((a,b)=>a+b,0)/c.length)} T</td><td class="n">${n}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+const median=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[a.length>>1]:0};
+
+function profile(id){
+  const d=byId[id];if(!d)return '';
+  const o=d.best,mx=Math.max(...d.wk,1),dec=decisions[id];
+  const stc={Normal:'var(--soft)',Early_Disengagement:'var(--risk)',Turning_Point:'var(--bad)',Churned:'var(--bad)'};
+  return `<div class="drawer" onclick="if(event.target===this)dos.close()"><div class="dw"><button class="x" onclick="dos.close()" aria-label="Close">×</button>
+  <h1>Driver ${esc(d.id)}</h1><p class="sub">${tag(d.cs)} ${tag(d.risk)} ${esc(d.seg)} · ${esc(d.city)} · joined ${esc(d.join)} (${fmt(d.ten)} days) · account ${esc(d.st).toLowerCase()} · ${d.ep} past churn episodes</p>
+  <div class="facts"><div><b>${d.r30} / ${d.rp30}</b><span>Rides last 30d / previous 30d</span></div><div><b>${d.last} days</b><span>Since last trip</span></div><div><b>${d.to14>0?d.to14+' days':'passed'}</b><span>To the 14-day line</span></div><div><b>${d.score}</b><span>Churn risk score</span></div><div><b>${T(d.contrib)} T</b><span>Monthly commission to Snapp</span></div><div><b>${T(d.net)} T</b><span>Driver's net income, 30d</span></div></div>
+  <div class="card"><h3>Weekly rides, last 8 weeks</h3><div style="display:flex;align-items:end;gap:6px;height:130px;margin-top:12px">${d.wk.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%" title="${lab(d.wst[i])}"><span style="font-size:12px">${v}</span><i style="display:block;width:100%;height:${v/mx*90}px;min-height:2px;background:${i===7&&d.wst[i]==='Normal'?'var(--mute)':stc[d.wst[i]]||'var(--soft)'};border-radius:4px"></i><span class="sync">w${i+1}</span></div>`).join('')}</div><p class="sync">Journey stages: ${[...new Set(d.wst)].map(lab).join(', ')}. Grey is normal, orange early disengagement, red turning point or churned.</p></div>
+  <div class="grid2 sec"><div class="card"><h3>Profitability, last 30 days</h3><table style="margin-top:8px">
+   <tr><td>Gross income</td><td class="n">${fmt(d.gross)} T</td></tr><tr><td>Commission to Snapp (${Math.round(d.rate*100)}%)</td><td class="n">${fmt(d.comm)} T</td></tr><tr><td>Bonus received</td><td class="n">${fmt(d.bonus)} T</td></tr><tr><td>Fuel cost</td><td class="n">${fmt(d.fuel)} T</td></tr><tr><td>Maintenance cost</td><td class="n">${fmt(d.maint)} T</td></tr><tr><td><b>Estimated net income</b></td><td class="n"><b>${fmt(d.net)} T</b></td></tr><tr><td>Avg fare · per hour</td><td class="n">${fmt(d.fare)} · ${fmt(d.eph)} T</td></tr><tr><td>Online hours · distance</td><td class="n">${d.hrs} h · ${d.km??'n/a'} km</td></tr></table></div>
+  <div class="card"><h3>Driver sees</h3><div class="phone" style="margin-top:10px"><span class="sync" style="color:#9fb3c8">Snapp Driver · for you</span><div class="t">${esc(o.f.card(d))}</div><p>${d.need?`Picked because of ${lab(d.need).toLowerCase()}.`:'Picked for drivers with a month like yours.'}${d.time?` Best in the ${esc(d.time)}.`:''} Valid for 7 days.</p><div class="cta">Activate offer</div></div>${d.quote?`<p class="sync" style="margin-top:12px">Driver's own words (case study)</p><div class="quote">${esc(d.quote)}</div>`:''}</div></div>
+  <div class="card sec"><h3>Recommended offers</h3><div class="scroll"><table><thead><tr><th>Offer</th><th class="n">Cost</th><th class="n">Exp. value</th><th>Guard</th></tr></thead><tbody>${d.offers.map(x=>`<tr><td>${esc(x.f.name)}${x.fit?' <span class="tag Low">fits need</span>':''}</td><td class="n">${T(x.cost)}</td><td class="n">${T(x.value)}</td><td class="${x.ok?'pass':'fail'}">${x.ok?'Pass':'Fail'}</td></tr>`).join('')}</tbody></table></div>${dec?`<p class="st ${dec.status==='approved'?'pass':'fail'}">Decision: ${esc(dec.status)}, ${esc(dec.offer)}</p>`:''}</div>
+  <div class="grid2 sec"><div class="card"><h3>Last incentive</h3><table style="margin-top:8px"><tr><td>Campaign</td><td>${lab(d.camp)}</td></tr><tr><td>Targets</td><td>${d.t1} trips → ${T(d.w1)} · ${d.t2} trips → ${T(d.w2)}</td></tr><tr><td>Funnel</td><td>${lab(d.fun)}${d.skip?`, skipped: ${lab(d.skip).toLowerCase()}`:''}</td></tr><tr><td>Cost to Snapp</td><td class="${d.overpaid?'fail':''}">${fmt(d.cost)} T${d.overpaid?' (more than 30-day commission)':''}</td></tr><tr><td>Preference</td><td>${d.pref?lab(d.pref):'n/a'}, ${esc(d.time||'any time')}, target feasibility ${d.feas??'n/a'}/5</td></tr></table></div>
+  <div class="card"><h3>Pain points and churn reasons</h3>${d.pain.length||d.why.length?`<table style="margin-top:8px">${d.pain.map(p=>`<tr><td>${lab(p[0])}</td><td>${lab(p[1])}</td><td class="sync">${lab(p[2])}, ${esc(String(p[3]).slice(0,10))}</td></tr>`).join('')}${d.why.map(w=>`<tr><td><b>${lab(w[0])}</b></td><td>churn reason</td><td class="sync">${lab(w[1])}</td></tr>`).join('')}</table>`:'<p class="empty">None recorded.</p>'}</div></div>
+  <div class="grid2 sec"><div class="card"><h3>Support tickets</h3>${d.tix.length?`<table style="margin-top:8px">${d.tix.map(t=>`<tr><td>${lab(t[0])}</td><td class="sync">${esc(String(t[1]).slice(0,10))}</td><td class="${t[2]==='resolved'?'pass':'fail'}">${lab(t[2])}</td></tr>`).join('')}</table>`:'<p class="empty">No tickets.</p>'}</div>
+  <div class="card"><h3>Partnership history</h3><ul style="padding-left:18px;margin:8px 0 0">${d.hist.map(h=>`<li>${lab(h.event)} ${esc(h.date||(h.days_ago!=null?h.days_ago+' days ago':''))}</li>`).join('')}${d.react?`<li>Came back after ${d.react[0]} days (${lab(d.react[1]).toLowerCase()}), ${d.react[2]==='Yes'?'success':'did not stick'}</li>`:''}</ul><p class="sync">Data quality: ${esc(d.dq)}${d.miss?`, missing ${esc(d.miss)}`:''} · source ${esc(d.src)} · updated ${d.upd} days ago</p></div></div>
+  </div></div>`;
+}
+
+const VIEWS={overview,segments,queue,catalog};
+function render(){
+  if(!D.length)return;
+  const h=decodeURIComponent(location.hash.slice(1))||'overview';
+  const drv=h.startsWith('driver-')?h.slice(7):null;
+  if(!drv&&VIEWS[h])view=h;
+  document.getElementById('main').innerHTML=VIEWS[view]()+`<p class="note">Source: DriverOS_Full_Dataset.xlsx, 1,000 drivers across 9 sheets (drivers, pain points, churn reasons, tickets, incentive feedback, reactivations, case studies, 8-week journeys, data quality). Weekly journeys have no driver ID column and are matched by row order. Money in Toman. Offer costs and retention lifts are planning assumptions.</p>`;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  document.getElementById('qn').textContent=QUEUE.filter(d=>!decisions[d.id]).length;
+  if(view==='overview')drawHist();
+  document.getElementById('drawer').innerHTML=drv?profile(drv):'';
+}
+let st=null;
+window.dos={decide,undo,
+  seg:(k,v)=>{if(k==='reset')seg={seg:'All',inact:'All',need:'All',city:'All',q:''};else seg[k]=v;sShow=50;render()},
+  search:v=>{seg.q=v;clearTimeout(st);st=setTimeout(()=>{const b=document.getElementById('segbody');if(b)b.innerHTML=segRows(segList())},150)},
+  cell:(s,i)=>{seg={seg:s,inact:i,need:'All',city:'All',q:''};render()},
+  days:i=>{seg={seg:'All',inact:i>=14?INACT[3]:i>=7?INACT[2]:i>=3?INACT[1]:INACT[0],need:'All',city:'All',q:''};location.hash='segments'},
+  fil:f=>{fil=f;qShow=25;render()},qmore:()=>{qShow+=25;render()},smore:()=>{sShow+=100;render()},
+  pick:id=>{const d=byId[id],v=document.getElementById('o-'+id).value,o=d.offers.find(x=>x.f.id===v);document.getElementById('g-'+id).innerHTML=guard(d,o);document.getElementById('g-'+id).closest('.qi').querySelector('.ap').disabled=!o.ok},
+  close:()=>{location.hash=view}
+};
+addEventListener('hashchange',render);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#driver-'))dos.close()});
+
+(async()=>{
+  const el=document.getElementById('load');
+  try{
+    const r=await fetch('data.json');const rd=r.body.getReader();const parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;el.textContent=`Loading drivers… ${Math.round(got/1024)} KB`}
+    const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    D=JSON.parse(txt);D.forEach(prep);byId=Object.fromEntries(D.map(d=>[String(d.id),d]));
+    QUEUE=D.filter(d=>d.st==='Active'&&(d.risk!=='Low'||d.cs==='Approaching-14d'||d.cs==='Churned'));const PR=d=>d.cs==='Approaching-14d'?0:d.risk==='High'&&d.cs!=='Churned'?1:d.cs==='Churned'?2:3;QUEUE.sort((a,b)=>(PR(a)-PR(b))||(b.score*b.contrib-a.score*a.contrib));
+    render();
+  }catch(e){el.textContent='Could not load the driver data. Reload the page to try again.'}
+})();
+
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const u=await claude.use('user');if(u)try{me=await u.id()}catch(e){}
+    db=await claude.use('db');if(!db)return;
+    db.collection('decisions').onSnapshot(snap=>{
+      const next={};snap.docs.forEach(doc=>{const x=doc.data();if(x&&x.driver!=null)next[x.driver]=x});
+      decisions=next;mode='shared';saveLocal();render();
+    },()=>{});
+  }catch(e){}
+})();
+}
+</script>
