@@ -304,6 +304,124 @@ main{position:relative;z-index:1}
 @media(max-width:899px){.cons{grid-template-columns:1fr}.cview{height:auto;padding:12px}.cv{position:relative;inset:auto;opacity:1;pointer-events:auto;margin-bottom:26px}.fig2{min-height:320px}.qgrid,.pgrid{grid-template-columns:1fr}.ckpi{grid-template-columns:repeat(3,minmax(0,1fr))}.csteps li{opacity:1}.ann{position:relative;inset:auto;max-width:none;margin-bottom:8px}.fig2 .host{top:auto;height:300px;position:relative}}
 
 @media(min-width:900px) and (max-height:860px){.cview{height:calc(100vh - 215px)}.ckpi b{font-size:18px}.ckpi>div{padding:6px 9px}#deck .weeks{height:30px;margin-top:14px}#deck .facts{gap:4px;margin:6px 0}#deck .facts b{font-size:14px}#deck .facts div{padding:4px 8px}.pc .cd b{font-size:24px}#deck .ring{width:50px;height:50px}#deck .ring b{font-size:13px}.row{margin-bottom:4px}.cvh{margin-bottom:4px}#deck .recm{padding:6px 10px}.qr{padding:3px 6px}.qr.more{display:none}.csteps li{padding:9px 12px}.csteps li span{font-size:13px}}
+
+/* ===== v3 sections: RAG, proof, scale, rivals ===== */
+.xs .sh h2{font-size:clamp(28px,3.6vw,62px)}
+.xs .sh .no{flex:none}
+.xsrc{font:500 12px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute);margin-top:18px;max-width:150ch;line-height:1.6}
+.xsrc a{color:var(--mute)}
+.xin{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.xin.in{opacity:1;transform:none}
+.card{background:#0c1511d9;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.6vw,24px);backdrop-filter:blur(6px);position:relative;overflow:hidden}
+.card h3{font:800 clamp(18px,1.6vw,26px)/1.15 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.02em;margin:8px 0 10px}
+.card p{color:var(--mute);font-size:15px}
+.card p b{color:var(--ink)}
+.kick{font:700 12px "JetBrains Mono",Vazirmatn,monospace;color:var(--g);letter-spacing:.04em}
+.verdict{margin-top:14px;border-radius:14px;padding:10px 14px;font-size:15px;border:1px dashed var(--y);color:var(--y)}
+.verdict.ok{border-color:var(--g);color:var(--g)}
+/* RAG */
+.rag{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,1.35fr);gap:clamp(14px,2vw,28px);align-items:stretch}
+.srcs{display:grid;gap:7px;align-content:start}
+.srcs .s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#0c1511cc;transition:border-color .4s,background .4s}
+.srcs .s b{font:700 13px "JetBrains Mono",monospace;color:var(--ink)}
+.srcs .s em{font:800 15px Unbounded,Vazirmatn,sans-serif;font-style:normal;color:var(--g);grid-row:span 2;align-self:center}
+.srcs .s span{font-size:12px;color:var(--mute)}
+.srcs .s.hit{border-color:var(--g);background:#19e07a1f}
+.srcs .tot{padding:10px 12px;border-radius:12px;background:var(--g);color:#04140b;font-weight:700;font-size:14px}
+.srcs .tot b{font:900 22px Unbounded,Vazirmatn,sans-serif;display:block}
+.pipe{position:relative;display:grid;gap:8px;align-content:start;padding-inline-start:26px}
+.pipe::before{content:"";position:absolute;inset-inline-start:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g),#19e07a22)}
+.pipe .pk{position:absolute;inset-inline-start:4px;top:0;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 18px var(--g);animation:pk 3.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes pk{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}
+.pipe .st{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0c1511cc;transition:border-color .35s,background .35s,transform .35s}
+.pipe .st b{display:block;font:800 14px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.01em}
+.pipe .st span{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.pipe .st i{font:700 11px "JetBrains Mono",monospace;font-style:normal;color:var(--g);margin-inline-end:6px}
+.pipe .st.on{border-color:var(--g);background:#19e07a1a;transform:translateX(6px)}
+.pipe .st.code{border-style:dashed}
+.term{background:#030605;border:1px solid #2a4a3a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px -30px #19e07a55}
+.term .tb{display:flex;gap:8px;align-items:center;padding:9px 14px;background:#0b1712;border-bottom:1px solid var(--line);font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+.term .tb i{width:9px;height:9px;border-radius:50%;background:#24402f}
+.term .tb span{margin-inline-start:auto}
+.tl{padding:12px 14px;display:grid;gap:8px;font-size:13.5px;line-height:1.45;flex:1}
+.tl>div{opacity:.12;transition:opacity .4s,transform .4s;transform:translateY(6px)}
+.tl>div.v{opacity:1;transform:none}
+.tl .q{font:700 13px "JetBrains Mono",monospace;color:var(--g)}
+.tl .tag2{display:inline-block;font:700 10.5px "JetBrains Mono",monospace;color:#8fd3ff;background:#8fd3ff1a;border-radius:6px;padding:1px 6px;margin-inline-end:6px}
+.tl .tag2.sem{color:var(--y);background:#ffe14d1a}
+.tl .quote{color:var(--ink);font-family:Vazirmatn,Inter,sans-serif}
+.tl .out{border:1px solid var(--g);border-radius:12px;padding:9px 11px;background:#19e07a12}
+.tl .grd{border:1px dashed var(--g);border-radius:12px;padding:9px 11px;font:700 13px "JetBrains Mono",Vazirmatn,monospace;color:var(--g)}
+/* PROOF */
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.ab{display:grid;gap:10px;margin:14px 0 8px}
+.ab .bar{display:grid;grid-template-columns:110px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px}
+.ab .bar .tr{height:26px;background:#050807;border-radius:8px;overflow:hidden}
+.ab .bar .tr i{display:block;height:100%;width:0;border-radius:8px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .ab .bar .tr i{width:var(--w)}
+.ab .bar b{font:800 18px Unbounded,Vazirmatn,sans-serif;text-align:end}
+.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.mrow div{background:#050807;border-radius:10px;padding:7px 9px}
+.mrow b{display:block;font:800 16px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.mrow span{font-size:11px;color:var(--mute);line-height:1.3;display:block}
+.forest{width:100%;height:auto;margin-top:6px;overflow:visible}
+.forest text{font:12px Inter,Vazirmatn,sans-serif;fill:var(--mute)}
+.forest .lb{fill:var(--ink)}
+.auc{font:900 clamp(64px,7vw,120px)/.85 Unbounded,sans-serif;letter-spacing:-.05em;color:var(--g);margin:12px 0 6px}
+.capt{display:grid;grid-template-columns:repeat(22,1fr);gap:3px;margin:12px 0}
+.capt i{aspect-ratio:1;border-radius:50%;background:#1d3328}
+.capt i.c{background:var(--g)}.capt i.m{background:var(--r)}
+.pilot{margin-top:clamp(14px,2vw,22px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pilot>div{border-top:2px solid var(--g);padding-top:10px}
+.pilot b{font:800 15px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.01em;display:block}
+.pilot p{color:var(--mute);font-size:14px;margin-top:4px}
+.ptitle{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:clamp(18px,3vh,30px)}
+.ptitle h3{font:800 clamp(20px,2vw,32px) Unbounded,Vazirmatn,sans-serif}
+/* SCALE */
+.lanebar{display:flex;height:clamp(44px,6vh,64px);border-radius:16px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--line)}
+.lanebar div{display:flex;align-items:center;padding-inline:14px;font:800 clamp(13px,1.2vw,18px) Unbounded,Vazirmatn,sans-serif;white-space:nowrap;overflow:hidden;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .lanebar div{width:var(--w)}
+.l1{background:#123826;color:#bff5d6}.l2{background:var(--g);color:#04140b}.l3{background:#3a1611;color:#ffb3a8}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.lanes .card .big2{font:900 clamp(40px,4.4vw,74px)/.9 Unbounded,sans-serif;letter-spacing:-.05em;margin-top:6px}
+.lanes ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.lanes li{font-size:14px;color:var(--mute);padding-inline-start:18px;position:relative}
+.lanes li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:10px;height:2px;background:var(--g)}
+.lanes li b{color:var(--ink)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(16px,3vh,30px);align-items:center}
+.scen{display:grid;gap:8px}
+.scen button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0c1511cc;transition:border-color .3s,background .3s}
+.scen button b{font:800 15px Unbounded,Vazirmatn,sans-serif}
+.scen button span{font-size:13px;color:var(--mute);grid-column:1}
+.scen button em{font:800 17px "JetBrains Mono",monospace;font-style:normal;grid-row:span 2;align-self:center;color:var(--mute)}
+.scen button.on{border-color:var(--g);background:#19e07a1a}.scen button.on em{color:var(--g)}
+.scen button.bad.on{border-color:var(--r);background:#ff44331a}.scen button.bad.on em{color:var(--r)}
+.costbig{font:900 clamp(52px,6.6vw,120px)/.85 Unbounded,sans-serif;letter-spacing:-.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.costbig small{font-size:.3em;letter-spacing:0;color:var(--mute)}
+.levers{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.levers span{font-size:13px;border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:var(--ink);background:#0c1511cc}
+/* RIVALS */
+.rv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.rv .card{display:flex;flex-direction:column;gap:6px;transition:transform .4s,border-color .4s}
+.rv .card:hover{transform:translateY(-6px);border-color:var(--g)}
+.rv .nm{font:900 clamp(22px,2.2vw,36px)/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.rv .yr{font:700 11px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute)}
+.rv .num{font:800 clamp(20px,1.8vw,28px) Unbounded,Vazirmatn,sans-serif;color:var(--g);letter-spacing:-.03em;margin-top:4px}
+.rv p{font-size:14px}
+.rv .src{margin-top:auto;padding-top:8px;font:600 11.5px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:4px 10px}
+.rv .src a{color:var(--mute)}
+.rv .card.none .nm{color:var(--mute)}
+.gap{margin-top:clamp(16px,3vh,28px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center}
+.mx{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.mx th{font:700 11.5px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
+.mx td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.mx td:first-child,.mx th:first-child{text-align:start;font-weight:700}
+.mx .y1{color:var(--g);font-weight:800}.mx .n1{color:#3c5a4b}
+.mx tr.us td{background:#19e07a14}.mx tr.us td:first-child{color:var(--g)}
+.gapq{font:800 clamp(22px,2.4vw,40px)/1.15 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.03em}
+@media(max-width:1100px){.rag{grid-template-columns:1fr 1fr}.term{grid-column:1/-1}.rv{grid-template-columns:repeat(3,minmax(0,1fr))}.pf{grid-template-columns:1fr 1fr}.pf>.card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.rag,.pf,.lanes,.cost,.gap{grid-template-columns:1fr}.pf>.card:last-child{grid-column:auto}.rv{grid-template-columns:1fr 1fr}.pilot{grid-template-columns:1fr 1fr}.lanebar div{padding-inline:6px;font-size:11px}.mrow{grid-template-columns:1fr 1fr}.tabx{overflow-x:auto}}
+@media(max-width:480px){.rv{grid-template-columns:1fr}.pilot{grid-template-columns:1fr}.ab .bar{grid-template-columns:84px minmax(0,1fr) 54px}}
 </style>
 
 <canvas id="gl"></canvas>
@@ -440,11 +558,93 @@ main{position:relative;z-index:1}
  </div>
 </section>
 
-<!-- 5 FLOW -->
-<section class="scene" id="flow" data-form="5" data-name="05 / From 0 to 100">
+
+<!-- 5 RAG -->
+<section class="scene xs" id="rag" data-form="4" data-name="05 / The RAG">
+ <div class="inner">
+  <div class="sh"><div class="no">05</div><div><div class="mono k scr">// what the AI reads before it writes</div><h2 class="split-w">RAG: every offer is grounded in the driver's own records</h2></div></div>
+  <div class="rag">
+   <div class="srcs xin"><div class="mono g" style="margin-bottom:2px">RETRIEVAL INDEX · 8 SHEETS</div><div class="s" data-s="0"><b dir="ltr">Drivers_Extended</b><em data-x="1000">1,000</em><span>profile, trips, money, incentive</span></div><div class="s" data-s="1"><b dir="ltr">Journey_Timeline</b><em data-x="8000">8,000</em><span>8 weekly rows per driver</span></div><div class="s" data-s="2"><b dir="ltr">Pain_Point_Log</b><em data-x="1229">1,229</em><span>what hurts, by source</span></div><div class="s" data-s="3"><b dir="ltr">Incentive_Feedback</b><em data-x="1000">1,000</em><span>skip reason, preferred reward</span></div><div class="s" data-s="4"><b dir="ltr">Support_Tickets</b><em data-x="907">907</em><span>reason, outcome, repeats</span></div><div class="s" data-s="5"><b dir="ltr">Churn_Reasons</b><em data-x="206">206</em><span>why drivers left</span></div><div class="s" data-s="6"><b dir="ltr">Driver_Case_Studies</b><em data-x="20">20</em><span>real driver quotes</span></div><div class="s" data-s="7"><b dir="ltr">Reactivation_Events</b><em data-x="15">15</em><span>what brought drivers back</span></div><div class="tot"><b data-x="12377">12,377</b>records in the sample · ≈ 37M at 3M drivers (× 3,000)</div></div>
+   <div class="pipe xin"><span class="pk"></span><div class="st" data-p="0"><b><i>01</i> Index</b><span>Each driver becomes one card plus event chunks, embedded and stored with driver ID, city and segment.</span></div><div class="st" data-p="1"><b><i>02</i> Filter</b><span>Structured lookup by driver ID: no search, no guessing.</span></div><div class="st" data-p="2"><b><i>03</i> Semantic search</b><span>Find similar drivers, their quotes and what worked for them.</span></div><div class="st" data-p="3"><b><i>04</i> Prompt</b><span>Card + chunks + offer catalog + rules go to a small model.</span></div><div class="st" data-p="4"><b><i>05</i> LLM writes</b><span>Picks the venture, the target and the wording, with reasons.</span></div><div class="st code" data-p="5"><b><i>06</i> Guard · code</b><span>Cost ≤ that driver's 30-day commission. Code, not the LLM, decides.</span></div></div>
+   <div class="term xin" id="term">
+    <div class="tb" dir="ltr"><i></i><i></i><i></i>&nbsp;driveros / rag · driver 9000329<span class="live">real records</span></div>
+    <div class="tl" id="tl">
+     <div data-p="1" data-s="0"><div class="q">▸ query: driver 9000329 · risk score 48 · last trip 6 days ago</div></div>
+     <div data-p="1" data-s="0"><span class="tag2" dir="ltr">Drivers_Extended</span>Tehran · Irregular · 10 trips last 30 days (12 before) · commission 180,654 T</div>
+     <div data-p="1" data-s="2"><span class="tag2" dir="ltr">Pain_Point_Log</span>vehicle_wear, reported twice (interview, support ticket)</div>
+     <div data-p="1" data-s="4"><span class="tag2" dir="ltr">Support_Tickets</span>incentive_question · resolved · repeat count 3</div>
+     <div data-p="1" data-s="3"><span class="tag2" dir="ltr">Incentive_Feedback</span>skipped the offer: target_too_high · target 7 trips · feasibility 1 of 5 · prefers cash, mornings</div>
+     <div data-p="2" data-s="6"><span class="tag2 sem" dir="ltr">Driver_Case_Studies · similar</span>similar driver 9000500 (Irregular, medium risk): <span class="quote">«I saw the offer but 30 trips a week was out of reach for me.»</span></div>
+     <div data-p="4"><div class="out"><span class="kick">LLM proposal</span> <span class="est" style="font-size:10px;padding:1px 7px">proposal, not data</span><div style="margin-top:4px">A low trip target in the morning window, plus help with vehicle wear (parts or Carfix). Reason: the old target was too high and the car is the pain point.</div></div></div>
+     <div data-p="5"><div class="grd">GUARD ✓ offer cost must stay ≤ 180,654 T, the 30-day commission</div></div>
+    </div>
+   </div>
+  </div>
+  <p class="m xin" style="margin-top:16px;max-width:95ch;font-size:15px">Today the console runs the same logic with rules over the same Excel. The RAG + LLM layer is the production step: it only adds the reasoning and the wording, the numbers still come from the records.</p>
+  <p class="xsrc">Source: DriverOS_Full_Dataset.xlsx, row counts of the 8 sheets (12,377 rows). Example driver 9000329 and similar driver 9000500 are real rows (Drivers_Extended, Pain_Point_Log, Support_Tickets, Incentive_Feedback, Driver_Case_Studies). The offer text is our proposal.</p>
+ </div>
+</section>
+
+<!-- 6 PROOF -->
+<section class="scene xs" id="proof" data-form="3" data-name="06 / Proof">
+ <div class="inner">
+  <div class="sh"><div class="no">06</div><div><div class="mono k scr">// A/B test and regression on the 1,000 drivers</div><h2 class="split-w">Proof before scale</h2></div></div>
+  <div class="pf">
+   <div class="card xin"><div class="kick">A · A/B TEST ALREADY IN THE DATA</div><h3>Two campaign designs, same kind of drivers</h3><p><b>Incentive-Test</b> (175 drivers) vs <b>Incentive-OptIn</b> (707). Before the campaign the groups look the same: 78.8 vs 75.9 trips (p = 0.64), 13.1 vs 12.4 active days (p = 0.30).</p>
+    <div class="ab"><div class="bar"><span>OptIn · 707</span><div class="tr"><i style="--w:79.2%;background:var(--r)"></i></div><b class="r"><span data-x="15.8" data-d="1">15.8</span>%</b></div>
+    <div class="bar"><span>Test · 175</span><div class="tr"><i style="--w:54.3%;background:var(--g)"></i></div><b class="g"><span data-x="10.9" data-d="1">10.9</span>%</b></div></div>
+    <div class="mono m" style="font-size:11px">churned</div>
+    <div class="mrow"><div><b>−5.0 pts</b><span>churn, Test vs OptIn</span></div><div><b>p = 0.12</b><span>95% CI −10.3 to +0.4</span></div><div><b>−18%</b><span>cost per driver, 534k vs 651k T (p = 0.25)</span></div></div>
+    <div class="verdict">Promising, not proven. To confirm a 5-point drop we need 726 drivers per arm. The sample has 175.</div></div>
+   <div class="card xin"><div class="kick">B · REGRESSION</div><h3>Does finishing an incentive keep a driver?</h3><p>Raw view: at-risk drivers who completed churned <b>35.8%</b> vs <b>49.8%</b> (310 drivers). A logistic regression that also knows last month's trips, active days, tenure, pain points and tickets says:</p>
+    <svg class="forest" viewBox="0 0 420 194" role="img" aria-label="odds of churning (1 = no effect, log scale)"><line x1="254.0" y1="4" x2="254.0" y2="158" stroke="#9db5a8" stroke-dasharray="3 4"/><text class="lb" x="0" y="27.0">Completed incentive</text><line x1="252.5" y1="23.0" x2="395.7" y2="23.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="324.2" cy="23.0" r="6" fill="#ffe14d"/><text x="386.0" y="16.0" style="font-size:11px">2.55</text><text class="lb" x="0" y="57.0">+10 trips last month</text><line x1="166.1" y1="53.0" x2="209.2" y2="53.0" stroke="#19e07a" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="187.1" cy="53.0" r="6" fill="#19e07a"/><text x="217.2" y="46.0" style="font-size:11px">0.41</text><text class="lb" x="0" y="87.0">+1 active day last month</text><line x1="234.4" y1="83.0" x2="247.7" y2="83.0" stroke="#19e07a" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="241.8" cy="83.0" r="6" fill="#19e07a"/><text x="255.7" y="76.0" style="font-size:11px">0.85</text><text class="lb" x="0" y="117.0">+1 support ticket</text><line x1="215.7" y1="113.0" x2="268.3" y2="113.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="241.8" cy="113.0" r="6" fill="#ffe14d"/><text x="276.3" y="106.0" style="font-size:11px">0.85</text><text class="lb" x="0" y="147.0">+1 pain point</text><line x1="224.0" y1="143.0" x2="274.8" y2="143.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="249.4" cy="143.0" r="6" fill="#ffe14d"/><text x="282.8" y="136.0" style="font-size:11px">0.94</text><text x="150.0" y="172" text-anchor="middle" style="font-size:11px">0.25</text><text x="202.0" y="172" text-anchor="middle" style="font-size:11px">0.5</text><text x="254.0" y="172" text-anchor="middle" style="font-size:11px">1</text><text x="306.0" y="172" text-anchor="middle" style="font-size:11px">2</text><text x="358.0" y="172" text-anchor="middle" style="font-size:11px">4</text><text x="410.0" y="172" text-anchor="middle" style="font-size:11px">8</text><text x="246.0" y="188" text-anchor="end" style="font-size:11px;fill:#19e07a">← less churn</text><text x="262.0" y="188" style="font-size:11px;fill:#ff4433">more churn →</text></svg>
+    <div class="mono m" style="font-size:11px;text-align:center">odds of churning (1 = no effect, log scale)</div>
+    <div class="verdict">The 14-point gap is about who finishes, not what the bonus does. Last month's activity explains churn. Today's incentives mostly pay drivers who would stay anyway.</div></div>
+   <div class="card xin"><div class="kick">C · BACK-TEST OF THE ML LAYER</div><h3>Can cheap ML find the leavers?</h3><p>A plain logistic model using only last month's behaviour (trips, active days, hours, tenure, pain points, tickets). Trained on 700 drivers, tested on 300 it never saw.</p>
+    <div class="auc" dir="ltr"><span data-x="0.93" data-d="2">0.93</span></div><div class="mono m">AUC on unseen drivers</div>
+    <div class="capt" dir="ltr" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div>
+    <p>The riskiest 20% of scores contain <b>34 of the 44</b> churners (77%). Hit rate 57%. <span class="g">●</span> caught <span class="r">●</span> missed</p>
+    <div class="verdict ok">Detection needs no LLM. That is what makes the hybrid cheap.</div></div>
+  </div>
+  <div class="ptitle"><h3>The pilot A/B</h3><span class="est">Sizes from the data · effect is what we test</span></div>
+  <div class="pilot"><div class="xin"><b>Who</b><p>At-risk drivers in Tehran: 54 in the sample, ≈ 162k at scale.</p></div><div class="xin"><b>Split</b><p>Random 50/50 per driver. Control keeps today's campaign.</p></div><div class="xin"><b>Measure</b><p>14-day churn. Guardrails: offer cost ≤ commission, ticket volume.</p></div><div class="xin"><b>Size</b><p>195 per arm finds a 14-point gap, 1,564 per arm finds 5 points (80% power, α 0.05).</p></div><div class="xin"><b>Time</b><p>30 days, then the regression above re-run on the result.</p></div></div>
+  <p class="xsrc">Source: Drivers_Extended (Campaign_Type, Churn_Status, Incentive_Completed, Rides_Previous_30, Active_Days_Previous_30, Tenure_Days, Avg_Active_Hours_Per_Day, Cost_To_Snapp_Toman, City) joined with counts from Pain_Point_Log and Support_Tickets. Churn = Churn_Status "Churned". Tests: chi-square and Welch t-test; logistic regression (statsmodels); back-test: scikit-learn logistic regression, stratified 70/30 split, seed 7. Power: two proportions, 80% power, α 0.05.</p>
+ </div>
+</section>
+
+<!-- 7 SCALE -->
+<section class="scene xs" id="scale" data-form="1" data-name="07 / Scaling">
+ <div class="inner">
+  <div class="sh"><div class="no">07</div><div><div class="mono k scr">// the token-cost question</div><h2 class="split-w">LLM only where it earns its tokens</h2></div></div>
+  <p class="m" style="font-size:17px">Every driver gets the cheapest lane that works. Split of the 1,000 sample:</p>
+  <div class="xin"><div class="lanebar"><div class="l1" style="--w:68.6%">68.6%</div><div class="l2" style="--w:16.7%">16.7%</div><div class="l3" style="--w:14.7%">14.7%</div></div></div>
+  <div class="lanes"><div class="card xin"><div class="kick">RULES + ML</div><div class="big2 " style="color:#bff5d6"><span data-x="686">686</span></div><div class="mono m">68.6% · ≈ 2.06M drivers</div><ul><li><b>Low risk</b>, still driving</li><li>ML score + rule templates. <b>0 LLM tokens</b></li><li>Got 447M of 606M T (74%) of today's incentives: the guard caps it</li></ul></div><div class="card xin"><div class="kick">LLM PERSONAL OFFER</div><div class="big2 g" style=""><span data-x="167">167</span></div><div class="mono m">16.7% · ≈ 501k drivers</div><ul><li><b>Medium or high risk</b>, not churned yet</li><li>RAG + small model, once a week, batched overnight</li><li>Carries 229M T of monthly commission worth keeping</li></ul></div><div class="card xin"><div class="kick">PEOPLE + TODAY'S SYSTEM</div><div class="big2 " style="color:#ffb3a8"><span data-x="147">147</span></div><div class="mono m">14.7% · ≈ 441k drivers</div><ul><li><b>Already churned</b> (39 blocked)</li><li>Win-back agents and the existing ML campaigns</li><li>Reactivation log: personal calls brought back 4 of 5 (small sample, 15 events)</li></ul></div></div>
+  <div class="cost">
+   <div class="xin"><div class="kick" style="color:var(--y)">MONTHLY LLM BILL · ASSUMPTION</div><h3 style="font:800 clamp(20px,2vw,32px) Unbounded,Vazirmatn,sans-serif;margin:8px 0 12px">Same job, two designs</h3><div class="scen" id="scen"><button class="bad" data-v="450000" data-c="bad"><b>LLM for everyone, every day</b><em dir="ltr">$450,000</em><span>3M drivers × 30 calls · Haiku 4.5 standard ($1 / $5 per M tokens)</span></button><button class=" on" data-v="5010" data-c=""><b>Hybrid, weekly, batch</b><em dir="ltr">$5,010</em><span>501k drivers × 4 calls · Haiku 4.5 Batch ($0.50 / $2.50)</span></button><button class="" data-v="501" data-c=""><b>Hybrid on Haiku 5.5 Batch</b><em dir="ltr">$501</em><span>same calls · $0.05 / $0.25 per M tokens</span></button></div></div>
+   <div class="xin"><div class="costbig" dir="ltr">$<span id="costv" data-x="5010">5,010</span><small> / month</small></div><p class="m" style="margin-top:12px;font-size:17px">Hybrid on Haiku 4.5 = <b>$0.01 per at-risk driver a month</b>, 99% below the naive design.</p><div class="levers"><span>ML detects, LLM only writes</span><span>Batch API: −50%</span><span>Prompt caching: shared catalog at 0.1×</span><span>Call only when a driver changes lane</span><span>Guard is code, not tokens</span></div></div>
+  </div>
+  <p class="xsrc">Lanes: Drivers_Extended · Churn_Status and Churn_Risk_Level (Churned → people; Low risk → rules; Medium/High not churned → LLM). Money: Commission_30d_Toman, Cost_To_Snapp_Toman. Reactivation: Reactivation_Events · Trigger, Success. Assumptions: 3,000 input + 400 output tokens per call, 4 calls a month. Prices: <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing page</a>, checked 4 Dec 2026.</p>
+ </div>
+</section>
+
+<!-- 8 RIVALS -->
+<section class="scene xs" id="rivals" data-form="0" data-name="08 / Rivals">
+ <div class="inner">
+  <div class="sh"><div class="no">08</div><div><div class="mono k scr">// what competitors ship with AI for drivers</div><h2 class="split-w">Everyone helps drivers earn. Nobody prices retention.</h2></div></div>
+  <div class="rv"><div class="card xin"><div class="nm" dir="auto">Uber</div><div class="yr">2026 · Uber Assistant</div><p>AI assistant for drivers: onboarding, trips and earnings tips, built on OpenAI models incl. voice. In beta.</p><div class="num" dir="ltr" style="text-align:start">10M</div><p style="font-size:13px">drivers and couriers on the platform; beta for hundreds of thousands in the US</p><div class="src"><a href="https://openai.com/index/uber" target="_blank" rel="noopener">OpenAI, May 2026 ↗</a><a href="https://therideshareguy.com/only-on-uber-2026-new-features-for-drivers-explained/" target="_blank" rel="noopener">Rideshare Guy, Sep 2026 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Grab</div><div class="yr">2025–26 · AI Driver Companion</div><p>Ride guidance and voice road reports with OpenAI GPT-4o. 2026: Driver AI Assistant with earnings advice.</p><div class="num" dir="ltr" style="text-align:start">250k</div><p style="font-size:13px">drivers a week use the AI ride guidance; 900k+ send voice reports</p><div class="src"><a href="https://www.grab.com/sg/press/others/grab-deploys-agentic-ai-to-empower-merchants-and-driver-partners/" target="_blank" rel="noopener">Grab, Apr 2025 ↗</a><a href="https://www.grab.com/sg/press/others/grab-unveils-13-ai-powered-experiences-at-grabx-2026-as-southeast-asias-intelligent-everyday-guide/" target="_blank" rel="noopener">GrabX, Apr 2026 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Lyft</div><div class="yr">2025 · Claude support + Earnings Assistant</div><p>Claude on Amazon Bedrock answers rider and driver support. Earnings Assistant builds personal driving plans.</p><div class="num" dir="ltr" style="text-align:start">−87%</div><p style="font-size:13px">support resolution time</p><div class="src"><a href="https://www.anthropic.com/news/lyft-announcement" target="_blank" rel="noopener">Anthropic, Feb 2025 ↗</a><a href="https://therideshareguy.com/lyft-earnings-assistant" target="_blank" rel="noopener">Rideshare Guy, Apr 2025 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">DiDi</div><div class="yr">2025–26 · DiMA + AI safety model</div><p>LLM ordering assistant deployed in DiDi Chuxing. AI risk model screens trips for the safety team.</p><div class="num" dir="ltr" style="text-align:start">93.2%</div><p style="font-size:13px">risk detection rate of the safety model</p><div class="src"><a href="https://arxiv.org/abs/2503.04768v3" target="_blank" rel="noopener">arXiv 2503.04768 ↗</a><a href="https://www.news.cn/tech/20260425/610f6fc3bd4d434cbe63e51ab5e6bb1c/c.html" target="_blank" rel="noopener">Xinhua, Apr 2026 ↗</a></div></div><div class="card xin none"><div class="nm" dir="auto">Tapsi</div><div class="yr">— · No public driver AI found</div><p>We found no announced AI product for driver earnings or retention (search, Dec 2026).</p><div class="src"></div></div></div>
+  <div class="gap">
+   <div class="card xin tabx"><table class="mx"><thead><tr><th></th><th>Earnings tips</th><th>Support AI</th><th>Retention offer priced against the driver's own profit</th></tr></thead><tbody><tr class=""><td>Uber</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Grab</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Lyft</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>DiDi</td><td class="n1">—</td><td class="y1" style="color:var(--y)">riders</td><td class="n1">—</td></tr><tr class=""><td>Tapsi</td><td class="n1">—</td><td class="n1">—</td><td class="n1">—</td></tr><tr class="us"><td>DriverOS</td><td class="n1">—</td><td class="n1">—</td><td class="y1">✓</td></tr></tbody></table></div>
+   <div class="gapq xin">The open lane: AI that decides who gets retention money, and never pays more than the driver earns Snapp.</div>
+  </div>
+  <p class="xsrc">Based on public announcements we could read on 4 Dec 2026. "Not found" means no public launch, not proof that nothing exists internally. Uber and Lyft earnings features are partly from Rideshare Guy, a third-party blog.</p>
+ </div>
+</section>
+
+<!-- 9 FLOW -->
+<section class="scene" id="flow" data-form="5" data-name="09 / From 0 to 100">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:6px"><div class="no">05</div><div><div class="mono k scr">// the whole flow</div><h2 style="font-size:clamp(26px,3vw,50px)">From 0 to 100</h2></div></div>
+   <div class="sh" style="margin-bottom:6px"><div class="no">09</div><div><div class="mono k scr">// the whole flow</div><h2 style="font-size:clamp(26px,3vw,50px)">From 0 to 100</h2></div></div>
    <div class="counter"><span id="cnt">0</span><sup>%</sup></div>
    <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
   </div>
@@ -455,7 +655,7 @@ main{position:relative;z-index:1}
 <div class="mq"><div>ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ </div></div>
 
 <!-- ASK -->
-<section class="scene" id="ask" data-form="6" data-name="06 / The ask">
+<section class="scene" id="ask" data-form="6" data-name="10 / The ask">
  <div class="inner">
   <div class="mono g scr">// the ask</div>
   <h2 class="ask"><div class="split">Pilot it.</div><div class="split o">Can't lose.</div></h2>
@@ -775,5 +975,33 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes
 if(HAS_G){guard=null;guardOn(false)}fillConsole();figHist();figScat();drawQueue();renderDeck(false);renderWho();renderPhone(false);cstep=0;setAI(0,true);if(HAS_G)setFlow(0);if(!RM)startRot();
 }
 </script>
+<script>
+/* v3 sections: reveal, counters, RAG demo, cost switcher */
+(()=>{
+const FA=document.documentElement.lang==='fa'||!!document.querySelector('main[dir=rtl]');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loc=FA?'fa-IR':'en-US';
+const f=(v,d)=>Number(v).toLocaleString(loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const run=el=>{const to=+el.dataset.x,d=+(el.dataset.d||0);if(RM){el.textContent=f(to,d);return}const t0=performance.now(),D=1400;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(to*e,d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+q('[data-x]').forEach(el=>el.textContent=f(+el.dataset.x,+(el.dataset.d||0)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');q('[data-x]',t).forEach(run);io.unobserve(t)}),{threshold:.18});
+q('.xs .xin').forEach(e=>io.observe(e));
+/* RAG demo */
+const tl=q('#tl>div'),st=q('.pipe .st'),sr=q('.srcs .s');let tm=[],on=false;
+function demo(){tm.forEach(clearTimeout);tm=[];tl.forEach(l=>l.classList.remove('v'));st.forEach(s=>s.classList.remove('on'));sr.forEach(s=>s.classList.remove('hit'));
+ const lit=p=>{st.forEach(s=>s.classList.toggle('on',+s.dataset.p===p))};
+ tm.push(setTimeout(()=>lit(0),200));
+ tl.forEach((l,i)=>tm.push(setTimeout(()=>{lit(+l.dataset.p);if(l.dataset.p==='4')tm.push(setTimeout(()=>lit(4),0));l.classList.add('v');if(l.dataset.s){const s=sr[+l.dataset.s];if(s)s.classList.add('hit')}},900+i*850)));
+ tm.push(setTimeout(()=>lit(3),900+5*850+300));
+ tm.push(setTimeout(()=>{if(on)demo()},900+tl.length*850+5000));}
+const term=document.getElementById('term');
+if(term){if(RM){tl.forEach(l=>l.classList.add('v'))}else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){on=true;demo()}else if(!e.isIntersecting){on=false}}),{threshold:.3}).observe(term)}
+/* cost switcher */
+const cv=document.getElementById('costv');let cur=5010;
+q('#scen button').forEach(b=>b.onclick=()=>{q('#scen button').forEach(x=>x.classList.toggle('on',x===b));const to=+b.dataset.v,from=cur;cur=to;cv.style.color=b.dataset.c==='bad'?'var(--r)':'';if(RM){cv.textContent=f(to,0);return}const t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);cv.textContent=f(Math.round(from+(to-from)*e),0);if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)});
+})();
+</script>
+
 
 </html>
