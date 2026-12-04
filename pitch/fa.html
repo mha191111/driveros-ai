@@ -460,6 +460,32 @@ h2{line-height:1.25}h3{line-height:1.35}
 .lanebar{direction:rtl}
 .forest{direction:ltr}
 .costbig,.auc{font-family:Vazirmatn,sans-serif;font-weight:900}
+
+/* ===== v4: cost saving ===== */
+.sv .card .big3,.svres .big4{line-height:1.3!important;letter-spacing:0}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,1.6vw,22px);align-items:stretch}
+.sv .card .big3{font:900 clamp(40px,4.6vw,80px)/.9 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.05em;margin:10px 0 4px;white-space:nowrap}
+.sv dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 12px;margin:12px 0 0;font-size:14px}
+.sv dt{color:var(--mute)}.sv dd{margin:0;font-weight:700;text-align:end}
+.sv .card.win{border-color:var(--g);background:linear-gradient(160deg,#0f2a1d,#08110d)}
+.svres{display:grid;gap:12px}
+.svres .card{padding:clamp(14px,1.4vw,20px)}
+.svres .big4{font:900 clamp(44px,5.4vw,96px)/.85 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.05em;color:var(--g);white-space:nowrap}
+.secbar{display:grid;gap:8px;margin-top:10px}
+.secbar .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px}
+.secbar .tr{height:20px;background:#050807;border-radius:6px;overflow:hidden}
+.secbar .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .secbar .tr i{width:var(--w)}
+.secbar b{font:800 15px Unbounded,Vazirmatn,sans-serif;text-align:end}
+.why3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(16px,3vh,28px);align-items:stretch}
+.why3 .card h3{font-size:clamp(16px,1.3vw,20px)}
+.tokbar{display:grid;gap:8px;margin-top:10px}
+.tokbar .bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.tokbar .tr{height:22px;background:#050807;border-radius:6px;overflow:hidden}
+.tokbar .tr i{display:flex;align-items:center;padding-inline:8px;height:100%;width:0;border-radius:6px;font:800 12px Unbounded,Vazirmatn,sans-serif;color:#04140b;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .tokbar .tr i{width:var(--w)}
+@media(max-width:1100px){.sv{grid-template-columns:1fr 1fr}.svres{grid-column:1/-1;grid-template-columns:1fr 1fr}.why3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.sv,.svres,.why3{grid-template-columns:1fr}.secbar .bar{grid-template-columns:90px minmax(0,1fr) 60px}}
 </style>
 
 <canvas id="gl"></canvas>
@@ -665,10 +691,32 @@ h2{line-height:1.25}h3{line-height:1.35}
  </div>
 </section>
 
-<!-- 8 RIVALS -->
-<section class="scene xs" id="rivals" data-form="0" data-name="۰۸ / رقبا">
+
+<!-- 8 SAVING -->
+<section class="scene xs" id="saving" data-form="1" data-name="۰۸ / صرفه‌جویی">
  <div class="inner">
-  <div class="sh"><div class="no">۸</div><div><div class="mono k scr">// رقبا با AI برای راننده چه ساخته‌اند</div><h2 class="split-w">همه به درآمد راننده کمک می‌کنند. هیچ‌کس برای حفظ راننده قیمت نمی‌گذارد.</h2></div></div>
+  <div class="sh"><div class="no">8</div><div><div class="mono k scr">// فقط انسان در برابر انسان + AI</div><h2 class="split-w">همان بودجه تیم. دو برابر پوشش.</h2></div></div>
+  <p class="m" style="font-size:16px;max-width:120ch;margin-bottom:14px">ورودی‌های شما: تیم ۳۲ نفره حفظ راننده با حقوق ماهانه ۹۰ میلیون تومان برای هر نفر، با معیار نفر-ساعت. حجم کار از داده: رانندگانی که امروز به تماس انسانی نیاز دارند، در خطرها و ریزش‌کرده‌ها هستند؛ ۳۱۴ از ۱٬۰۰۰ (≈ ۹۴۲ هزار در ماه در مقیاس ۳ میلیون).</p>
+  <div class="sv">
+   <div class="card xin"><div class="kick" style="color:var(--r)">الف · فقط انسان</div><h3>۳۲ نفر همه رانندگان در خطر و ریزش‌کرده را پوشش می‌دهند</h3><dl><dt>تیم</dt><dd>۳۲ نفر</dd><dt>حقوق کل</dt><dd>۲٬۸۸۰ میلیون تومان در ماه</dd><dt>نفر-ساعت</dt><dd>۵٬۶۳۲ در ماه</dd><dt>هزینه هر نفر-ساعت</dt><dd>۵۱۱ هزار تومان</dd><dt>رانندگان تحت پوشش</dt><dd>≈ ۹۴۲ هزار در ماه</dd></dl><div class="big3 r">۲۱ ثانیه</div><div class="mono m">زمان انسانی برای هر راننده در ماه</div></div>
+   <div class="card xin win"><div class="kick">ب · انسان + AI</div><h3>AI آفر ۵۰۱ هزار راننده در خطر را می‌نویسد. انسان ریزش‌کرده‌ها و استثناها را نگه می‌دارد</h3><dl><dt>مسیر AI (LLM)</dt><dd>≈ ۵۰۱ هزار راننده</dd><dt>انسان: ریزش‌کرده</dt><dd>≈ ۴۴۱ هزار راننده</dd><dt>انسان: بررسی ۱۰٪ آفرهای AI</dt><dd>≈ ۵۰ هزار راننده</dd><dt>حجم کار انسانی</dt><dd>≈ ۴۹۱ هزار (۵۲٪)</dd><dt>توکن AI</dt><dd>۱٬۰۰۰ برای هر راننده در هر فراخوانی، ۴ بار در ماه</dd><dt>هزینه AI</dt><dd>۱۰۰ دلار در ماه</dd></dl><div class="big3 g" dir="ltr" style="text-align:start">$۱۰۰</div><div class="mono m">هزینه ماهانه AI: ۵۰۱ هزار × ۴ فراخوانی × ۰٫۰۰۰۰۵ دلار</div></div>
+   <div class="svres">
+    <div class="card xin win"><div class="kick">گزینه ۱ · صرفه‌جویی پول</div><div class="big4" style="margin-top:10px">۱٫۳۵ میلیارد</div><p style="margin-top:8px">تومان صرفه‌جویی در ماه (۱۶٫۲ میلیارد در سال): همان پوشش با ۱۷ نفر به جای ۳۲ نفر.</p>
+     <div class="secbar"><div class="bar"><span>فقط انسان</span><div class="tr"><i style="--w:100%;background:var(--r)"></i></div><b>۳۲</b></div><div class="bar"><span>انسان + AI</span><div class="tr"><i style="--w:53.1%;background:var(--g)"></i></div><b>۱۷</b></div></div></div>
+    <div class="card xin"><div class="kick">گزینه ۲ · حفظ راننده بیشتر</div><div class="big4" style="margin-top:10px">×۱٫۹</div><p style="margin-top:8px">زمان انسانی بیشتر برای هر راننده با همان ۳۲ نفر: ۴۱ ثانیه به جای ۲۱ ثانیه، فقط روی رانندگانی که AI از پسشان برنمی‌آید.</p></div>
+    <p class="mono m xin" style="font-size:12px">هزینه AI فقط وقتی به یک حقوق (۹۰ میلیون تومان) می‌رسد که دلار از ≈ ۹۰۰ هزار تومان بالاتر برود.</p>
+   </div>
+  </div>
+  <h3 class="xin" style="font:800 clamp(22px,2.4vw,40px) Unbounded,Vazirmatn,sans-serif;margin-top:clamp(22px,4vh,40px)">چرا فقط AI نه؟</h3>
+  <div class="why3"><div class="card xin"><div class="kick">۰۱</div><h3>توکن با هر راننده و هر روز بالا می‌رود</h3><p>AI برای همه ۳ میلیون راننده هر روز = ۹۰ میلیون فراخوانی و ۹۰ میلیارد توکن در ماه. مدل ترکیبی = ۲ میلیارد. یعنی ۴۵ برابر حجم، و فراخوانی واقعی با کانتکست RAG بیش از ۱٬۰۰۰ توکن مصرف می‌کند.</p><div class="tokbar"><div class="bar"><span>ترکیبی</span><div class="tr"><i style="--w:2.2%;background:var(--g)"></i></div></div><div class="bar"><span>فقط AI</span><div class="tr"><i style="--w:100%;background:var(--r)">90B</i></div></div></div></div><div class="card xin"><div class="kick">۰۲</div><h3>راننده ریزش‌کرده آدم می‌خواهد</h3><p>در لاگ بازگشت، تماس شخصی ۴ از ۵ راننده را برگرداند (نمونه کوچک، ۱۵ رویداد). پیام LLM جای تماس تلفنی را نمی‌گیرد.</p></div><div class="card xin"><div class="kick">۰۳</div><h3>بیشتر رانندگان کاری لازم ندارند</h3><p>۶۸۶ از ۱٬۰۰۰ ریسک پایین دارند. قانون + ML با صفر توکن پوششان می‌دهد؛ بک‌تست ML رونده‌ها را با AUC ۰٫۹۳ پیدا می‌کند.</p></div><div class="card xin"><div class="kick">۰۴</div><h3>شرکت سیستم صرفاً LLM نمی‌خواهد</h3><p>اسنپ از سیستم‌های کاملاً LLM‌محور استقبال نمی‌کند چون حجم توکن خیلی بالا می‌رود. مدل ترکیبی LLM را به یک سگمنت محدود می‌کند و با بزرگ شدن ناوگان، هزینه ثابت می‌ماند.</p></div></div>
+  <p class="xsrc">ورودی‌های شما: ۳۲ نفر، ۹۰ میلیون تومان در ماه برای هر نفر، ۱٬۰۰۰ توکن برای هر راننده به ارزش ۰٫۰۰۰۰۵ دلار. داده: مسیرها از Drivers_Extended (Churn_Status، Churn_Risk_Level) × ۳٬۰۰۰؛ بازگشت از Reactivation_Events. فرض‌ها: ۱۷۶ ساعت کاری در ماه برای هر نفر (۲۲ روز × ۸ ساعت)؛ انسان ۱۰٪ آفرهای AI را بررسی می‌کند؛ ۴ فراخوانی AI برای هر راننده در خطر در ماه؛ زمان تیم به‌طور یکنواخت بین رانندگان تقسیم می‌شود؛ صرفه‌جویی فقط حقوق است.</p>
+ </div>
+</section>
+
+<!-- 9 RIVALS -->
+<section class="scene xs" id="rivals" data-form="0" data-name="۰۹ / رقبا">
+ <div class="inner">
+  <div class="sh"><div class="no">۹</div><div><div class="mono k scr">// رقبا با AI برای راننده چه ساخته‌اند</div><h2 class="split-w">همه به درآمد راننده کمک می‌کنند. هیچ‌کس برای حفظ راننده قیمت نمی‌گذارد.</h2></div></div>
   <div class="rv"><div class="card xin"><div class="nm" dir="auto">Uber</div><div class="yr">۲۰۲۶ · Uber Assistant</div><p>دستیار AI راننده: ثبت‌نام، سفر و نکته‌های درآمد، روی مدل‌های OpenAI همراه با صدا. در حالت بتا.</p><div class="num" dir="ltr" style="text-align:start">۱۰M</div><p style="font-size:13px">راننده و پیک روی پلتفرم؛ بتا برای صدها هزار نفر در آمریکا</p><div class="src"><a href="https://openai.com/index/uber" target="_blank" rel="noopener">OpenAI، مه ۲۰۲۶ ↗</a><a href="https://therideshareguy.com/only-on-uber-2026-new-features-for-drivers-explained/" target="_blank" rel="noopener">Rideshare Guy، سپتامبر ۲۰۲۶ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Grab</div><div class="yr">۲۰۲۵–۲۶ · AI Driver Companion</div><p>راهنمای سفر و گزارش صوتی جاده با GPT-4o. سال ۲۰۲۶: دستیار AI راننده با مشاوره درآمد.</p><div class="num" dir="ltr" style="text-align:start">۲۵۰k</div><p style="font-size:13px">راننده در هفته از راهنمای AI استفاده می‌کنند؛ بیش از ۹۰۰ هزار گزارش صوتی می‌فرستند</p><div class="src"><a href="https://www.grab.com/sg/press/others/grab-deploys-agentic-ai-to-empower-merchants-and-driver-partners/" target="_blank" rel="noopener">Grab، آوریل ۲۰۲۵ ↗</a><a href="https://www.grab.com/sg/press/others/grab-unveils-13-ai-powered-experiences-at-grabx-2026-as-southeast-asias-intelligent-everyday-guide/" target="_blank" rel="noopener">GrabX، آوریل ۲۰۲۶ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Lyft</div><div class="yr">۲۰۲۵ · پشتیبانی Claude + Earnings Assistant</div><p>Claude روی Amazon Bedrock به پشتیبانی مسافر و راننده جواب می‌دهد. Earnings Assistant برنامه رانندگی شخصی می‌سازد.</p><div class="num" dir="ltr" style="text-align:start">−۸۷٪</div><p style="font-size:13px">زمان حل درخواست پشتیبانی</p><div class="src"><a href="https://www.anthropic.com/news/lyft-announcement" target="_blank" rel="noopener">Anthropic، فوریه ۲۰۲۵ ↗</a><a href="https://therideshareguy.com/lyft-earnings-assistant" target="_blank" rel="noopener">Rideshare Guy، آوریل ۲۰۲۵ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">DiDi</div><div class="yr">۲۰۲۵–۲۶ · DiMA + مدل ایمنی AI</div><p>دستیار سفارش LLM در DiDi Chuxing. مدل ریسک AI سفرها را برای تیم ایمنی غربال می‌کند.</p><div class="num" dir="ltr" style="text-align:start">۹۳٫۲٪</div><p style="font-size:13px">نرخ تشخیص ریسک مدل ایمنی</p><div class="src"><a href="https://arxiv.org/abs/2503.04768v3" target="_blank" rel="noopener">arXiv ۲۵۰۳٫۰۴۷۶۸ ↗</a><a href="https://www.news.cn/tech/20260425/610f6fc3bd4d434cbe63e51ab5e6bb1c/c.html" target="_blank" rel="noopener">Xinhua، آوریل ۲۰۲۶ ↗</a></div></div><div class="card xin none"><div class="nm" dir="auto">تپسی</div><div class="yr">— · AI عمومی برای راننده پیدا نشد</div><p>محصول AI اعلام‌شده‌ای برای درآمد یا حفظ راننده پیدا نکردیم (جستجو، آذر ۱۴۰۵).</p><div class="src"></div></div></div>
   <div class="gap">
    <div class="card xin tabx"><table class="mx"><thead><tr><th></th><th>نکته درآمد</th><th>AI پشتیبانی</th><th>آفر حفظ راننده با سقف سود خود راننده</th></tr></thead><tbody><tr class=""><td>Uber</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Grab</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Lyft</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>DiDi</td><td class="n1">—</td><td class="y1" style="color:var(--y)">مسافر</td><td class="n1">—</td></tr><tr class=""><td>تپسی</td><td class="n1">—</td><td class="n1">—</td><td class="n1">—</td></tr><tr class="us"><td>DriverOS</td><td class="n1">—</td><td class="n1">—</td><td class="y1">✓</td></tr></tbody></table></div>
@@ -679,10 +727,10 @@ h2{line-height:1.25}h3{line-height:1.35}
 </section>
 
 <!-- 9 FLOW -->
-<section class="scene" id="flow" data-form="5" data-name="۰۹ / از ۰ تا ۱۰۰">
+<section class="scene" id="flow" data-form="5" data-name="۱۰ / از ۰ تا ۱۰۰">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:6px"><div class="no">۹</div><div><div class="mono k scr">// کل مسیر</div><h2 style="font-size:clamp(26px,3vw,50px)">از ۰ تا ۱۰۰</h2></div></div>
+   <div class="sh" style="margin-bottom:6px"><div class="no">۱۰</div><div><div class="mono k scr">// کل مسیر</div><h2 style="font-size:clamp(26px,3vw,50px)">از ۰ تا ۱۰۰</h2></div></div>
    <div class="counter"><span id="cnt">۰</span><sup>٪</sup></div>
    <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
   </div>
@@ -693,7 +741,7 @@ h2{line-height:1.25}h3{line-height:1.35}
 <div class="mq"><div>یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ </div></div>
 
 <!-- ASK -->
-<section class="scene" id="ask" data-form="6" data-name="۱۰ / درخواست ما">
+<section class="scene" id="ask" data-form="6" data-name="۱۱ / درخواست ما">
  <div class="inner">
   <div class="mono g scr">// درخواست ما</div>
   <h2 class="ask"><div class="split-w">پایلوتش کنید.</div><div class="split-w o">ضرر نمی‌کنید.</div></h2>

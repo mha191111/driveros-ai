@@ -422,6 +422,31 @@ main{position:relative;z-index:1}
 @media(max-width:1100px){.rag{grid-template-columns:1fr 1fr}.term{grid-column:1/-1}.rv{grid-template-columns:repeat(3,minmax(0,1fr))}.pf{grid-template-columns:1fr 1fr}.pf>.card:last-child{grid-column:1/-1}}
 @media(max-width:760px){.rag,.pf,.lanes,.cost,.gap{grid-template-columns:1fr}.pf>.card:last-child{grid-column:auto}.rv{grid-template-columns:1fr 1fr}.pilot{grid-template-columns:1fr 1fr}.lanebar div{padding-inline:6px;font-size:11px}.mrow{grid-template-columns:1fr 1fr}.tabx{overflow-x:auto}}
 @media(max-width:480px){.rv{grid-template-columns:1fr}.pilot{grid-template-columns:1fr}.ab .bar{grid-template-columns:84px minmax(0,1fr) 54px}}
+
+/* ===== v4: cost saving ===== */
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,1.6vw,22px);align-items:stretch}
+.sv .card .big3{font:900 clamp(40px,4.6vw,80px)/.9 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.05em;margin:10px 0 4px;white-space:nowrap}
+.sv dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 12px;margin:12px 0 0;font-size:14px}
+.sv dt{color:var(--mute)}.sv dd{margin:0;font-weight:700;text-align:end}
+.sv .card.win{border-color:var(--g);background:linear-gradient(160deg,#0f2a1d,#08110d)}
+.svres{display:grid;gap:12px}
+.svres .card{padding:clamp(14px,1.4vw,20px)}
+.svres .big4{font:900 clamp(44px,5.4vw,96px)/.85 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.05em;color:var(--g);white-space:nowrap}
+.secbar{display:grid;gap:8px;margin-top:10px}
+.secbar .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px}
+.secbar .tr{height:20px;background:#050807;border-radius:6px;overflow:hidden}
+.secbar .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .secbar .tr i{width:var(--w)}
+.secbar b{font:800 15px Unbounded,Vazirmatn,sans-serif;text-align:end}
+.why3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(16px,3vh,28px);align-items:stretch}
+.why3 .card h3{font-size:clamp(16px,1.3vw,20px)}
+.tokbar{display:grid;gap:8px;margin-top:10px}
+.tokbar .bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.tokbar .tr{height:22px;background:#050807;border-radius:6px;overflow:hidden}
+.tokbar .tr i{display:flex;align-items:center;padding-inline:8px;height:100%;width:0;border-radius:6px;font:800 12px Unbounded,Vazirmatn,sans-serif;color:#04140b;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .tokbar .tr i{width:var(--w)}
+@media(max-width:1100px){.sv{grid-template-columns:1fr 1fr}.svres{grid-column:1/-1;grid-template-columns:1fr 1fr}.why3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.sv,.svres,.why3{grid-template-columns:1fr}.secbar .bar{grid-template-columns:90px minmax(0,1fr) 60px}}
 </style>
 
 <canvas id="gl"></canvas>
@@ -627,10 +652,32 @@ main{position:relative;z-index:1}
  </div>
 </section>
 
-<!-- 8 RIVALS -->
-<section class="scene xs" id="rivals" data-form="0" data-name="08 / Rivals">
+
+<!-- 8 SAVING -->
+<section class="scene xs" id="saving" data-form="1" data-name="08 / Cost saving">
  <div class="inner">
-  <div class="sh"><div class="no">08</div><div><div class="mono k scr">// what competitors ship with AI for drivers</div><h2 class="split-w">Everyone helps drivers earn. Nobody prices retention.</h2></div></div>
+  <div class="sh"><div class="no">08</div><div><div class="mono k scr">// human only vs human + AI</div><h2 class="split-w">Same team budget. Twice the reach.</h2></div></div>
+  <p class="m" style="font-size:16px;max-width:120ch;margin-bottom:14px">Your inputs: a 32-person retention team at 90M T a month each, measured in person-hours. Workload from the data: the drivers who need a human touch today are the at-risk and the churned, 314 of 1,000 (≈ 942k a month at 3M drivers).</p>
+  <div class="sv">
+   <div class="card xin"><div class="kick" style="color:var(--r)">A · HUMAN ONLY</div><h3>32 people cover every at-risk and churned driver</h3><dl><dt>Team</dt><dd>32 people</dd><dt>Payroll</dt><dd>2,880M T / month</dd><dt>Person-hours</dt><dd>5,632 / month</dd><dt>Cost per person-hour</dt><dd>511k T</dd><dt>Drivers to handle</dt><dd>≈ 942k / month</dd></dl><div class="big3 r">21 s</div><div class="mono m">of human time per driver, per month</div></div>
+   <div class="card xin win"><div class="kick">B · HUMAN + AI</div><h3>AI drafts the 501k at-risk offers. People keep the churned and check exceptions</h3><dl><dt>AI lane (LLM)</dt><dd>≈ 501k drivers</dd><dt>People: churned</dt><dd>≈ 441k drivers</dd><dt>People: check 10% of AI offers</dt><dd>≈ 50k drivers</dd><dt>Human workload</dt><dd>≈ 491k (52%)</dd><dt>AI tokens</dt><dd>1,000 per driver per call, 4 calls / month</dd><dt>AI bill</dt><dd>$100 / month</dd></dl><div class="big3 g" dir="ltr" style="text-align:start">$100</div><div class="mono m">a month of AI: 501k × 4 calls × $0.00005</div></div>
+   <div class="svres">
+    <div class="card xin win"><div class="kick">OPTION 1 · SAVE MONEY</div><div class="big4" style="margin-top:10px">1.35B T</div><p style="margin-top:8px">saved a month (16.2B T a year): the same coverage needs 17 people instead of 32.</p>
+     <div class="secbar"><div class="bar"><span>Human only</span><div class="tr"><i style="--w:100%;background:var(--r)"></i></div><b>32</b></div><div class="bar"><span>Human + AI</span><div class="tr"><i style="--w:53.1%;background:var(--g)"></i></div><b>17</b></div></div></div>
+    <div class="card xin"><div class="kick">OPTION 2 · SAVE DRIVERS</div><div class="big4" style="margin-top:10px">×1.9</div><p style="margin-top:8px">more human time per driver with the same 32 people: 41 s instead of 21 s, spent only on drivers AI can't handle.</p></div>
+    <p class="mono m xin" style="font-size:12px">The AI bill only matches one salary (90M T) if the dollar passes ≈ 900,000 T.</p>
+   </div>
+  </div>
+  <h3 class="xin" style="font:800 clamp(22px,2.4vw,40px) Unbounded,Vazirmatn,sans-serif;margin-top:clamp(22px,4vh,40px)">Why not AI only?</h3>
+  <div class="why3"><div class="card xin"><div class="kick">01</div><h3>Tokens grow with every driver, every day</h3><p>AI for all 3M drivers daily = 90M calls, 90B tokens a month. Hybrid = 2B. That is 45× the volume, and real calls with RAG context use more than 1,000 tokens.</p><div class="tokbar"><div class="bar"><span>Hybrid</span><div class="tr"><i style="--w:2.2%;background:var(--g)"></i></div></div><div class="bar"><span>AI only</span><div class="tr"><i style="--w:100%;background:var(--r)">90B</i></div></div></div></div><div class="card xin"><div class="kick">02</div><h3>Churned drivers need a person</h3><p>In the reactivation log, personal calls brought back 4 of 5 drivers (small sample, 15 events). An LLM message is not a phone call.</p></div><div class="card xin"><div class="kick">03</div><h3>Most drivers need nothing</h3><p>686 of 1,000 are low risk. Rules + ML handle them for zero tokens; the ML back-test finds churners with AUC 0.93.</p></div><div class="card xin"><div class="kick">04</div><h3>The company won't run pure LLM</h3><p>Snapp is wary of fully LLM-based systems because token volume explodes. Hybrid keeps the LLM to one segment, so the bill stays flat as the fleet grows.</p></div></div>
+  <p class="xsrc">Your inputs: 32 people, 90M T a month each, 1,000 tokens per driver at $0.00005. Data: lanes from Drivers_Extended (Churn_Status, Churn_Risk_Level) × 3,000; reactivation from Reactivation_Events. Assumptions: 176 working hours a month per person (22 days × 8 h); a human checks 10% of AI offers; 4 AI calls per at-risk driver a month; team time spreads evenly over the drivers it handles; savings are payroll only.</p>
+ </div>
+</section>
+
+<!-- 9 RIVALS -->
+<section class="scene xs" id="rivals" data-form="0" data-name="09 / Rivals">
+ <div class="inner">
+  <div class="sh"><div class="no">09</div><div><div class="mono k scr">// what competitors ship with AI for drivers</div><h2 class="split-w">Everyone helps drivers earn. Nobody prices retention.</h2></div></div>
   <div class="rv"><div class="card xin"><div class="nm" dir="auto">Uber</div><div class="yr">2026 · Uber Assistant</div><p>AI assistant for drivers: onboarding, trips and earnings tips, built on OpenAI models incl. voice. In beta.</p><div class="num" dir="ltr" style="text-align:start">10M</div><p style="font-size:13px">drivers and couriers on the platform; beta for hundreds of thousands in the US</p><div class="src"><a href="https://openai.com/index/uber" target="_blank" rel="noopener">OpenAI, May 2026 ↗</a><a href="https://therideshareguy.com/only-on-uber-2026-new-features-for-drivers-explained/" target="_blank" rel="noopener">Rideshare Guy, Sep 2026 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Grab</div><div class="yr">2025–26 · AI Driver Companion</div><p>Ride guidance and voice road reports with OpenAI GPT-4o. 2026: Driver AI Assistant with earnings advice.</p><div class="num" dir="ltr" style="text-align:start">250k</div><p style="font-size:13px">drivers a week use the AI ride guidance; 900k+ send voice reports</p><div class="src"><a href="https://www.grab.com/sg/press/others/grab-deploys-agentic-ai-to-empower-merchants-and-driver-partners/" target="_blank" rel="noopener">Grab, Apr 2025 ↗</a><a href="https://www.grab.com/sg/press/others/grab-unveils-13-ai-powered-experiences-at-grabx-2026-as-southeast-asias-intelligent-everyday-guide/" target="_blank" rel="noopener">GrabX, Apr 2026 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Lyft</div><div class="yr">2025 · Claude support + Earnings Assistant</div><p>Claude on Amazon Bedrock answers rider and driver support. Earnings Assistant builds personal driving plans.</p><div class="num" dir="ltr" style="text-align:start">−87%</div><p style="font-size:13px">support resolution time</p><div class="src"><a href="https://www.anthropic.com/news/lyft-announcement" target="_blank" rel="noopener">Anthropic, Feb 2025 ↗</a><a href="https://therideshareguy.com/lyft-earnings-assistant" target="_blank" rel="noopener">Rideshare Guy, Apr 2025 ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">DiDi</div><div class="yr">2025–26 · DiMA + AI safety model</div><p>LLM ordering assistant deployed in DiDi Chuxing. AI risk model screens trips for the safety team.</p><div class="num" dir="ltr" style="text-align:start">93.2%</div><p style="font-size:13px">risk detection rate of the safety model</p><div class="src"><a href="https://arxiv.org/abs/2503.04768v3" target="_blank" rel="noopener">arXiv 2503.04768 ↗</a><a href="https://www.news.cn/tech/20260425/610f6fc3bd4d434cbe63e51ab5e6bb1c/c.html" target="_blank" rel="noopener">Xinhua, Apr 2026 ↗</a></div></div><div class="card xin none"><div class="nm" dir="auto">Tapsi</div><div class="yr">— · No public driver AI found</div><p>We found no announced AI product for driver earnings or retention (search, Dec 2026).</p><div class="src"></div></div></div>
   <div class="gap">
    <div class="card xin tabx"><table class="mx"><thead><tr><th></th><th>Earnings tips</th><th>Support AI</th><th>Retention offer priced against the driver's own profit</th></tr></thead><tbody><tr class=""><td>Uber</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Grab</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Lyft</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>DiDi</td><td class="n1">—</td><td class="y1" style="color:var(--y)">riders</td><td class="n1">—</td></tr><tr class=""><td>Tapsi</td><td class="n1">—</td><td class="n1">—</td><td class="n1">—</td></tr><tr class="us"><td>DriverOS</td><td class="n1">—</td><td class="n1">—</td><td class="y1">✓</td></tr></tbody></table></div>
@@ -641,10 +688,10 @@ main{position:relative;z-index:1}
 </section>
 
 <!-- 9 FLOW -->
-<section class="scene" id="flow" data-form="5" data-name="09 / From 0 to 100">
+<section class="scene" id="flow" data-form="5" data-name="10 / From 0 to 100">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:6px"><div class="no">09</div><div><div class="mono k scr">// the whole flow</div><h2 style="font-size:clamp(26px,3vw,50px)">From 0 to 100</h2></div></div>
+   <div class="sh" style="margin-bottom:6px"><div class="no">10</div><div><div class="mono k scr">// the whole flow</div><h2 style="font-size:clamp(26px,3vw,50px)">From 0 to 100</h2></div></div>
    <div class="counter"><span id="cnt">0</span><sup>%</sup></div>
    <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
   </div>
@@ -655,7 +702,7 @@ main{position:relative;z-index:1}
 <div class="mq"><div>ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ ONE CITY ✦ ONE MONTH ✦ ONE CONTROL GROUP ✦ ZERO RISK ✦ </div></div>
 
 <!-- ASK -->
-<section class="scene" id="ask" data-form="6" data-name="10 / The ask">
+<section class="scene" id="ask" data-form="6" data-name="11 / The ask">
  <div class="inner">
   <div class="mono g scr">// the ask</div>
   <h2 class="ask"><div class="split">Pilot it.</div><div class="split o">Can't lose.</div></h2>
