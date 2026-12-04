@@ -334,6 +334,132 @@ h2{line-height:1.25}h3{line-height:1.35}
 .secname{right:auto;left:max(4vw,16px)}
 .mq div{animation-name:mqr}
 @keyframes mqr{to{transform:translateX(-50%)}}
+
+/* ===== v3 sections: RAG, proof, scale, rivals ===== */
+.xs .sh h2{font-size:clamp(28px,3.6vw,62px)}
+.xs .sh .no{flex:none}
+.xsrc{font:500 12px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute);margin-top:18px;max-width:150ch;line-height:1.6}
+.xsrc a{color:var(--mute)}
+.xin{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.xin.in{opacity:1;transform:none}
+.card{background:#0c1511d9;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.6vw,24px);backdrop-filter:blur(6px);position:relative;overflow:hidden}
+.card h3{font:800 clamp(18px,1.6vw,26px)/1.15 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.02em;margin:8px 0 10px}
+.card p{color:var(--mute);font-size:15px}
+.card p b{color:var(--ink)}
+.kick{font:700 12px "JetBrains Mono",Vazirmatn,monospace;color:var(--g);letter-spacing:.04em}
+.verdict{margin-top:14px;border-radius:14px;padding:10px 14px;font-size:15px;border:1px dashed var(--y);color:var(--y)}
+.verdict.ok{border-color:var(--g);color:var(--g)}
+/* RAG */
+.rag{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,1.35fr);gap:clamp(14px,2vw,28px);align-items:stretch}
+.srcs{display:grid;gap:7px;align-content:start}
+.srcs .s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#0c1511cc;transition:border-color .4s,background .4s}
+.srcs .s b{font:700 13px "JetBrains Mono",monospace;color:var(--ink)}
+.srcs .s em{font:800 15px Unbounded,Vazirmatn,sans-serif;font-style:normal;color:var(--g);grid-row:span 2;align-self:center}
+.srcs .s span{font-size:12px;color:var(--mute)}
+.srcs .s.hit{border-color:var(--g);background:#19e07a1f}
+.srcs .tot{padding:10px 12px;border-radius:12px;background:var(--g);color:#04140b;font-weight:700;font-size:14px}
+.srcs .tot b{font:900 22px Unbounded,Vazirmatn,sans-serif;display:block}
+.pipe{position:relative;display:grid;gap:8px;align-content:start;padding-inline-start:26px}
+.pipe::before{content:"";position:absolute;inset-inline-start:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g),#19e07a22)}
+.pipe .pk{position:absolute;inset-inline-start:4px;top:0;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 18px var(--g);animation:pk 3.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes pk{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}
+.pipe .st{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0c1511cc;transition:border-color .35s,background .35s,transform .35s}
+.pipe .st b{display:block;font:800 14px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.01em}
+.pipe .st span{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.pipe .st i{font:700 11px "JetBrains Mono",monospace;font-style:normal;color:var(--g);margin-inline-end:6px}
+.pipe .st.on{border-color:var(--g);background:#19e07a1a;transform:translateX(6px)}
+.pipe .st.code{border-style:dashed}
+.term{background:#030605;border:1px solid #2a4a3a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px -30px #19e07a55}
+.term .tb{display:flex;gap:8px;align-items:center;padding:9px 14px;background:#0b1712;border-bottom:1px solid var(--line);font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+.term .tb i{width:9px;height:9px;border-radius:50%;background:#24402f}
+.term .tb span{margin-inline-start:auto}
+.tl{padding:12px 14px;display:grid;gap:8px;font-size:13.5px;line-height:1.45;flex:1}
+.tl>div{opacity:.12;transition:opacity .4s,transform .4s;transform:translateY(6px)}
+.tl>div.v{opacity:1;transform:none}
+.tl .q{font:700 13px "JetBrains Mono",monospace;color:var(--g)}
+.tl .tag2{display:inline-block;font:700 10.5px "JetBrains Mono",monospace;color:#8fd3ff;background:#8fd3ff1a;border-radius:6px;padding:1px 6px;margin-inline-end:6px}
+.tl .tag2.sem{color:var(--y);background:#ffe14d1a}
+.tl .quote{color:var(--ink);font-family:Vazirmatn,Inter,sans-serif}
+.tl .out{border:1px solid var(--g);border-radius:12px;padding:9px 11px;background:#19e07a12}
+.tl .grd{border:1px dashed var(--g);border-radius:12px;padding:9px 11px;font:700 13px "JetBrains Mono",Vazirmatn,monospace;color:var(--g)}
+/* PROOF */
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.ab{display:grid;gap:10px;margin:14px 0 8px}
+.ab .bar{display:grid;grid-template-columns:110px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px}
+.ab .bar .tr{height:26px;background:#050807;border-radius:8px;overflow:hidden}
+.ab .bar .tr i{display:block;height:100%;width:0;border-radius:8px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .ab .bar .tr i{width:var(--w)}
+.ab .bar b{font:800 18px Unbounded,Vazirmatn,sans-serif;text-align:end}
+.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.mrow div{background:#050807;border-radius:10px;padding:7px 9px}
+.mrow b{display:block;font:800 16px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.mrow span{font-size:11px;color:var(--mute);line-height:1.3;display:block}
+.forest{width:100%;height:auto;margin-top:6px;overflow:visible}
+.forest text{font:12px Inter,Vazirmatn,sans-serif;fill:var(--mute)}
+.forest .lb{fill:var(--ink)}
+.auc{font:900 clamp(64px,7vw,120px)/.85 Unbounded,sans-serif;letter-spacing:-.05em;color:var(--g);margin:12px 0 6px}
+.capt{display:grid;grid-template-columns:repeat(22,1fr);gap:3px;margin:12px 0}
+.capt i{aspect-ratio:1;border-radius:50%;background:#1d3328}
+.capt i.c{background:var(--g)}.capt i.m{background:var(--r)}
+.pilot{margin-top:clamp(14px,2vw,22px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pilot>div{border-top:2px solid var(--g);padding-top:10px}
+.pilot b{font:800 15px Unbounded,Vazirmatn,sans-serif;letter-spacing:-.01em;display:block}
+.pilot p{color:var(--mute);font-size:14px;margin-top:4px}
+.ptitle{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:clamp(18px,3vh,30px)}
+.ptitle h3{font:800 clamp(20px,2vw,32px) Unbounded,Vazirmatn,sans-serif}
+/* SCALE */
+.lanebar{display:flex;height:clamp(44px,6vh,64px);border-radius:16px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--line)}
+.lanebar div{display:flex;align-items:center;padding-inline:14px;font:800 clamp(13px,1.2vw,18px) Unbounded,Vazirmatn,sans-serif;white-space:nowrap;overflow:hidden;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .lanebar div{width:var(--w)}
+.l1{background:#123826;color:#bff5d6}.l2{background:var(--g);color:#04140b}.l3{background:#3a1611;color:#ffb3a8}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.lanes .card .big2{font:900 clamp(40px,4.4vw,74px)/.9 Unbounded,sans-serif;letter-spacing:-.05em;margin-top:6px}
+.lanes ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.lanes li{font-size:14px;color:var(--mute);padding-inline-start:18px;position:relative}
+.lanes li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:10px;height:2px;background:var(--g)}
+.lanes li b{color:var(--ink)}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(16px,3vh,30px);align-items:center}
+.scen{display:grid;gap:8px}
+.scen button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0c1511cc;transition:border-color .3s,background .3s}
+.scen button b{font:800 15px Unbounded,Vazirmatn,sans-serif}
+.scen button span{font-size:13px;color:var(--mute);grid-column:1}
+.scen button em{font:800 17px "JetBrains Mono",monospace;font-style:normal;grid-row:span 2;align-self:center;color:var(--mute)}
+.scen button.on{border-color:var(--g);background:#19e07a1a}.scen button.on em{color:var(--g)}
+.scen button.bad.on{border-color:var(--r);background:#ff44331a}.scen button.bad.on em{color:var(--r)}
+.costbig{font:900 clamp(52px,6.6vw,120px)/.85 Unbounded,sans-serif;letter-spacing:-.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.costbig small{font-size:.3em;letter-spacing:0;color:var(--mute)}
+.levers{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.levers span{font-size:13px;border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:var(--ink);background:#0c1511cc}
+/* RIVALS */
+.rv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.rv .card{display:flex;flex-direction:column;gap:6px;transition:transform .4s,border-color .4s}
+.rv .card:hover{transform:translateY(-6px);border-color:var(--g)}
+.rv .nm{font:900 clamp(22px,2.2vw,36px)/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.rv .yr{font:700 11px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute)}
+.rv .num{font:800 clamp(20px,1.8vw,28px) Unbounded,Vazirmatn,sans-serif;color:var(--g);letter-spacing:-.03em;margin-top:4px}
+.rv p{font-size:14px}
+.rv .src{margin-top:auto;padding-top:8px;font:600 11.5px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:4px 10px}
+.rv .src a{color:var(--mute)}
+.rv .card.none .nm{color:var(--mute)}
+.gap{margin-top:clamp(16px,3vh,28px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center}
+.mx{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.mx th{font:700 11.5px "JetBrains Mono",Vazirmatn,monospace;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:700}
+.mx td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.mx td:first-child,.mx th:first-child{text-align:start;font-weight:700}
+.mx .y1{color:var(--g);font-weight:800}.mx .n1{color:#3c5a4b}
+.mx tr.us td{background:#19e07a14}.mx tr.us td:first-child{color:var(--g)}
+.gapq{font:800 clamp(22px,2.4vw,40px)/1.15 Unbounded,Vazirmatn,sans-serif;letter-spacing:-.03em}
+@media(max-width:1100px){.rag{grid-template-columns:1fr 1fr}.term{grid-column:1/-1}.rv{grid-template-columns:repeat(3,minmax(0,1fr))}.pf{grid-template-columns:1fr 1fr}.pf>.card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.rag,.pf,.lanes,.cost,.gap{grid-template-columns:1fr}.pf>.card:last-child{grid-column:auto}.rv{grid-template-columns:1fr 1fr}.pilot{grid-template-columns:1fr 1fr}.lanebar div{padding-inline:6px;font-size:11px}.mrow{grid-template-columns:1fr 1fr}.tabx{overflow-x:auto}}
+@media(max-width:480px){.rv{grid-template-columns:1fr}.pilot{grid-template-columns:1fr}.ab .bar{grid-template-columns:84px minmax(0,1fr) 54px}}
+
+.pipe .st.on{transform:translateX(-6px)}
+.srcs .s b,.tl .q{font-family:Vazirmatn,"JetBrains Mono",monospace}
+.rv .nm,.auc,.costbig{font-family:Unbounded,Vazirmatn,sans-serif;letter-spacing:0}
+.card h3,.ptitle h3,.gapq{line-height:1.4;letter-spacing:0}
+.lanebar{direction:rtl}
+.forest{direction:ltr}
+.costbig,.auc{font-family:Vazirmatn,sans-serif;font-weight:900}
 </style>
 
 <canvas id="gl"></canvas>
@@ -470,11 +596,93 @@ h2{line-height:1.25}h3{line-height:1.35}
  </div>
 </section>
 
-<!-- 5 FLOW -->
-<section class="scene" id="flow" data-form="5" data-name="۰۵ / از ۰ تا ۱۰۰">
+
+<!-- 5 RAG -->
+<section class="scene xs" id="rag" data-form="4" data-name="۰۵ / RAG">
+ <div class="inner">
+  <div class="sh"><div class="no">۵</div><div><div class="mono k scr">// AI قبل از نوشتن چه می‌خواند</div><h2 class="split-w">RAG: هر آفر روی سوابق واقعی خود راننده بنا می‌شود</h2></div></div>
+  <div class="rag">
+   <div class="srcs xin"><div class="mono g" style="margin-bottom:2px">ایندکس بازیابی · ۸ شیت</div><div class="s" data-s="0"><b dir="ltr">Drivers_Extended</b><em data-x="1000">۱٬۰۰۰</em><span>پروفایل، سفر، پول، اینسنتیو</span></div><div class="s" data-s="1"><b dir="ltr">Journey_Timeline</b><em data-x="8000">۸٬۰۰۰</em><span>۸ ردیف هفتگی برای هر راننده</span></div><div class="s" data-s="2"><b dir="ltr">Pain_Point_Log</b><em data-x="1229">۱٬۲۲۹</em><span>دردها، به تفکیک منبع</span></div><div class="s" data-s="3"><b dir="ltr">Incentive_Feedback</b><em data-x="1000">۱٬۰۰۰</em><span>دلیل رد آفر، پاداش ترجیحی</span></div><div class="s" data-s="4"><b dir="ltr">Support_Tickets</b><em data-x="907">۹۰۷</em><span>دلیل، نتیجه، تکرار</span></div><div class="s" data-s="5"><b dir="ltr">Churn_Reasons</b><em data-x="206">۲۰۶</em><span>چرا رفتند</span></div><div class="s" data-s="6"><b dir="ltr">Driver_Case_Studies</b><em data-x="20">۲۰</em><span>نقل‌قول واقعی رانندگان</span></div><div class="s" data-s="7"><b dir="ltr">Reactivation_Events</b><em data-x="15">۱۵</em><span>چه چیزی برشان گرداند</span></div><div class="tot"><b data-x="12377">۱۲٬۳۷۷</b>رکورد در نمونه · ≈ ۳۷ میلیون در مقیاس ۳ میلیون راننده (× ۳٬۰۰۰)</div></div>
+   <div class="pipe xin"><span class="pk"></span><div class="st" data-p="0"><b><i>۰۱</i> ایندکس</b><span>هر راننده یک کارت و چند تکه رویداد می‌شود؛ با شناسه، شهر و سگمنت ذخیره و embed می‌شود.</span></div><div class="st" data-p="1"><b><i>۰۲</i> فیلتر</b><span>جستجوی ساختاریافته با شناسه راننده: بدون حدس.</span></div><div class="st" data-p="2"><b><i>۰۳</i> جستجوی معنایی</b><span>رانندگان مشابه، حرف‌هایشان و چیزی که برایشان جواب داد.</span></div><div class="st" data-p="3"><b><i>۰۴</i> پرامپت</b><span>کارت + تکه‌ها + کاتالوگ آفر + قوانین به یک مدل کوچک می‌رود.</span></div><div class="st" data-p="4"><b><i>۰۵</i> LLM می‌نویسد</b><span>ونچر، هدف سفر و متن آفر را با دلیل انتخاب می‌کند.</span></div><div class="st code" data-p="5"><b><i>۰۶</i> گارد · کد</b><span>هزینه ≤ کمیسیون ۳۰ روزه همان راننده. تصمیم با کد است، نه LLM.</span></div></div>
+   <div class="term xin" id="term">
+    <div class="tb" dir="ltr"><i></i><i></i><i></i>&nbsp;driveros / rag · driver ۹۰۰۰۳۲۹<span class="live">رکورد واقعی</span></div>
+    <div class="tl" id="tl">
+     <div data-p="1" data-s="0"><div class="q">▸ کوئری: راننده ۹۰۰۰۳۲۹ · امتیاز ریسک ۴۸ · آخرین سفر ۶ روز پیش</div></div>
+     <div data-p="1" data-s="0"><span class="tag2" dir="ltr">Drivers_Extended</span>تهران · نامنظم · ۱۰ سفر در ۳۰ روز اخیر (قبلش ۱۲) · کمیسیون ۱۸۰٬۶۵۴ تومان</div>
+     <div data-p="1" data-s="2"><span class="tag2" dir="ltr">Pain_Point_Log</span>استهلاک خودرو، دو بار گزارش شده (مصاحبه، تیکت پشتیبانی)</div>
+     <div data-p="1" data-s="4"><span class="tag2" dir="ltr">Support_Tickets</span>سؤال درباره اینسنتیو · حل‌شده · ۳ بار تکرار</div>
+     <div data-p="1" data-s="3"><span class="tag2" dir="ltr">Incentive_Feedback</span>آفر را رد کرد: هدف خیلی بالا · هدف ۷ سفر · امکان‌پذیری ۱ از ۵ · پول نقد و صبح را ترجیح می‌دهد</div>
+     <div data-p="2" data-s="6"><span class="tag2 sem" dir="ltr">Driver_Case_Studies · مشابه</span>راننده مشابه ۹۰۰۰۵۰۰ (نامنظم، ریسک متوسط): <span class="quote">«آفر رو دیدم ولی ۳۰ سفر در هفته برام دست‌نیافتنی بود.»</span></div>
+     <div data-p="4"><div class="out"><span class="kick">پیشنهاد LLM</span> <span class="est" style="font-size:10px;padding:1px 7px">پیشنهاد، نه داده</span><div style="margin-top:4px">هدف سفر پایین در بازه صبح، به‌اضافه کمک برای استهلاک خودرو (قطعه یا کارفیکس). دلیل: هدف قبلی بالا بود و درد اصلی ماشین است.</div></div></div>
+     <div data-p="5"><div class="grd">گارد ✓ هزینه آفر باید ≤ ۱۸۰٬۶۵۴ تومان بماند، یعنی کمیسیون ۳۰ روزه</div></div>
+    </div>
+   </div>
+  </div>
+  <p class="m xin" style="margin-top:16px;max-width:95ch;font-size:15px">امروز کنسول همین منطق را با قانون روی همان اکسل اجرا می‌کند. لایه RAG + LLM مرحله پروداکشن است: فقط استدلال و متن را اضافه می‌کند، اعداد همچنان از سوابق می‌آیند.</p>
+  <p class="xsrc">منبع: DriverOS_Full_Dataset.xlsx، تعداد ردیف ۸ شیت (۱۲٬۳۷۷ ردیف). راننده نمونه ۹۰۰۰۳۲۹ و راننده مشابه ۹۰۰۰۵۰۰ ردیف‌های واقعی‌اند (Drivers_Extended، Pain_Point_Log، Support_Tickets، Incentive_Feedback، Driver_Case_Studies). متن آفر پیشنهاد ماست.</p>
+ </div>
+</section>
+
+<!-- 6 PROOF -->
+<section class="scene xs" id="proof" data-form="3" data-name="۰۶ / اثبات">
+ <div class="inner">
+  <div class="sh"><div class="no">۶</div><div><div class="mono k scr">// تست A/B و رگرسیون روی ۱٬۰۰۰ راننده</div><h2 class="split-w">اول اثبات، بعد مقیاس</h2></div></div>
+  <div class="pf">
+   <div class="card xin"><div class="kick">الف · تست A/B که از قبل در داده هست</div><h3>دو طراحی کمپین، رانندگان مشابه</h3><p><b>Incentive-Test</b> (۱۷۵ راننده) در برابر <b>Incentive-OptIn</b> (۷۰۷). قبل از کمپین دو گروه شبیه‌اند: ۷۸٫۸ در برابر ۷۵٫۹ سفر (p = ۰٫۶۴)، ۱۳٫۱ در برابر ۱۲٫۴ روز فعال (p = ۰٫۳۰).</p>
+    <div class="ab"><div class="bar"><span>OptIn · ۷۰۷</span><div class="tr"><i style="--w:79.2%;background:var(--r)"></i></div><b class="r"><span data-x="15.8" data-d="1">۱۵٫۸</span>%</b></div>
+    <div class="bar"><span>Test · ۱۷۵</span><div class="tr"><i style="--w:54.3%;background:var(--g)"></i></div><b class="g"><span data-x="10.9" data-d="1">۱۰٫۹</span>%</b></div></div>
+    <div class="mono m" style="font-size:11px">ریزش</div>
+    <div class="mrow"><div><b>−۵٫۰ واحد</b><span>ریزش، Test نسبت به OptIn</span></div><div><b>p = ۰٫۱۲</b><span>بازه اطمینان ۹۵٪: −۱۰٫۳ تا +۰٫۴</span></div><div><b>−۱۸٪</b><span>هزینه هر راننده، ۵۳۴ در برابر ۶۵۱ هزار تومان (p = ۰٫۲۵)</span></div></div>
+    <div class="verdict">امیدوارکننده، ولی ثابت‌نشده. برای تأیید ۵ واحد کاهش، ۷۲۶ راننده در هر گروه لازم است. نمونه ۱۷۵ دارد.</div></div>
+   <div class="card xin"><div class="kick">ب · رگرسیون</div><h3>آیا تمام‌کردن اینسنتیو راننده را نگه می‌دارد؟</h3><p>نگاه خام: رانندگان در خطری که اینسنتیو را تمام کردند <b>۳۵٫۸٪</b> ریزش داشتند در برابر <b>۴۹٫۸٪</b> (۳۱۰ راننده). رگرسیون لجستیک که سفرهای ماه قبل، روزهای فعال، سابقه، دردها و تیکت‌ها را هم می‌داند می‌گوید:</p>
+    <svg class="forest" viewBox="0 0 420 194" role="img" aria-label="شانس ریزش (۱ = بی‌اثر، مقیاس لگاریتمی)"><line x1="254.0" y1="4" x2="254.0" y2="158" stroke="#9db5a8" stroke-dasharray="3 4"/><text class="lb" x="0" y="27.0">تمام‌کردن اینسنتیو</text><line x1="252.5" y1="23.0" x2="395.7" y2="23.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="324.2" cy="23.0" r="6" fill="#ffe14d"/><text x="386.0" y="16.0" style="font-size:11px">2.55</text><text class="lb" x="0" y="57.0">+۱۰ سفر در ماه قبل</text><line x1="166.1" y1="53.0" x2="209.2" y2="53.0" stroke="#19e07a" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="187.1" cy="53.0" r="6" fill="#19e07a"/><text x="217.2" y="46.0" style="font-size:11px">0.41</text><text class="lb" x="0" y="87.0">+۱ روز فعال در ماه قبل</text><line x1="234.4" y1="83.0" x2="247.7" y2="83.0" stroke="#19e07a" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="241.8" cy="83.0" r="6" fill="#19e07a"/><text x="255.7" y="76.0" style="font-size:11px">0.85</text><text class="lb" x="0" y="117.0">+۱ تیکت پشتیبانی</text><line x1="215.7" y1="113.0" x2="268.3" y2="113.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="241.8" cy="113.0" r="6" fill="#ffe14d"/><text x="276.3" y="106.0" style="font-size:11px">0.85</text><text class="lb" x="0" y="147.0">+۱ درد ثبت‌شده</text><line x1="224.0" y1="143.0" x2="274.8" y2="143.0" stroke="#ffe14d" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="249.4" cy="143.0" r="6" fill="#ffe14d"/><text x="282.8" y="136.0" style="font-size:11px">0.94</text><text x="150.0" y="172" text-anchor="middle" style="font-size:11px">0.25</text><text x="202.0" y="172" text-anchor="middle" style="font-size:11px">0.5</text><text x="254.0" y="172" text-anchor="middle" style="font-size:11px">1</text><text x="306.0" y="172" text-anchor="middle" style="font-size:11px">2</text><text x="358.0" y="172" text-anchor="middle" style="font-size:11px">4</text><text x="410.0" y="172" text-anchor="middle" style="font-size:11px">8</text><text x="246.0" y="188" text-anchor="end" style="font-size:11px;fill:#19e07a">← ریزش کمتر</text><text x="262.0" y="188" style="font-size:11px;fill:#ff4433">ریزش بیشتر →</text></svg>
+    <div class="mono m" style="font-size:11px;text-align:center">شانس ریزش (۱ = بی‌اثر، مقیاس لگاریتمی)</div>
+    <div class="verdict">فاصله ۱۴ واحدی مربوط به این است که چه کسی تمام می‌کند، نه اثر خود بونوس. فعالیت ماه قبل ریزش را توضیح می‌دهد. اینسنتیو امروز بیشتر به رانندگانی پول می‌دهد که در هر صورت می‌ماندند.</div></div>
+   <div class="card xin"><div class="kick">ج · بک‌تست لایه ML</div><h3>آیا ML ارزان رونده‌ها را پیدا می‌کند؟</h3><p>یک مدل لجستیک ساده فقط با رفتار ماه قبل (سفر، روز فعال، ساعت، سابقه، درد، تیکت). آموزش روی ۷۰۰ راننده، تست روی ۳۰۰ راننده‌ای که ندیده بود.</p>
+    <div class="auc" dir="ltr"><span data-x="0.93" data-d="2">۰٫۹۳</span></div><div class="mono m">AUC روی رانندگان دیده‌نشده</div>
+    <div class="capt" dir="ltr" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div>
+    <p>۲۰٪ پرریسک‌ترین امتیازها <b>۳۴ از ۴۴</b> ریزشی را در بر دارند (۷۷٪). دقت ۵۷٪. <span class="g">●</span> پیدا شد <span class="r">●</span> جا ماند</p>
+    <div class="verdict ok">تشخیص به LLM نیاز ندارد. همین است که مدل ترکیبی را ارزان می‌کند.</div></div>
+  </div>
+  <div class="ptitle"><h3>تست A/B پایلوت</h3><span class="est">اندازه از داده · اثر همان چیزی است که تست می‌کنیم</span></div>
+  <div class="pilot"><div class="xin"><b>چه کسی</b><p>رانندگان در خطر تهران: ۵۴ نفر در نمونه، ≈ ۱۶۲ هزار در مقیاس.</p></div><div class="xin"><b>تقسیم</b><p>تصادفی ۵۰/۵۰ برای هر راننده. گروه کنترل کمپین فعلی را می‌گیرد.</p></div><div class="xin"><b>سنجه</b><p>ریزش ۱۴ روزه. محافظ‌ها: هزینه آفر ≤ کمیسیون، حجم تیکت.</p></div><div class="xin"><b>اندازه</b><p>۱۹۵ در هر گروه برای فاصله ۱۴ واحدی، ۱٬۵۶۴ برای ۵ واحد (توان ۸۰٪، α ۰٫۰۵).</p></div><div class="xin"><b>زمان</b><p>۳۰ روز، بعد همین رگرسیون روی نتیجه دوباره اجرا می‌شود.</p></div></div>
+  <p class="xsrc">منبع: Drivers_Extended (Campaign_Type، Churn_Status، Incentive_Completed، Rides_Previous_30، Active_Days_Previous_30، Tenure_Days، Avg_Active_Hours_Per_Day، Cost_To_Snapp_Toman، City) همراه با تعداد ردیف‌های Pain_Point_Log و Support_Tickets. ریزش = Churn_Status برابر Churned. آزمون‌ها: کای‌دو و t ولش؛ رگرسیون لجستیک (statsmodels)؛ بک‌تست: رگرسیون لجستیک scikit-learn، تقسیم لایه‌ای ۷۰/۳۰، seed ۷. توان: دو نسبت، توان ۸۰٪، α ۰٫۰۵.</p>
+ </div>
+</section>
+
+<!-- 7 SCALE -->
+<section class="scene xs" id="scale" data-form="1" data-name="۰۷ / مقیاس">
+ <div class="inner">
+  <div class="sh"><div class="no">۷</div><div><div class="mono k scr">// سؤال هزینه توکن</div><h2 class="split-w">LLM فقط جایی که خرج توکنش درمی‌آید</h2></div></div>
+  <p class="m" style="font-size:17px">هر راننده ارزان‌ترین مسیری را می‌گیرد که جواب می‌دهد. تقسیم نمونه ۱٬۰۰۰ نفری:</p>
+  <div class="xin"><div class="lanebar"><div class="l1" style="--w:68.6%">۶۸٫۶٪</div><div class="l2" style="--w:16.7%">۱۶٫۷٪</div><div class="l3" style="--w:14.7%">۱۴٫۷٪</div></div></div>
+  <div class="lanes"><div class="card xin"><div class="kick">قانون + ML</div><div class="big2 " style="color:#bff5d6"><span data-x="686">۶۸۶</span></div><div class="mono m">۶۸٫۶٪ · ≈ ۲٫۰۶ میلیون راننده</div><ul><li><b>ریسک پایین</b>، هنوز فعال</li><li>امتیاز ML + قالب‌های قانون‌محور. <b>صفر توکن LLM</b></li><li>۴۴۷ از ۶۰۶ میلیون تومان (۷۴٪) اینسنتیو امروز را گرفتند: گارد سقف می‌گذارد</li></ul></div><div class="card xin"><div class="kick">آفر شخصی با LLM</div><div class="big2 g" style=""><span data-x="167">۱۶۷</span></div><div class="mono m">۱۶٫۷٪ · ≈ ۵۰۱ هزار راننده</div><ul><li><b>ریسک متوسط یا بالا</b>، هنوز نرفته</li><li>RAG + مدل کوچک، هفته‌ای یک بار، به‌صورت batch شبانه</li><li>۲۲۹ میلیون تومان کمیسیون ماهانه که ارزش نگه‌داشتن دارد</li></ul></div><div class="card xin"><div class="kick">انسان + سیستم فعلی</div><div class="big2 " style="color:#ffb3a8"><span data-x="147">۱۴۷</span></div><div class="mono m">۱۴٫۷٪ · ≈ ۴۴۱ هزار راننده</div><ul><li><b>ریزش‌کرده</b> (۳۹ مسدود)</li><li>کارشناسان بازگشت و کمپین‌های ML فعلی</li><li>لاگ بازگشت: تماس شخصی ۴ از ۵ نفر را برگرداند (نمونه کوچک، ۱۵ رویداد)</li></ul></div></div>
+  <div class="cost">
+   <div class="xin"><div class="kick" style="color:var(--y)">صورت‌حساب ماهانه LLM · فرض</div><h3 style="font:800 clamp(20px,2vw,32px) Unbounded,Vazirmatn,sans-serif;margin:8px 0 12px">یک کار، دو طراحی</h3><div class="scen" id="scen"><button class="bad" data-v="450000" data-c="bad"><b>LLM برای همه، هر روز</b><em dir="ltr">$۴۵۰٬۰۰۰</em><span>۳ میلیون راننده × ۳۰ فراخوانی · Haiku ۴٫۵ عادی (۱ / ۵ دلار برای هر میلیون توکن)</span></button><button class=" on" data-v="5010" data-c=""><b>ترکیبی، هفتگی، batch</b><em dir="ltr">$۵٬۰۱۰</em><span>۵۰۱ هزار راننده × ۴ فراخوانی · Haiku ۴٫۵ Batch (۰٫۵۰ / ۲٫۵۰ دلار)</span></button><button class="" data-v="501" data-c=""><b>ترکیبی روی Haiku ۵٫۵ Batch</b><em dir="ltr">$۵۰۱</em><span>همان فراخوانی‌ها · ۰٫۰۵ / ۰٫۲۵ دلار برای هر میلیون توکن</span></button></div></div>
+   <div class="xin"><div class="costbig" dir="ltr">$<span id="costv" data-x="5010">۵٬۰۱۰</span><small> / ماه</small></div><p class="m" style="margin-top:12px;font-size:17px">ترکیبی روی Haiku ۴٫۵ = <b>۰٫۰۱ دلار برای هر راننده در خطر در ماه</b>، ۹۹٪ ارزان‌تر از طراحی ساده.</p><div class="levers"><span>ML تشخیص می‌دهد، LLM فقط می‌نویسد</span><span>Batch API: −۵۰٪</span><span>Prompt caching: کاتالوگ مشترک با ضریب ۰٫۱</span><span>فراخوانی فقط وقتی مسیر راننده عوض شود</span><span>گارد کد است، نه توکن</span></div></div>
+  </div>
+  <p class="xsrc">مسیرها: Drivers_Extended · Churn_Status و Churn_Risk_Level (ریزش‌کرده ← انسان؛ ریسک پایین ← قانون؛ متوسط/بالا و نرفته ← LLM). پول: Commission_30d_Toman، Cost_To_Snapp_Toman. بازگشت: Reactivation_Events · Trigger، Success. فرض‌ها: ۳٬۰۰۰ توکن ورودی + ۴۰۰ خروجی برای هر فراخوانی، ۴ فراخوانی در ماه. قیمت‌ها: <a href="https://platform.claude.com/docs/en/about-claude/pricing">صفحه قیمت Anthropic</a>، بررسی ۱۳ آذر ۱۴۰۵.</p>
+ </div>
+</section>
+
+<!-- 8 RIVALS -->
+<section class="scene xs" id="rivals" data-form="0" data-name="۰۸ / رقبا">
+ <div class="inner">
+  <div class="sh"><div class="no">۸</div><div><div class="mono k scr">// رقبا با AI برای راننده چه ساخته‌اند</div><h2 class="split-w">همه به درآمد راننده کمک می‌کنند. هیچ‌کس برای حفظ راننده قیمت نمی‌گذارد.</h2></div></div>
+  <div class="rv"><div class="card xin"><div class="nm" dir="auto">Uber</div><div class="yr">۲۰۲۶ · Uber Assistant</div><p>دستیار AI راننده: ثبت‌نام، سفر و نکته‌های درآمد، روی مدل‌های OpenAI همراه با صدا. در حالت بتا.</p><div class="num" dir="ltr" style="text-align:start">۱۰M</div><p style="font-size:13px">راننده و پیک روی پلتفرم؛ بتا برای صدها هزار نفر در آمریکا</p><div class="src"><a href="https://openai.com/index/uber" target="_blank" rel="noopener">OpenAI، مه ۲۰۲۶ ↗</a><a href="https://therideshareguy.com/only-on-uber-2026-new-features-for-drivers-explained/" target="_blank" rel="noopener">Rideshare Guy، سپتامبر ۲۰۲۶ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Grab</div><div class="yr">۲۰۲۵–۲۶ · AI Driver Companion</div><p>راهنمای سفر و گزارش صوتی جاده با GPT-4o. سال ۲۰۲۶: دستیار AI راننده با مشاوره درآمد.</p><div class="num" dir="ltr" style="text-align:start">۲۵۰k</div><p style="font-size:13px">راننده در هفته از راهنمای AI استفاده می‌کنند؛ بیش از ۹۰۰ هزار گزارش صوتی می‌فرستند</p><div class="src"><a href="https://www.grab.com/sg/press/others/grab-deploys-agentic-ai-to-empower-merchants-and-driver-partners/" target="_blank" rel="noopener">Grab، آوریل ۲۰۲۵ ↗</a><a href="https://www.grab.com/sg/press/others/grab-unveils-13-ai-powered-experiences-at-grabx-2026-as-southeast-asias-intelligent-everyday-guide/" target="_blank" rel="noopener">GrabX، آوریل ۲۰۲۶ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">Lyft</div><div class="yr">۲۰۲۵ · پشتیبانی Claude + Earnings Assistant</div><p>Claude روی Amazon Bedrock به پشتیبانی مسافر و راننده جواب می‌دهد. Earnings Assistant برنامه رانندگی شخصی می‌سازد.</p><div class="num" dir="ltr" style="text-align:start">−۸۷٪</div><p style="font-size:13px">زمان حل درخواست پشتیبانی</p><div class="src"><a href="https://www.anthropic.com/news/lyft-announcement" target="_blank" rel="noopener">Anthropic، فوریه ۲۰۲۵ ↗</a><a href="https://therideshareguy.com/lyft-earnings-assistant" target="_blank" rel="noopener">Rideshare Guy، آوریل ۲۰۲۵ ↗</a></div></div><div class="card xin"><div class="nm" dir="auto">DiDi</div><div class="yr">۲۰۲۵–۲۶ · DiMA + مدل ایمنی AI</div><p>دستیار سفارش LLM در DiDi Chuxing. مدل ریسک AI سفرها را برای تیم ایمنی غربال می‌کند.</p><div class="num" dir="ltr" style="text-align:start">۹۳٫۲٪</div><p style="font-size:13px">نرخ تشخیص ریسک مدل ایمنی</p><div class="src"><a href="https://arxiv.org/abs/2503.04768v3" target="_blank" rel="noopener">arXiv ۲۵۰۳٫۰۴۷۶۸ ↗</a><a href="https://www.news.cn/tech/20260425/610f6fc3bd4d434cbe63e51ab5e6bb1c/c.html" target="_blank" rel="noopener">Xinhua، آوریل ۲۰۲۶ ↗</a></div></div><div class="card xin none"><div class="nm" dir="auto">تپسی</div><div class="yr">— · AI عمومی برای راننده پیدا نشد</div><p>محصول AI اعلام‌شده‌ای برای درآمد یا حفظ راننده پیدا نکردیم (جستجو، آذر ۱۴۰۵).</p><div class="src"></div></div></div>
+  <div class="gap">
+   <div class="card xin tabx"><table class="mx"><thead><tr><th></th><th>نکته درآمد</th><th>AI پشتیبانی</th><th>آفر حفظ راننده با سقف سود خود راننده</th></tr></thead><tbody><tr class=""><td>Uber</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Grab</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>Lyft</td><td class="y1">✓</td><td class="y1">✓</td><td class="n1">—</td></tr><tr class=""><td>DiDi</td><td class="n1">—</td><td class="y1" style="color:var(--y)">مسافر</td><td class="n1">—</td></tr><tr class=""><td>تپسی</td><td class="n1">—</td><td class="n1">—</td><td class="n1">—</td></tr><tr class="us"><td>DriverOS</td><td class="n1">—</td><td class="n1">—</td><td class="y1">✓</td></tr></tbody></table></div>
+   <div class="gapq xin">مسیر خالی: AI که تصمیم می‌گیرد پول حفظ راننده به چه کسی برسد و هرگز بیشتر از سودی که راننده برای اسنپ می‌آورد خرج نکند.</div>
+  </div>
+  <p class="xsrc">بر اساس اعلان‌های عمومی که در ۱۳ آذر ۱۴۰۵ خواندیم. «پیدا نشد» یعنی اعلان عمومی نیست، نه اینکه داخل شرکت چیزی وجود ندارد. بخشی از اطلاعات ویژگی‌های درآمد Uber و Lyft از Rideshare Guy، یک وبلاگ مستقل، است.</p>
+ </div>
+</section>
+
+<!-- 9 FLOW -->
+<section class="scene" id="flow" data-form="5" data-name="۰۹ / از ۰ تا ۱۰۰">
  <div class="inner">
   <div>
-   <div class="sh" style="margin-bottom:6px"><div class="no">۵</div><div><div class="mono k scr">// کل مسیر</div><h2 style="font-size:clamp(26px,3vw,50px)">از ۰ تا ۱۰۰</h2></div></div>
+   <div class="sh" style="margin-bottom:6px"><div class="no">۹</div><div><div class="mono k scr">// کل مسیر</div><h2 style="font-size:clamp(26px,3vw,50px)">از ۰ تا ۱۰۰</h2></div></div>
    <div class="counter"><span id="cnt">۰</span><sup>٪</sup></div>
    <svg class="road" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#1d3328" stroke-width="10" stroke-linecap="round"/><path id="roadp" d="M0,100 C120,100 140,20 260,30 S420,110 600,20" fill="none" stroke="#19e07a" stroke-width="10" stroke-linecap="round"/></svg>
   </div>
@@ -485,7 +693,7 @@ h2{line-height:1.25}h3{line-height:1.35}
 <div class="mq"><div>یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ یک شهر ✦ یک ماه ✦ یک گروه کنترل ✦ ریسک صفر ✦ </div></div>
 
 <!-- ASK -->
-<section class="scene" id="ask" data-form="6" data-name="۰۶ / درخواست ما">
+<section class="scene" id="ask" data-form="6" data-name="۱۰ / درخواست ما">
  <div class="inner">
   <div class="mono g scr">// درخواست ما</div>
   <h2 class="ask"><div class="split-w">پایلوتش کنید.</div><div class="split-w o">ضرر نمی‌کنید.</div></h2>
@@ -806,5 +1014,33 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes
 if(HAS_G){guard=null;guardOn(false)}fillConsole();figHist();figScat();drawQueue();renderDeck(false);renderWho();renderPhone(false);cstep=0;setAI(0,true);if(HAS_G)setFlow(0);if(!RM)startRot();
 }
 </script>
+<script>
+/* v3 sections: reveal, counters, RAG demo, cost switcher */
+(()=>{
+const FA=document.documentElement.lang==='fa'||!!document.querySelector('main[dir=rtl]');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loc=FA?'fa-IR':'en-US';
+const f=(v,d)=>Number(v).toLocaleString(loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const run=el=>{const to=+el.dataset.x,d=+(el.dataset.d||0);if(RM){el.textContent=f(to,d);return}const t0=performance.now(),D=1400;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(to*e,d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+q('[data-x]').forEach(el=>el.textContent=f(+el.dataset.x,+(el.dataset.d||0)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');q('[data-x]',t).forEach(run);io.unobserve(t)}),{threshold:.18});
+q('.xs .xin').forEach(e=>io.observe(e));
+/* RAG demo */
+const tl=q('#tl>div'),st=q('.pipe .st'),sr=q('.srcs .s');let tm=[],on=false;
+function demo(){tm.forEach(clearTimeout);tm=[];tl.forEach(l=>l.classList.remove('v'));st.forEach(s=>s.classList.remove('on'));sr.forEach(s=>s.classList.remove('hit'));
+ const lit=p=>{st.forEach(s=>s.classList.toggle('on',+s.dataset.p===p))};
+ tm.push(setTimeout(()=>lit(0),200));
+ tl.forEach((l,i)=>tm.push(setTimeout(()=>{lit(+l.dataset.p);if(l.dataset.p==='4')tm.push(setTimeout(()=>lit(4),0));l.classList.add('v');if(l.dataset.s){const s=sr[+l.dataset.s];if(s)s.classList.add('hit')}},900+i*850)));
+ tm.push(setTimeout(()=>lit(3),900+5*850+300));
+ tm.push(setTimeout(()=>{if(on)demo()},900+tl.length*850+5000));}
+const term=document.getElementById('term');
+if(term){if(RM){tl.forEach(l=>l.classList.add('v'))}else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){on=true;demo()}else if(!e.isIntersecting){on=false}}),{threshold:.3}).observe(term)}
+/* cost switcher */
+const cv=document.getElementById('costv');let cur=5010;
+q('#scen button').forEach(b=>b.onclick=()=>{q('#scen button').forEach(x=>x.classList.toggle('on',x===b));const to=+b.dataset.v,from=cur;cur=to;cv.style.color=b.dataset.c==='bad'?'var(--r)':'';if(RM){cv.textContent=f(to,0);return}const t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);cv.textContent=f(Math.round(from+(to-from)*e),0);if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)});
+})();
+</script>
+
 
 </html>
